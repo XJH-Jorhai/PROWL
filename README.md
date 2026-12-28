@@ -4,13 +4,15 @@
 
 ## 先复核论文数字
 
+v1.1.4 将图 1(c) 的三条实线改为功率 PF 每步实际使用的含噪仿真观测，直接读取 `course_replay/trace.json`，与 `test.npz` 的 2.4 GHz 三列逐项核对。实线、虚线从 0.25 m 起，覆盖第 1–96 步，图 1(d) 同步显示每步更新后的定位误差。0 m 仅作为已知起点。虚线在位置真值处查图，仅供对照。滤波时按每个粒子的位置查图。图 1(a) 仍为 AP 3 无噪仿真功率场，无人机引线指向重访起点。没有改动定位算法、观测或定位结果。
+
 v1.1.3 将图 1(c) 的三个 AP 放到同一功率坐标系，颜色区分链路，实线为无噪射线追踪结果，虚线为地图预测。图 1(a)、(b) 中的深蓝实线共用 24 m 重访路线的 97 个位置。两图的视角不同，代码将斜视图坐标反投影后逐点核对。图 1(a) 浅色圆点是 120 m 探索期间的 241 次采样，部分格点重复到访。定位仿真输入与上一版相同。
 
 v1.1.2 在图 1(c) 中分别绘出 AP 1、2、3，三行与图 1(d) 共用重访路程轴。P、Q 是距 AP 3 等远的两个位置。橙色菱形标记 Y 点（第 41 步，10.25 m）。功率图的实线和虚线是在轨迹真值处读取的无噪射线追踪结果和地图预测，菱形给出送入滤波器的含噪仿真观测。误差图的菱形标在功率 PF 曲线上。
 
 v1.1.1 统一各图的方法配色、线型和可比色标，新增图 1(d) 第 41 步的逐源回放图。沿用 v1.1.0 的实测与仿真归档、定位算法和评价结果。
 
-v1.1.0 增加里程计漂移估计、消融实验与另抽路线的复核。旧版使用相同的 [core.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/core.zip)，本版另需 [revisit.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/revisit.zip)。在 v1.1.3 源码根目录执行。建议用 Python 3.12，下载也可用浏览器完成。解压源码时保留原始换行，两个数据包放入 downloads，保留 ZIP 文件。
+v1.1.0 增加里程计漂移估计、消融实验与另抽路线的复核。旧版使用相同的 [core.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/core.zip)，本版另需 [revisit.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/revisit.zip)。在 v1.1.4 源码根目录执行。建议用 Python 3.12，下载也可用浏览器完成。解压源码时保留原始换行，两个数据包放入 downloads，保留 ZIP 文件。
 
 ~~~sh
 python -m pip install numpy

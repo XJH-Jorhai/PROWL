@@ -112,9 +112,7 @@ def read_example(index, verify, runfile, read, trials, routes):
         "explore": explore,
         "sigma": sigma,
         "truth": truth,
-        "rays": rays,
         "predictions": predictions,
-        "observed": observed,
         "errors": err,
     }
     facts = {
@@ -131,6 +129,7 @@ def read_example(index, verify, runfile, read, trials, routes):
         "observation_dbm": obs[PAIR].tolist(),
         "ate_m": ate,
         "error_m": {k: v[PAIR].tolist() for k, v in err.items()},
+        "observation_delta_db": float(np.diff(obs[PAIR])[0]),
         "ray_delta_db": float(np.diff(ray[PAIR])[0]),
         "prediction_delta_db": float(np.diff(predicted[PAIR])[0]),
         "shared_exploration_cells": len(visited.intersection(map(tuple, cells))),
@@ -156,12 +155,10 @@ def read_example(index, verify, runfile, read, trials, routes):
     facts["drop"] = {"previous": replay[j - 2], "current": replay[j - 1]}
     # Check the actual noisy measurements entering all 96 PF updates. Step 0
     # initializes the track and is not one of the updates in trace.json.
-    np.testing.assert_allclose(
-        [[r[f"obs_ap{k + 1}_dbm"] for k in LINKS] for r in replay],
-        observed[1:],
-        atol=1e-10,
-        rtol=0,
-    )
+    inputs = np.array([[r[f"obs_ap{k + 1}_dbm"] for k in LINKS] for r in replay])
+    np.testing.assert_array_equal(inputs, observed[1:])
+    data["pf_inputs"] = inputs
+    data["updates"] = np.array([r["step"] for r in replay])
     marks = dict(zip([*PAIR, j], "PQY", strict=True))
     np.testing.assert_array_equal(
         [r["distance_m"] for r in replay], np.arange(1, 97) * ph["step_m"]
@@ -170,6 +167,9 @@ def read_example(index, verify, runfile, read, trials, routes):
         "ap_order": [k + 1 for k in LINKS],
         "n_positions": len(truth),
         "verified_updates": len(replay),
+        "plotted_steps_inclusive": [replay[0]["step"], replay[-1]["step"]],
+        "power_series": ["pf_input_dbm", "map_at_truth_dbm"],
+        "drone_anchor_xy_m": truth[0].tolist(),
         "markers": {name: i for i, name in marks.items()},
         "y_xy_m": truth[j].tolist(),
         "y_ray_dbm": rays[j].tolist(),
@@ -270,7 +270,7 @@ def scale(fig, x, y, width, cmap, limits, ticks, labels):
 
 
 def drone(ax, anchor):
-    """Passive receiver icon anchored at a logged exploration sample."""
+    """Passive receiver icon, connected to the known revisit start by a leader."""
     from matplotlib.patches import Ellipse
 
     x, y = anchor
@@ -446,8 +446,17 @@ def isometric(fig, data):
                 "path_effects": [pe.withStroke(linewidth=1.35, foreground="white")],
             },
         )
-    # Show the receiver at 30 m of exploration, away from the route labels.
-    drone(ax, samples[:, 60])
+    # Offset the symbol in page coordinates, without displacing the known start.
+    start = iso(*data["truth"][0])
+    symbol = start + np.array([26.0, 36.0])
+    ax.plot(
+        *np.array([start, start + [0, 15], symbol - [0, 5]]).T,
+        color=NAVY,
+        lw=0.54,
+        zorder=11,
+        path_effects=[pe.withStroke(linewidth=1.45, foreground="white")],
+    )
+    drone(ax, symbol)
     draw_revisit(ax, data, iso)
     for t in (0, 3, 6, 9, 12):
         x, y = iso(t, 0, 1.05)
@@ -701,8 +710,12 @@ def profiles(fig, data):
             ax.axvline(distance[i], color="#93A7B9", lw=0.6, ls=(0, (2, 2)), zorder=1)
         ax.axvline(distance[j], color=Y_COLOR, lw=0.72, ls=(0, (3, 1.55)), zorder=1)
 
-    # Absolute dBm, one scale for every link. The diamond is the measurement,
-    # not the noise-free ray or the map evaluated at the known test position.
+    # At zero distance the PF sets the known position without any RF update.
+    # Plot the archived observations on the same steps as their posterior errors.
+    steps = data["updates"]
+    np.testing.assert_array_equal(steps, np.arange(1, len(distance)))
+    arc = distance[steps]
+    inputs = data["pf_inputs"]
     diamond = {
         "marker": "D",
         "ms": 4.3,
@@ -715,19 +728,18 @@ def profiles(fig, data):
     bounds = (-75, -15)
     powers.set(ylim=bounds, yticks=range(-70, -19, 10))
     powers.tick_params(axis="x", length=0, labelbottom=False)
-    line1 = Line2D([], [], color=MUTED, lw=0.9, label="射线追踪")
-    line2 = Line2D([], [], color=MUTED, lw=0.9, ls=PRED_DASH, label="地图预测")
+    line1 = Line2D([], [], color=MUTED, lw=0.9, label="含噪观测")
+    line2 = Line2D([], [], color=MUTED, lw=0.9, ls=PRED_DASH, label="真值处预测")
     for k, color in enumerate(AP_COLORS):
-        ray, pred = data["rays"][:, k], data["predictions"][:, k]
-        obs = data["observed"][j, k]
-        vals = np.r_[ray, pred, obs]
+        measured, pred = inputs[:, k], data["predictions"][steps, k]
+        vals = np.r_[measured, pred]
         assert bounds[0] < vals.min() < vals.max() < bounds[1]
-        powers.plot(distance, ray, c=color, lw=0.73, zorder=3)
-        powers.plot(distance, pred, c=color, lw=0.93, ls=PRED_DASH, zorder=4)
-        powers.plot(distance[j], obs, **diamond, zorder=7)
+        powers.plot(arc, measured, c=color, lw=0.86, zorder=4)
+        powers.plot(arc, pred, c=color, lw=0.81, ls=PRED_DASH, zorder=3, alpha=0.85)
+        powers.plot(distance[j], measured[j - 1], **diamond, zorder=7)
         powers.annotate(
             f"AP {k + 1}",
-            (distance[-1], (ray[-1] + pred[-1]) / 2),
+            (distance[-1], (measured[-1] + pred[-1]) / 2),
             xytext=(4.4, 0),
             textcoords="offset points",
             ha="left",
@@ -738,11 +750,11 @@ def profiles(fig, data):
         )
     # Direct labels identify the equidistant pair specifically on AP 3.
     for i, tag, shift in zip(PAIR, "PQ", [(-15, -29), (0, 26)], strict=True):
-        val = data["rays"][i, AP]
+        val = inputs[i - 1, AP]
         ax = powers
         ax.scatter(distance[i], val, s=13, fc=NAVY, ec="white", lw=0.55, zorder=5)
         ax.annotate(
-            f"{tag}  {val:.1f}".replace("-", "−"),
+            f"{tag}  {val:.2f}".replace("-", "−"),
             (distance[i], val),
             xytext=shift,
             textcoords="offset points",
@@ -762,7 +774,7 @@ def profiles(fig, data):
             },
             bbox={"fc": "white", "ec": "none", "pad": 0.25},
         )
-    obs = data["observed"][j, 1]
+    obs = inputs[j - 1, 1]
     powers.annotate(
         f"Y   {obs:.2f}".replace("-", "−"),
         (distance[j], obs),
@@ -836,7 +848,7 @@ def profiles(fig, data):
         bbox={"fc": "white", "ec": "none", "pad": 0.2},
     )
     for y, lines in [
-        (297, [line1, line2, Line2D([], [], **diamond, label="Y 点观测")]),
+        (297, [line1, line2, Line2D([], [], **diamond, label="Y 点")]),
         (105, errors.get_legend_handles_labels()[0]),
     ]:
         fig.legend(
@@ -880,7 +892,7 @@ def check_labels(page, facts):
         "AP3接收功率",
         "反演衰减密度",
         "重访链路功率",
-        "Y点观测",
+        "Y点",
         *(f"AP{i}" for i in (1, 2, 3)),
         "位置误差",
         "探索采样点",
@@ -888,8 +900,8 @@ def check_labels(page, facts):
             style.POSITION[key].label.replace(" ", "")
             for key in ("off", "old", "guard")
         ),
-        "射线追踪",
-        "地图预测",
+        "含噪观测",
+        "真值处预测",
         "错位隔墙",
     ):
         assert label in panel, label
@@ -900,11 +912,12 @@ def check_labels(page, facts):
     y = facts["drop"]["current"]
     assert f"Y{y['obs_ap2_dbm']:.2f}" in panel
     assert f"第{y['step']}步{y['error_m']:.3f}m" in panel
-    for tag, v in zip("PQ", facts["ray_dbm"]):
-        assert f"{tag}{v:.1f}" in panel
+    for tag, v in zip("PQ", facts["observation_dbm"]):
+        assert f"{tag}{v:.2f}" in panel
     for value in (
         f"{facts['range_m'][0]:.2f}m",
         f"{facts['ray_delta_db']:.1f}dB",
+        f"{facts['observation_delta_db']:.2f}dB",
         f"{abs(facts['prediction_delta_db']):.1f}dB",
     ):
         assert value in panel, value
