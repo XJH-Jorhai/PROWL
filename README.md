@@ -4,11 +4,13 @@
 
 ## 先复核论文数字
 
+v1.1.3 将图 1(c) 的三个 AP 放到同一功率坐标系，颜色区分链路，实线为无噪射线追踪结果，虚线为地图预测。图 1(a)、(b) 中的深蓝实线共用 24 m 重访路线的 97 个位置。两图的视角不同，代码将斜视图坐标反投影后逐点核对。图 1(a) 浅色圆点是 120 m 探索期间的 241 次采样，部分格点重复到访。定位仿真输入与上一版相同。
+
 v1.1.2 在图 1(c) 中分别绘出 AP 1、2、3，三行与图 1(d) 共用重访路程轴。P、Q 是距 AP 3 等远的两个位置。橙色菱形标记 Y 点（第 41 步，10.25 m）。功率图的实线和虚线是在轨迹真值处读取的无噪射线追踪结果和地图预测，菱形给出送入滤波器的含噪仿真观测。误差图的菱形标在功率 PF 曲线上。
 
 v1.1.1 统一各图的方法配色、线型和可比色标，新增图 1(d) 第 41 步的逐源回放图。沿用 v1.1.0 的实测与仿真归档、定位算法和评价结果。
 
-v1.1.0 增加里程计漂移估计、消融实验与另抽路线的复核。旧版使用相同的 [core.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/core.zip)，本版另需 [revisit.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/revisit.zip)。在 v1.1.2 源码根目录执行。建议用 Python 3.12，下载也可用浏览器完成。解压源码时保留原始换行，两个数据包放入 downloads，保留 ZIP 文件。
+v1.1.0 增加里程计漂移估计、消融实验与另抽路线的复核。旧版使用相同的 [core.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/core.zip)，本版另需 [revisit.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/revisit.zip)。在 v1.1.3 源码根目录执行。建议用 Python 3.12，下载也可用浏览器完成。解压源码时保留原始换行，两个数据包放入 downloads，保留 ZIP 文件。
 
 ~~~sh
 python -m pip install numpy
@@ -81,7 +83,7 @@ python scripts/replot.py
 
 制图默认在 Windows 用微软雅黑，在其他系统用 Noto Sans CJK SC。也可用环境变量 PROWL_FONT 指定已安装的中文字体。输出在 outputs/paper_course。公开版仅重画数值图，图 6 和图 7 不包含实拍。复算用了已保存的观测和估计场，无须重新训练。
 
-图 1(b–d) 的 `outputs/paper_course/d101_revisit.csv` 用同一行对齐位置真值、三个 AP 的功率与三种方法的误差。`marker` 列标出 P、Q、Y。保留原列顺序，末尾补上 AP 1、2 的无噪功率、含噪观测、真值位置处的地图预测及联合修正误差。97 个位置包含起点。第 1–96 步的 288 个观测均与滤波记录逐项核对。
+图 1(a–d) 的 `outputs/paper_course/d101_revisit.csv` 用同一行对齐位置真值、三个 AP 的功率与三种方法的误差。`marker` 列标出 P、Q、Y。保留原列顺序，末尾补上 AP 1、2 的无噪功率、含噪观测、真值位置处的地图预测及联合修正误差。97 个位置包含起点。第 1–96 步的 288 个观测均与滤波记录逐项核对。
 
 回放图 `outputs/paper_course/step41.png` 对应图 1(d) 青绿色的功率 PF 曲线，紫色为联合修正。在同一步、同一批粒子上分别移除一项功率观测，结果见 `d101_filter.csv`。图中的右侧区域（横坐标大于 11 m）只用于事后统计权重。
 

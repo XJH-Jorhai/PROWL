@@ -18,6 +18,8 @@ DIAGNOSTIC = "step41.png"
 KEY, AP = "D101", 2  # AP 3 for the spatial field and equal-distance pair only.
 LINKS = (0, 1, 2)  # First three test columns are the 2.4 GHz links.
 Y_COLOR = "#AE4D20"
+AP_COLORS = ("#A24767", TEAL, NAVY)  # 2.4 GHz AP 1, 2, 3
+PRED_DASH = (0, (3.6, 1.9))
 PAIR = [22, 30]  # illustrative, selected after simulation at a wall edge
 MUTED = "#435A71"
 W, H = 516, 304
@@ -268,7 +270,7 @@ def scale(fig, x, y, width, cmap, limits, ticks, labels):
 
 
 def drone(ax, anchor):
-    """Schematic passive receiver, shown at the logged last exploration position."""
+    """Passive receiver icon anchored at a logged exploration sample."""
     from matplotlib.patches import Ellipse
 
     x, y = anchor
@@ -388,16 +390,12 @@ def isometric(fig, data):
         )
     )
     ax.plot(*iso(*boundary[[0, 1, 2, 3, 0]].T), color="#738A9C", lw=0.44, zorder=3)
-    # Solid segments follow every grid step, dots mark the 241 observations.
-    route = iso(*data["explore"].T)
-    ax.plot(
-        *route,
-        color=NAVY,
-        lw=0.56,
-        zorder=4,
-        path_effects=[pe.withStroke(linewidth=1.48, foreground="white")],
+    # Only the sampled exploration locations are dotted. The single solid
+    # track in both maps comes from exactly the same 97 ground-truth positions.
+    samples = iso(*data["explore"][::2].T)
+    ax.scatter(
+        *samples, s=1.85, fc="white", ec="#58758D", lw=0.36, alpha=0.86, zorder=4
     )
-    ax.scatter(*route[:, ::2], s=1.85, fc="white", ec=NAVY, lw=0.38, zorder=5)
     for m, x0, y0, x1, y1 in list(walls(data["spec"]))[::-1]:
         p = np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])
         tint, edge = ("#E0AD77", "#96633B") if m == "wood" else ("#ABBECB", "#496175")
@@ -428,7 +426,7 @@ def isometric(fig, data):
             path_effects=[pe.withStroke(linewidth=1.4, foreground="white")],
         )
         ax.scatter(*foot, s=4, fc=NAVY, ec="white", lw=0.45, zorder=9)
-        ax.scatter(*center, s=23, **style.SIM_AP, lw=0.55, zorder=10)
+        ax.scatter(*center, s=19, **style.SIM_AP, lw=0.55, zorder=10)
         ax.annotate(
             f"AP {i + 1}",
             center,
@@ -436,18 +434,21 @@ def isometric(fig, data):
             textcoords="data",
             ha="center",
             va="center",
-            color=NAVY,
+            color=AP_COLORS[i],
+            weight="bold",
             fontsize=7.3,
             zorder=11,
             path_effects=[pe.withStroke(linewidth=1.65, foreground="white")],
             arrowprops={
                 "arrowstyle": "-",
-                "color": NAVY,
+                "color": AP_COLORS[i],
                 "lw": 0.55,
                 "path_effects": [pe.withStroke(linewidth=1.35, foreground="white")],
             },
         )
-    drone(ax, route[:, -1])
+    # Show the receiver at 30 m of exploration, away from the route labels.
+    drone(ax, samples[:, 60])
+    draw_revisit(ax, data, iso)
     for t in (0, 3, 6, 9, 12):
         x, y = iso(t, 0, 1.05)
         ax.plot([x, x + 1], [y, y - 2], c=MUTED, lw=0.48)
@@ -469,17 +470,89 @@ def isometric(fig, data):
     ax.text(174, 21, "$x$ (m)", fontsize=7.5, ha="center")
     ax.text(25, 34, "$y$ (m)", fontsize=7.5, ha="center")
     ax.plot(
-        [197, 203, 209, 215],
-        [10] * 4,
+        [128, 134, 140],
+        [6] * 3,
         marker="o",
         mfc="white",
-        mec=NAVY,
-        mew=0.58,
-        ms=2.35,
-        lw=0.76,
-        c=NAVY,
+        mec="#58758D",
+        mew=0.5,
+        ms=2.3,
+        ls="none",
     )
-    ax.text(219, 10, "探索采样点", va="center", fontsize=7.4)
+    ax.text(145, 6, "探索采样点", va="center", fontsize=7.05)
+    ax.plot([203, 221], [6, 6], c=NAVY, lw=1.05)
+    ax.text(225, 6, "重访真值", va="center", fontsize=7.05)
+
+
+def draw_revisit(ax, data, project=None):
+    """Render the same revisit, keeping exploration samples out of the polyline."""
+    from matplotlib import patheffects as pe
+
+    truth = data["truth"]
+    assert truth.shape == (97, 2)
+    assert np.linalg.norm(np.diff(truth, axis=0), axis=1).sum() == 24.0
+    pos = truth if project is None else project(*truth.T).T
+    (line,) = ax.plot(
+        *pos.T,
+        lw=1.01,
+        **style.line_style("truth"),
+        zorder=8,
+        path_effects=[pe.withStroke(linewidth=2.05, foreground="white")],
+    )
+    actual = line.get_xydata()
+    if project is not None:
+        origin = project(0, 0)
+        basis = np.column_stack([project(1, 0) - origin, project(0, 1) - origin])
+        actual = np.linalg.solve(basis, (actual - origin).T).T
+    np.testing.assert_allclose(actual, truth, atol=1e-10, rtol=0)
+    for idx, marker in ((0, "o"), (-1, "s")):
+        ax.plot(
+            *pos[idx],
+            ls="none",
+            marker=marker,
+            mfc="white" if idx == 0 else NAVY,
+            ms=3.55,
+            mec=NAVY if idx == 0 else "white",
+            mew=0.78,
+            zorder=16,
+            path_effects=[pe.withStroke(linewidth=1.45, foreground="white")],
+        )
+    offsets = (
+        ((-9, 7), (8, 7), (13, -3)) if project is None else ((-10, 1), (8, 10), (13, 5))
+    )
+    for i, name, offset in zip([*PAIR, data["drop"]], "PQY", offsets, strict=True):
+        ypoint = name == "Y"
+        color = Y_COLOR if ypoint else NAVY
+        ax.scatter(
+            *pos[i],
+            s=19 if ypoint else 13,
+            marker="D" if ypoint else "o",
+            fc=color,
+            ec="white",
+            lw=0.6,
+            zorder=17,
+        )
+        ax.annotate(
+            name,
+            pos[i],
+            xytext=offset,
+            textcoords="offset points",
+            ha="center",
+            va="center",
+            color=color,
+            weight="bold",
+            fontsize=7.6,
+            zorder=18,
+            annotation_clip=False,
+            path_effects=[pe.withStroke(linewidth=1.95, foreground="white")],
+            arrowprops={
+                "arrowstyle": "-",
+                "lw": 0.6,
+                "color": color,
+                "shrinkA": 0.3,
+                "path_effects": [pe.withStroke(linewidth=1.35, foreground="white")],
+            },
+        )
 
 
 def plan_view(fig, data):
@@ -531,20 +604,14 @@ def plan_view(fig, data):
         )
     aps, est = data["aps"][:, :2], data["est"]
     truth = data["truth"]
-    ax.plot(
-        *truth.T,
-        lw=1.01,
-        **style.line_style("truth"),
-        zorder=3,
-        path_effects=[pe.withStroke(linewidth=2.05, foreground="white")],
-    )
     for point in truth[PAIR]:
         ax.plot(
             *np.array([point, aps[AP]]).T,
-            lw=0.65,
-            c=MUTED,
+            lw=0.62,
+            ls=(0, (2, 1.9)),
+            c="#C5CDDA",
             zorder=4,
-            path_effects=[pe.withStroke(linewidth=1.6, foreground="white")],
+            path_effects=[pe.withStroke(linewidth=1.12, foreground=NAVY)],
         )
         v = aps[AP] - point
         n = v[::-1] * np.array([1, -1]) * 0.04
@@ -556,44 +623,7 @@ def plan_view(fig, data):
         )
     ax.scatter(*aps.T, s=31, **style.SIM_AP, lw=0.65, zorder=6)
     ax.scatter(*est.T, s=36, **style.SOURCE_ESTIMATE, lw=0.32, zorder=7)
-    ax.scatter(*truth[PAIR].T, s=15, marker="o", ec="white", fc=NAVY, lw=0.56, zorder=7)
-    for name, step, dx in zip("PQ", PAIR, [-9, 8]):
-        ax.annotate(
-            name,
-            truth[step],
-            xytext=(dx, 7),
-            textcoords="offset points",
-            ha="center",
-            va="center",
-            fontsize=7.9,
-            weight="bold",
-            color=NAVY,
-            zorder=8,
-            bbox={"fc": "white", "ec": "none", "pad": 0.15},
-            arrowprops={"arrowstyle": "-", "lw": 0.56, "color": NAVY, "shrinkA": 0},
-        )
-    y_point = truth[data["drop"]]
-    ax.scatter(*y_point, s=21, marker="D", fc=Y_COLOR, ec="white", lw=0.62, zorder=9)
-    ax.annotate(
-        "Y",
-        y_point,
-        xytext=(13, -3),
-        textcoords="offset points",
-        ha="center",
-        va="center",
-        color=Y_COLOR,
-        weight="bold",
-        fontsize=8.1,
-        zorder=10,
-        annotation_clip=False,
-        arrowprops={
-            "arrowstyle": "-",
-            "lw": 0.65,
-            "color": Y_COLOR,
-            "shrinkA": 0.5,
-            "path_effects": [pe.withStroke(linewidth=1.5, foreground="white")],
-        },
-    )
+    draw_revisit(ax, data)
     labels = [
         Line2D(
             [],
@@ -617,14 +647,30 @@ def plan_view(fig, data):
         ),
         Line2D([], [], c=NAVY, ls=style.WALL_DASH, lw=0.8, label="墙体轮廓"),
     ]
+    labels += [
+        Line2D(
+            [],
+            [],
+            ls="none",
+            marker="o",
+            ms=3.8,
+            mec=NAVY,
+            mfc="white",
+            mew=0.8,
+            label="重访起点",
+        ),
+        Line2D(
+            [], [], ls="none", marker="s", ms=3.7, mec=NAVY, mfc=NAVY, label="重访终点"
+        ),
+    ]
     fig.legend(
         handles=labels,
         loc="center right",
-        bbox_to_anchor=(209 / W, 84 / H),
+        bbox_to_anchor=(209 / W, 86 / H),
         ncol=1,
         handlelength=1.55,
         columnspacing=1.45,
-        labelspacing=0.63,
+        labelspacing=0.54,
         handletextpad=0.45,
         fontsize=7.25,
         borderaxespad=0,
@@ -642,10 +688,11 @@ def profiles(fig, data):
     heading(fig, 217, 105, "d", "位置误差 (m)")
     distance = np.arange(len(data["truth"])) * 0.25
     j = data["drop"]
-    x0, width = 249, 262
-    axes_c = [axes(fig, x0, y, width, 46) for y in (232, 176, 120)]
+    x0, width = 238, 251
+    powers = axes(fig, x0, 120, width, 160)
     errors = axes(fig, x0, 21, width, 71)
-    for ax in (*axes_c, errors):
+    errors.sharex(powers)
+    for ax in (powers, errors):
         ax.grid(axis="y", color=GRID, lw=0.46)
         ax.set_axisbelow(True)
         ax.set(xlim=(0, 24), xticks=range(0, 25, 4))
@@ -654,7 +701,7 @@ def profiles(fig, data):
             ax.axvline(distance[i], color="#93A7B9", lw=0.6, ls=(0, (2, 2)), zorder=1)
         ax.axvline(distance[j], color=Y_COLOR, lw=0.72, ls=(0, (3, 1.55)), zorder=1)
 
-    # Each separate power window spans 34 dB. The diamond is the measurement,
+    # Absolute dBm, one scale for every link. The diamond is the measurement,
     # not the noise-free ray or the map evaluated at the known test position.
     diamond = {
         "marker": "D",
@@ -665,34 +712,34 @@ def profiles(fig, data):
         "mfc": Y_COLOR,
         "color": Y_COLOR,
     }
-    for k, (ax, low, tick) in enumerate(
-        zip(axes_c, (-77, -63, -51), (-70, -60, -40), strict=True)
-    ):
+    bounds = (-75, -15)
+    powers.set(ylim=bounds, yticks=range(-70, -19, 10))
+    powers.tick_params(axis="x", length=0, labelbottom=False)
+    line1 = Line2D([], [], color=MUTED, lw=0.9, label="射线追踪")
+    line2 = Line2D([], [], color=MUTED, lw=0.9, ls=PRED_DASH, label="地图预测")
+    for k, color in enumerate(AP_COLORS):
         ray, pred = data["rays"][:, k], data["predictions"][:, k]
         obs = data["observed"][j, k]
         vals = np.r_[ray, pred, obs]
-        assert low < vals.min() < vals.max() < low + 34
-        ax.set(ylim=(low, low + 34), yticks=[tick, tick + 10, tick + 20])
-        ax.tick_params(axis="x", length=0, labelbottom=False)
-        text(
-            fig,
-            221,
-            ax.get_position().y0 * H + 23,
+        assert bounds[0] < vals.min() < vals.max() < bounds[1]
+        powers.plot(distance, ray, c=color, lw=0.73, zorder=3)
+        powers.plot(distance, pred, c=color, lw=0.93, ls=PRED_DASH, zorder=4)
+        powers.plot(distance[j], obs, **diamond, zorder=7)
+        powers.annotate(
             f"AP {k + 1}",
-            ha="center",
+            (distance[-1], (ray[-1] + pred[-1]) / 2),
+            xytext=(4.4, 0),
+            textcoords="offset points",
+            ha="left",
+            va="center",
+            color=color,
             weight="bold",
-            color=NAVY,
-            fontsize=7.25,
+            fontsize=7.4,
         )
-        (line1,) = ax.plot(distance, ray, c=NAVY, lw=0.72, label="射线追踪")
-        (line2,) = ax.plot(
-            distance, pred, c=TEAL, ls=(0, (3, 1.6)), lw=1.04, label="地图预测"
-        )
-        ax.plot(distance[j], obs, **diamond, zorder=7)
     # Direct labels identify the equidistant pair specifically on AP 3.
-    for i, tag, shift in zip(PAIR, "PQ", [(-10, 30), (5, 13.2)], strict=True):
+    for i, tag, shift in zip(PAIR, "PQ", [(-15, -29), (0, 26)], strict=True):
         val = data["rays"][i, AP]
-        ax = axes_c[AP]
+        ax = powers
         ax.scatter(distance[i], val, s=13, fc=NAVY, ec="white", lw=0.55, zorder=5)
         ax.annotate(
             f"{tag}  {val:.1f}".replace("-", "−"),
@@ -716,10 +763,10 @@ def profiles(fig, data):
             bbox={"fc": "white", "ec": "none", "pad": 0.25},
         )
     obs = data["observed"][j, 1]
-    axes_c[1].annotate(
+    powers.annotate(
         f"Y   {obs:.2f}".replace("-", "−"),
         (distance[j], obs),
-        xytext=(26, 14),
+        xytext=(27, 12),
         textcoords="offset points",
         ha="center",
         va="center",
@@ -847,6 +894,9 @@ def check_labels(page, facts):
     ):
         assert label in panel, label
     assert panel.count("重访路程(m)") == 1
+    assert panel.count("重访真值") >= 2
+    for tag in ("重访起点", "重访终点"):
+        assert tag in panel, tag
     y = facts["drop"]["current"]
     assert f"Y{y['obs_ap2_dbm']:.2f}" in panel
     assert f"第{y['step']}步{y['error_m']:.3f}m" in panel
