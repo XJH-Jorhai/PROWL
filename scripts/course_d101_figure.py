@@ -15,7 +15,9 @@ FILE = "d101_revisit.pdf"
 TRACE = "d101_revisit.csv"
 FILTER = "d101_filter.csv"
 DIAGNOSTIC = "step41.png"
-KEY, AP = "D101", 2  # zero-based AP, third column in the 2.4 GHz block
+KEY, AP = "D101", 2  # AP 3 for the spatial field and equal-distance pair only.
+LINKS = (0, 1, 2)  # First three test columns are the 2.4 GHz links.
+Y_COLOR = "#AE4D20"
 PAIR = [22, 30]  # illustrative, selected after simulation at a wall edge
 MUTED = "#435A71"
 W, H = 516, 304
@@ -47,10 +49,12 @@ def read_example(index, verify, runfile, read, trials, routes):
         np.testing.assert_array_equal(aps[:, :2], spec["ap_xy_m"])
         assert (aps[:, 2] == ph["ap_z_m"]).all()
         # Reconstruct the field from complex gains, before adding receiver noise.
-        cfr = room["cfr_complex"][AP].astype(np.complex128)
-        rss = room["rssi_dbm"][AP].astype(float)
-        field = ph["tx_power_dbm"] + 10 * np.log10(np.mean(abs(cfr) ** 2, axis=2))
-        np.testing.assert_allclose(field, rss, atol=1e-5, rtol=0, equal_nan=True)
+        cfr = room["cfr_complex"].astype(np.complex128)
+        fields = room["rssi_dbm"].astype(float)
+        assert cfr.shape == (len(LINKS), 40, 48, 64)
+        field = ph["tx_power_dbm"] + 10 * np.log10(np.mean(abs(cfr) ** 2, axis=-1))
+        np.testing.assert_allclose(field, fields, atol=1e-5, rtol=0, equal_nan=True)
+        rss = fields[AP]
         assert -75 < np.nanmin(rss) < np.nanmax(rss) < -20
         path, sigma = active["path"], active["sigma"]
         assert sigma.shape == rss.shape == (40, 48)
@@ -66,9 +70,12 @@ def read_example(index, verify, runfile, read, trials, routes):
         explore = (path[:, ::-1] + 0.5) * ph["step_m"]
         np.testing.assert_array_equal((cells[:, ::-1] + 0.5) * ph["step_m"], truth)
         y, x = cells.T
-        ray = rss[y, x]
-        predicted = active["prediction"][y, x, AP].astype(float)
-        obs = test["obs"][:, AP]
+        rays = fields[:, y, x].T
+        predictions = active["prediction"][y, x].astype(float)
+        observed = test["obs"][:, LINKS]
+        for series in (rays, predictions, observed):
+            assert series.shape == (97, 3) and np.isfinite(series).all()
+        ray, predicted, obs = (v[:, AP] for v in (rays, predictions, observed))
         tracks = {"off": base["off"], "act_power": active["power"]}
         for name, values in {"truth": truth, "obs": test["obs"], **tracks}.items():
             np.testing.assert_array_equal(values, more["j0_" + name])
@@ -103,8 +110,9 @@ def read_example(index, verify, runfile, read, trials, routes):
         "explore": explore,
         "sigma": sigma,
         "truth": truth,
-        "ray": ray,
-        "predicted": predicted,
+        "rays": rays,
+        "predictions": predictions,
+        "observed": observed,
         "errors": err,
     }
     facts = {
@@ -131,6 +139,53 @@ def read_example(index, verify, runfile, read, trials, routes):
         "cfr_cells": int(np.isfinite(rss).sum()),
         "route_points": len(cells),
     }
+    replay = json.loads(runfile("course_replay", "trace.json").read_bytes())
+    assert [r["step"] for r in replay] == list(range(1, 97))
+    np.testing.assert_allclose(
+        [r["error_m"] for r in replay], err["act_power"][1:], atol=1e-10, rtol=0
+    )
+    np.testing.assert_allclose(
+        [[r["true_x_m"], r["true_y_m"]] for r in replay], truth[1:], atol=1e-10, rtol=0
+    )
+    j = int(np.diff(err["act_power"]).argmin()) + 1
+    assert j == 41 and replay[j - 1]["resample_after"]
+    data["drop"] = j
+    data["replay"] = replay
+    facts["drop"] = {"previous": replay[j - 2], "current": replay[j - 1]}
+    # Check the actual noisy measurements entering all 96 PF updates. Step 0
+    # initializes the track and is not one of the updates in trace.json.
+    np.testing.assert_allclose(
+        [[r[f"obs_ap{k + 1}_dbm"] for k in LINKS] for r in replay],
+        observed[1:],
+        atol=1e-10,
+        rtol=0,
+    )
+    marks = dict(zip([*PAIR, j], "PQY", strict=True))
+    np.testing.assert_array_equal(
+        [r["distance_m"] for r in replay], np.arange(1, 97) * ph["step_m"]
+    )
+    facts["links_2p4_ghz"] = {
+        "ap_order": [k + 1 for k in LINKS],
+        "n_positions": len(truth),
+        "verified_updates": len(replay),
+        "markers": {name: i for i, name in marks.items()},
+        "y_xy_m": truth[j].tolist(),
+        "y_ray_dbm": rays[j].tolist(),
+        "y_observation_dbm": observed[j].tolist(),
+        "y_map_at_truth_dbm": predictions[j].tolist(),
+    }
+    from course_guard_report import FINAL
+
+    with np.load(FINAL / (KEY + ".npz")) as tracks:
+        np.testing.assert_array_equal(tracks["preset_0_biased_truth"], data["truth"])
+        guard_err = np.linalg.norm(
+            tracks["preset_0_biased_guard"] - data["truth"], axis=1
+        )
+        data["errors"]["guard"] = guard_err
+        facts["guard_ate_m"] = float(np.sqrt(np.mean(guard_err**2)))
+        facts["drop"]["guard_errors_m"] = guard_err[
+            data["drop"] - 1 : data["drop"] + 1
+        ].tolist()
     with (OUT / TRACE).open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(
@@ -146,10 +201,16 @@ def read_example(index, verify, runfile, read, trials, routes):
                 "ap3_map_at_truth_dbm",
                 "off_error_m",
                 "act_power_error_m",
+                *(
+                    f"ap{k}_{label}_dbm"
+                    for k in (1, 2)
+                    for label in ("ray", "observation", "map_at_truth")
+                ),
+                "guard_error_m",
             ]
         )
         for i, pos in enumerate(truth):
-            marker = "PQ"[PAIR.index(i)] if i in PAIR else ""
+            marker = marks.get(i, "")
             w.writerow(
                 [
                     i,
@@ -162,21 +223,14 @@ def read_example(index, verify, runfile, read, trials, routes):
                     predicted[i],
                     err["off"][i],
                     err["act_power"][i],
+                    *(
+                        series[i, k]
+                        for k in (0, 1)
+                        for series in (rays, observed, predictions)
+                    ),
+                    guard_err[i],
                 ]
             )
-    replay = json.loads(runfile("course_replay", "trace.json").read_bytes())
-    assert [r["step"] for r in replay] == list(range(1, 97))
-    np.testing.assert_allclose(
-        [r["error_m"] for r in replay], err["act_power"][1:], atol=1e-10, rtol=0
-    )
-    np.testing.assert_allclose(
-        [[r["true_x_m"], r["true_y_m"]] for r in replay], truth[1:], atol=1e-10, rtol=0
-    )
-    j = int(np.diff(err["act_power"]).argmin()) + 1
-    assert j == 41 and replay[j - 1]["resample_after"]
-    data["drop"] = j
-    data["replay"] = replay
-    facts["drop"] = {"previous": replay[j - 2], "current": replay[j - 1]}
     with (OUT / FILTER).open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(replay[0]))
         writer.writeheader()
@@ -283,15 +337,15 @@ def isometric(fig, data):
     )
     scale(
         fig,
-        18,
-        280,
-        85,
+        120,
+        296,
+        83,
         field,
         (-75, -20),
         [-75, -60, -40, -20],
         ["−75", "−60", "−40", "−20"],
     )
-    ax = axes(fig, 0, 98, 271, 183)
+    ax = axes(fig, 0, 153, 208, 137)
     ax.set(xlim=(0, 271), ylim=(0, 183), aspect="equal")
     ax.set_axis_off()
 
@@ -375,24 +429,24 @@ def isometric(fig, data):
         )
         ax.scatter(*foot, s=4, fc=NAVY, ec="white", lw=0.45, zorder=9)
         ax.scatter(*center, s=23, **style.SIM_AP, lw=0.55, zorder=10)
-        if i == AP:
-            ax.annotate(
-                "AP 3",
-                center,
-                xytext=(236, 49),
-                textcoords="data",
-                ha="left",
-                va="center",
-                color=NAVY,
-                fontsize=7.6,
-                zorder=11,
-                arrowprops={
-                    "arrowstyle": "-",
-                    "color": NAVY,
-                    "lw": 0.6,
-                    "path_effects": [pe.withStroke(linewidth=1.45, foreground="white")],
-                },
-            )
+        ax.annotate(
+            f"AP {i + 1}",
+            center,
+            xytext=[(37, 20), (64, 157), (245, 35)][i],
+            textcoords="data",
+            ha="center",
+            va="center",
+            color=NAVY,
+            fontsize=7.3,
+            zorder=11,
+            path_effects=[pe.withStroke(linewidth=1.65, foreground="white")],
+            arrowprops={
+                "arrowstyle": "-",
+                "color": NAVY,
+                "lw": 0.55,
+                "path_effects": [pe.withStroke(linewidth=1.35, foreground="white")],
+            },
+        )
     drone(ax, route[:, -1])
     for t in (0, 3, 6, 9, 12):
         x, y = iso(t, 0, 1.05)
@@ -433,19 +487,19 @@ def plan_view(fig, data):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Rectangle
 
-    heading(fig, 273, 297, "b", "反演衰减密度 (dB/m)")
+    heading(fig, 2, 144, "b", "反演衰减密度 (dB/m)")
     cmap = style.ATTENUATION
     scale(
         fig,
-        286,
-        280,
-        91,
+        120,
+        143,
+        83,
         cmap,
         (0, style.DENSITY_MAX),
         style.DENSITY_TICKS,
         style.DENSITY_LABELS,
     )
-    ax = axes(fig, 307, 116, 175.2, 146)
+    ax = axes(fig, 23, 20, 130.8, 109)
     ax.imshow(
         data["sigma"],
         extent=[0, 12, 0, 10],
@@ -518,6 +572,28 @@ def plan_view(fig, data):
             bbox={"fc": "white", "ec": "none", "pad": 0.15},
             arrowprops={"arrowstyle": "-", "lw": 0.56, "color": NAVY, "shrinkA": 0},
         )
+    y_point = truth[data["drop"]]
+    ax.scatter(*y_point, s=21, marker="D", fc=Y_COLOR, ec="white", lw=0.62, zorder=9)
+    ax.annotate(
+        "Y",
+        y_point,
+        xytext=(13, -3),
+        textcoords="offset points",
+        ha="center",
+        va="center",
+        color=Y_COLOR,
+        weight="bold",
+        fontsize=8.1,
+        zorder=10,
+        annotation_clip=False,
+        arrowprops={
+            "arrowstyle": "-",
+            "lw": 0.65,
+            "color": Y_COLOR,
+            "shrinkA": 0.5,
+            "path_effects": [pe.withStroke(linewidth=1.5, foreground="white")],
+        },
+    )
     labels = [
         Line2D(
             [],
@@ -544,8 +620,8 @@ def plan_view(fig, data):
     fig.legend(
         handles=labels,
         loc="center right",
-        bbox_to_anchor=(0.989, 284 / H),
-        ncol=2,
+        bbox_to_anchor=(209 / W, 84 / H),
+        ncol=1,
         handlelength=1.55,
         columnspacing=1.45,
         labelspacing=0.63,
@@ -557,42 +633,112 @@ def plan_view(fig, data):
 
 
 def profiles(fig, data):
+    """One distance axis for all three APs and the error at the same sample."""
+    from matplotlib import patheffects as pe
+    from matplotlib.lines import Line2D
     from matplotlib.ticker import FormatStrFormatter
 
-    heading(fig, 2, 86, "c", "AP 3 链路功率 (dBm)")
-    heading(fig, 273, 86, "d", "位置误差 (m)")
-    powers, errors = (axes(fig, x, 21, 218, 53) for x in (25, 292))
-    distance = np.arange(97) * 0.25
-    for ax in (powers, errors):
+    heading(fig, 217, 297, "c", "重访链路功率 (dBm)")
+    heading(fig, 217, 105, "d", "位置误差 (m)")
+    distance = np.arange(len(data["truth"])) * 0.25
+    j = data["drop"]
+    x0, width = 249, 262
+    axes_c = [axes(fig, x0, y, width, 46) for y in (232, 176, 120)]
+    errors = axes(fig, x0, 21, width, 71)
+    for ax in (*axes_c, errors):
         ax.grid(axis="y", color=GRID, lw=0.46)
         ax.set_axisbelow(True)
         ax.set(xlim=(0, 24), xticks=range(0, 25, 4))
-        ax.set_xlabel("重访路程 (m)", labelpad=1)
         ax.tick_params(labelsize=7.1)
-        for j in PAIR:
-            ax.axvline(distance[j], color="#99AABB", lw=0.58, ls=(0, (2, 2)), zorder=1)
-    powers.set(ylim=(-50, -20), yticks=[-50, -40, -30, -20])
-    powers.plot(
-        distance,
-        data["ray"],
-        c=NAVY,
-        marker="o",
-        ms=1.75,
-        mew=0.32,
-        mec="white",
-        lw=0.64,
-        label="射线追踪",
-    )
-    powers.plot(
-        distance,
-        data["predicted"],
-        c=TEAL,
-        lw=1.06,
-        ls=(0, (3, 1.65)),
-        label="地图预测",
+        for i in PAIR:
+            ax.axvline(distance[i], color="#93A7B9", lw=0.6, ls=(0, (2, 2)), zorder=1)
+        ax.axvline(distance[j], color=Y_COLOR, lw=0.72, ls=(0, (3, 1.55)), zorder=1)
+
+    # Each separate power window spans 34 dB. The diamond is the measurement,
+    # not the noise-free ray or the map evaluated at the known test position.
+    diamond = {
+        "marker": "D",
+        "ms": 4.3,
+        "ls": "none",
+        "mec": "white",
+        "mew": 0.6,
+        "mfc": Y_COLOR,
+        "color": Y_COLOR,
+    }
+    for k, (ax, low, tick) in enumerate(
+        zip(axes_c, (-77, -63, -51), (-70, -60, -40), strict=True)
+    ):
+        ray, pred = data["rays"][:, k], data["predictions"][:, k]
+        obs = data["observed"][j, k]
+        vals = np.r_[ray, pred, obs]
+        assert low < vals.min() < vals.max() < low + 34
+        ax.set(ylim=(low, low + 34), yticks=[tick, tick + 10, tick + 20])
+        ax.tick_params(axis="x", length=0, labelbottom=False)
+        text(
+            fig,
+            221,
+            ax.get_position().y0 * H + 23,
+            f"AP {k + 1}",
+            ha="center",
+            weight="bold",
+            color=NAVY,
+            fontsize=7.25,
+        )
+        (line1,) = ax.plot(distance, ray, c=NAVY, lw=0.72, label="射线追踪")
+        (line2,) = ax.plot(
+            distance, pred, c=TEAL, ls=(0, (3, 1.6)), lw=1.04, label="地图预测"
+        )
+        ax.plot(distance[j], obs, **diamond, zorder=7)
+    # Direct labels identify the equidistant pair specifically on AP 3.
+    for i, tag, shift in zip(PAIR, "PQ", [(-10, 30), (5, 13.2)], strict=True):
+        val = data["rays"][i, AP]
+        ax = axes_c[AP]
+        ax.scatter(distance[i], val, s=13, fc=NAVY, ec="white", lw=0.55, zorder=5)
+        ax.annotate(
+            f"{tag}  {val:.1f}".replace("-", "−"),
+            (distance[i], val),
+            xytext=shift,
+            textcoords="offset points",
+            ha="center",
+            va="center",
+            weight="bold",
+            fontsize=6.95,
+            color=NAVY,
+            zorder=6,
+            arrowprops={
+                "arrowstyle": "-",
+                "lw": 0.52,
+                "color": NAVY,
+                "shrinkA": 0.5,
+                "shrinkB": 2.2,
+                "path_effects": [pe.withStroke(linewidth=1.30, foreground="white")],
+            },
+            bbox={"fc": "white", "ec": "none", "pad": 0.25},
+        )
+    obs = data["observed"][j, 1]
+    axes_c[1].annotate(
+        f"Y   {obs:.2f}".replace("-", "−"),
+        (distance[j], obs),
+        xytext=(26, 14),
+        textcoords="offset points",
+        ha="center",
+        va="center",
+        color=Y_COLOR,
+        weight="bold",
+        fontsize=7.15,
+        zorder=8,
+        arrowprops={
+            "arrowstyle": "-",
+            "lw": 0.6,
+            "color": Y_COLOR,
+            "shrinkA": 0.4,
+            "shrinkB": 3,
+        },
+        bbox={"fc": "white", "ec": "none", "pad": 0.3},
     )
     errors.set(ylim=(0, 2.5), yticks=np.arange(0, 2.6, 0.5))
     errors.yaxis.set_major_formatter(FormatStrFormatter("%g"))
+    errors.set_xlabel("重访路程 (m)", labelpad=1)
     for k, role in (("off", "off"), ("act_power", "old"), ("guard", "guard")):
         errors.plot(
             distance,
@@ -600,74 +746,62 @@ def profiles(fig, data):
             lw=1.1 if role == "guard" else 1.0,
             **style.line_style(role),
         )
-    power_color = style.POSITION["old"].color
-    for j, tag, shift in zip(PAIR, "PQ", [(22, -7), (-14, 14)]):
-        p = data["ray"][j]
-        powers.scatter(distance[j], p, s=12, fc=NAVY, ec="white", lw=0.48, zorder=5)
-        powers.annotate(
-            f"{tag}  {p:.1f}".replace("-", "−"),
-            (distance[j], p),
-            xytext=shift,
-            textcoords="offset points",
-            color=NAVY,
-            weight="bold",
-            fontsize=7.2,
-            ha="center",
-            va="center",
-            arrowprops={"arrowstyle": "-", "lw": 0.52, "color": NAVY, "shrinkA": 0},
-            bbox={"fc": "white", "ec": "none", "pad": 0.15},
-        )
+    for i, tag in zip([*PAIR, j], "PQY", strict=True):
         errors.text(
-            distance[j],
-            2.22,
+            distance[i],
+            2.24,
             tag,
-            va="center",
             ha="center",
-            color=NAVY,
+            va="center",
             weight="bold",
-            fontsize=7.3,
+            fontsize=7.5,
+            color=Y_COLOR if i == j else NAVY,
             bbox={"fc": "white", "ec": "none", "pad": 0.15},
         )
-        errors.scatter(
-            distance[j],
-            data["errors"]["act_power"][j],
-            s=12,
-            fc=power_color,
-            ec="white",
-            lw=0.5,
-            zorder=5,
-        )
-    j = data["drop"]
-    spot = distance[j], data["errors"]["act_power"][j]
-    errors.scatter(*spot, s=14, ec=power_color, fc="white", lw=0.88, zorder=6)
+        if i != j:
+            errors.scatter(
+                distance[i],
+                data["errors"]["act_power"][i],
+                s=13,
+                fc=style.POSITION["old"].color,
+                ec="white",
+                lw=0.55,
+                zorder=5,
+            )
+    here = distance[j], data["errors"]["act_power"][j]
+    errors.plot(*here, **diamond, zorder=8)
     errors.annotate(
-        f"第 {j} 步",
-        spot,
-        xytext=(14, 0.78),
+        f"第 {j} 步   {here[1]:.3f} m",
+        here,
+        xytext=(15.7, 0.77),
         ha="center",
         va="center",
-        fontsize=7.05,
-        color=power_color,
         weight="bold",
+        fontsize=7.05,
+        color=Y_COLOR,
         arrowprops={
             "arrowstyle": "-",
-            "lw": 0.58,
-            "color": power_color,
-            "shrinkA": 1,
-            "shrinkB": 2.5,
+            "lw": 0.62,
+            "color": Y_COLOR,
+            "shrinkA": 0.2,
+            "shrinkB": 3,
         },
         bbox={"fc": "white", "ec": "none", "pad": 0.2},
     )
-    for ax in (powers, errors):
-        ax.legend(
+    for y, lines in [
+        (297, [line1, line2, Line2D([], [], **diamond, label="Y 点观测")]),
+        (105, errors.get_legend_handles_labels()[0]),
+    ]:
+        fig.legend(
+            handles=lines,
             loc="center right",
-            bbox_to_anchor=(1.016, 1.225),
-            ncol=3 if ax is errors else 2,
-            fontsize=6.85 if ax is errors else 7.35,
+            bbox_to_anchor=(512 / W, y / H),
+            ncol=3,
+            fontsize=7.15,
             frameon=False,
-            handlelength=1.55,
-            handletextpad=0.48,
-            columnspacing=0.98,
+            handlelength=1.65,
+            handletextpad=0.5,
+            columnspacing=1.32,
             borderaxespad=0,
         )
 
@@ -676,16 +810,6 @@ def export(index, verify, runfile, read, trials, routes):
     import matplotlib.pyplot as plt
 
     data, facts = read_example(index, verify, runfile, read, trials, routes)
-    from course_guard_report import FINAL
-
-    with np.load(FINAL / (KEY + ".npz")) as tracks:
-        np.testing.assert_array_equal(tracks["preset_0_biased_truth"], data["truth"])
-        err = np.linalg.norm(tracks["preset_0_biased_guard"] - data["truth"], axis=1)
-        data["errors"]["guard"] = err
-        facts["guard_ate_m"] = float(np.sqrt(np.mean(err**2)))
-        facts["drop"]["guard_errors_m"] = err[
-            data["drop"] - 1 : data["drop"] + 1
-        ].tolist()
     course_step41.render(
         data["replay"], facts["drop"]["guard_errors_m"], OUT / DIAGNOSTIC
     )
@@ -708,7 +832,9 @@ def check_labels(page, facts):
         "第41步",
         "AP3接收功率",
         "反演衰减密度",
-        "AP3链路功率",
+        "重访链路功率",
+        "Y点观测",
+        *(f"AP{i}" for i in (1, 2, 3)),
         "位置误差",
         "探索采样点",
         *(
@@ -720,7 +846,10 @@ def check_labels(page, facts):
         "错位隔墙",
     ):
         assert label in panel, label
-    assert panel.count("重访路程(m)") == 2
+    assert panel.count("重访路程(m)") == 1
+    y = facts["drop"]["current"]
+    assert f"Y{y['obs_ap2_dbm']:.2f}" in panel
+    assert f"第{y['step']}步{y['error_m']:.3f}m" in panel
     for tag, v in zip("PQ", facts["ray_dbm"]):
         assert f"{tag}{v:.1f}" in panel
     for value in (
