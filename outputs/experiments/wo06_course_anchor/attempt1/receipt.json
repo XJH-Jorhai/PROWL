@@ -1,0 +1,17 @@
+{
+  "public_subset": true,
+  "ok": true,
+  "outputs": {
+    "D101.npz": "d544e60117ad23d57a5a959e01fd2866ebb46f4f48dedee7e0efadff6b0aebc0",
+    "D103.npz": "ee10055395ace09c951570db96d19b058121a347eeeaae5fa03f7c46bc9e2d74",
+    "D107.npz": "84f0aa24d13b29fd0ea9c7eb8ddaf7751655b0311d59e2670378fb3575558013",
+    "E109.npz": "f4f19c0dab8cf24bad1e19bc341693b9f5e60fbe08ef3d482194480460799614",
+    "E113.npz": "9c2bc59e0cc145cee705a4595a33b3a2da3d8c0e1946fc2e4cd9a37588e94ee9",
+    "E127.npz": "2ba904585675eface57cbdc97966b9601aae76c812f0c9bc76dd9ee0e08f3725",
+    "F131.npz": "240f0cf3515caa3fc86b491dd9d5847f8dede2ba09130e1525c40769a30feed6",
+    "F137.npz": "d3a3d662ab03b8ca6cfcf243b9dfe86f95673cb637da5acdbe2e3450de930fe3",
+    "F139.npz": "39dd8c7ce543077e46da0ec0d878e6cba82f16e448c149ea48c04e95b67fa0de",
+    "metrics.json": "cec9935a1aaf7b37a193567352da71db6299c54dd909d0f85449fef36a071553",
+    "input.json": "7fd838ba9c0f17fba0c56c3680ea3bce213e938d906bfd13af964e5af141ffa9"
+  }
+}

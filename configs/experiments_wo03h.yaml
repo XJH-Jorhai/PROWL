@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "wo03e": "47e0dead5de9e04d61f8b576faa4a2f4ee35bca6e787a072247445379f49d180",
+    "wo03f": "1cf616dc156e4cc0a1c56e4ec25bd1068649a04ff6c1c7959abbd17d0a1dc14d",
+    "wo03g": "9672117000d57f6038de30b046ac853f57ae3dd2cd39804111d2ffa00caf7db2",
+    "weights": "323fc304bf278bdc45545ecf2bf96708be9d7228925bb6a0838b5c2b3da6c3b1"
+  },
+  "selection": {
+    "tau_los": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "s_los": 2,
+    "lambda_los": [
+      2,
+      5,
+      10
+    ],
+    "beta_asym": [
+      1.25,
+      2
+    ],
+    "steps": 150,
+    "min_f1_ratio": 0.9,
+    "min_recall_ratio": 0.75,
+    "criterion": "minimum mean synthetic air false alarm rate subject to F1 and recall retention; break ties by F1"
+  },
+  "min_far_reduction": 0.2
+}

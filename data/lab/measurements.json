@@ -1,0 +1,4620 @@
+{
+  "recordings": [
+    {
+      "tile_xy": [
+        6,
+        6
+      ],
+      "channel": 1,
+      "xy_m": [
+        3.0250000000000004,
+        3.0250000000000004
+      ],
+      "gain_db": 11.0,
+      "frames": 280,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -13.619452039173076,
+      "peak_component_fs": 0.5455322265625,
+      "sha256": "a7f38fb03438d8e7f02b22cbe4a5955211197debb0c4a372872beaab334a06b0",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "tile_xy": [
+        6,
+        6
+      ],
+      "channel": 5,
+      "xy_m": [
+        3.0250000000000004,
+        3.0250000000000004
+      ],
+      "gain_db": 35.0,
+      "frames": 1,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.24850708051316,
+      "peak_component_fs": 0.48419189453125,
+      "sha256": "0da8be8daed4abf20d4f9b71161b80a902794aa08af292720f3fbc9546bc5c18",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 1.628513
+    },
+    {
+      "tile_xy": [
+        6,
+        6
+      ],
+      "channel": 6,
+      "xy_m": [
+        3.0250000000000004,
+        3.0250000000000004
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.397003173828125,
+      "sha256": "508b9537d5e229be8abd3f6f1c9bd3f18d58309cb49263ea8992f31b4effff7f",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 3.039749
+    },
+    {
+      "tile_xy": [
+        6,
+        6
+      ],
+      "channel": 11,
+      "xy_m": [
+        3.0250000000000004,
+        3.0250000000000004
+      ],
+      "gain_db": 40.0,
+      "frames": 0,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.2080078125,
+      "sha256": "4a3b56bf0715b03eb62963cf5201c687f2f25e1921817fdbad59622470d44004",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 4.39185
+    },
+    {
+      "tile_xy": [
+        6,
+        7
+      ],
+      "channel": 1,
+      "xy_m": [
+        3.0250000000000004,
+        3.575
+      ],
+      "gain_db": 11.0,
+      "frames": 108,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -17.817427888639557,
+      "peak_component_fs": 0.3775634765625,
+      "sha256": "c6a381e4ed8d6a58a339fa0dd2267bfa1abc88352ba63e1f3c5097553912d84a",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2202.718624
+    },
+    {
+      "tile_xy": [
+        6,
+        7
+      ],
+      "channel": 5,
+      "xy_m": [
+        3.0250000000000004,
+        3.575
+      ],
+      "gain_db": 35.0,
+      "frames": 11,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.907825123812955,
+      "peak_component_fs": 0.286651611328125,
+      "sha256": "ba25a8afe1a7dffb0f08ba08912ae181dc0611f8b456a25b61a41ee04c623e1a",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2204.579004
+    },
+    {
+      "tile_xy": [
+        6,
+        7
+      ],
+      "channel": 6,
+      "xy_m": [
+        3.0250000000000004,
+        3.575
+      ],
+      "gain_db": 38.0,
+      "frames": 2,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -54.84232625742229,
+      "peak_component_fs": 0.21148681640625,
+      "sha256": "76f5737a34ce710e3612b7996c8cc5b9adaea68b66100e198290e3fb189f1345",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2206.193463
+    },
+    {
+      "tile_xy": [
+        6,
+        7
+      ],
+      "channel": 11,
+      "xy_m": [
+        3.0250000000000004,
+        3.575
+      ],
+      "gain_db": 40.0,
+      "frames": 10,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -36.515943732206075,
+      "peak_component_fs": 0.135498046875,
+      "sha256": "d2a46f3c680adf5d5f095be917741f2fc71560d83ff948d3ce7ad33b52ac953e",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2207.834907
+    },
+    {
+      "tile_xy": [
+        8,
+        7
+      ],
+      "channel": 1,
+      "xy_m": [
+        4.125,
+        3.575
+      ],
+      "gain_db": 11.0,
+      "frames": 44,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -24.70845547437703,
+      "peak_component_fs": 0.126129150390625,
+      "sha256": "89b129109a196a2a9b11b75b799369d621f573a22dd1e1196b5e9928bfd2e63c",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2252.477975
+    },
+    {
+      "tile_xy": [
+        8,
+        7
+      ],
+      "channel": 5,
+      "xy_m": [
+        4.125,
+        3.575
+      ],
+      "gain_db": 35.0,
+      "frames": 0,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.163177490234375,
+      "sha256": "562da72c55156b72eb7bb43923391e09beebb756da303845bc47adcc6ef5886c",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2270.90656
+    },
+    {
+      "tile_xy": [
+        8,
+        7
+      ],
+      "channel": 6,
+      "xy_m": [
+        4.125,
+        3.575
+      ],
+      "gain_db": 38.0,
+      "frames": 3,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -51.25274686304137,
+      "peak_component_fs": 0.087371826171875,
+      "sha256": "12a4a4e9fb98c76e1b59155eb4bb914e5146bd59a56b2b288662087e0f4385da",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2272.708928
+    },
+    {
+      "tile_xy": [
+        8,
+        7
+      ],
+      "channel": 11,
+      "xy_m": [
+        4.125,
+        3.575
+      ],
+      "gain_db": 40.0,
+      "frames": 6,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -38.19652144543089,
+      "peak_component_fs": 0.30999755859375,
+      "sha256": "9a0633156b63f47044cd0c79069a779231370cc23ce1504e388ddffc74dccffe",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2274.818436
+    },
+    {
+      "tile_xy": [
+        8,
+        9
+      ],
+      "channel": 1,
+      "xy_m": [
+        4.125,
+        4.675000000000001
+      ],
+      "gain_db": 11.0,
+      "frames": 49,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -25.671489829499336,
+      "peak_component_fs": 0.127105712890625,
+      "sha256": "1c4bbefcdea2f6022916d1a41e78a0929eb176ff9b5c9811ca72f9185e28fd65",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2325.063566
+    },
+    {
+      "tile_xy": [
+        8,
+        9
+      ],
+      "channel": 5,
+      "xy_m": [
+        4.125,
+        4.675000000000001
+      ],
+      "gain_db": 35.0,
+      "frames": 7,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -47.396034855690345,
+      "peak_component_fs": 0.09930419921875,
+      "sha256": "b07080ab782d6ded8e3c431ab591992d48d38f0712946d619f03af2afbcd5cb2",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2326.800356
+    },
+    {
+      "tile_xy": [
+        8,
+        9
+      ],
+      "channel": 6,
+      "xy_m": [
+        4.125,
+        4.675000000000001
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.11395263671875,
+      "sha256": "80ac60201619e1905b645ce5717da051d76f8b14fa9f69d912c41f759288ae1a",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2328.360645
+    },
+    {
+      "tile_xy": [
+        8,
+        9
+      ],
+      "channel": 11,
+      "xy_m": [
+        4.125,
+        4.675000000000001
+      ],
+      "gain_db": 40.0,
+      "frames": 19,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -40.769165494983596,
+      "peak_component_fs": 0.1397705078125,
+      "sha256": "e2a1848ba9b843a0e20f6825e943fd70455c8bdffd8c69dc8876b1fbc23dace3",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2329.895836
+    },
+    {
+      "tile_xy": [
+        8,
+        11
+      ],
+      "channel": 1,
+      "xy_m": [
+        4.125,
+        5.775
+      ],
+      "gain_db": 11.0,
+      "frames": 54,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -29.014025483796996,
+      "peak_component_fs": 0.085235595703125,
+      "sha256": "c22e119178cf25cd8c0938237ac006bab51d7c07a0c01f4d34c1a07f844490ea",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2380.764148
+    },
+    {
+      "tile_xy": [
+        8,
+        11
+      ],
+      "channel": 5,
+      "xy_m": [
+        4.125,
+        5.775
+      ],
+      "gain_db": 35.0,
+      "frames": 14,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -44.603353912249396,
+      "peak_component_fs": 0.075958251953125,
+      "sha256": "60699280275364cfb911eb9541827e1474060919c3120d87382372af06e7880f",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2383.265388
+    },
+    {
+      "tile_xy": [
+        8,
+        11
+      ],
+      "channel": 6,
+      "xy_m": [
+        4.125,
+        5.775
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.158905029296875,
+      "sha256": "a601b67b3ad5fdfddbb45f5b0d6dffbb84a93f204afa903e9a5baa65cd2e609e",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2384.802041
+    },
+    {
+      "tile_xy": [
+        8,
+        11
+      ],
+      "channel": 11,
+      "xy_m": [
+        4.125,
+        5.775
+      ],
+      "gain_db": 40.0,
+      "frames": 10,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -41.75292193179276,
+      "peak_component_fs": 0.125762939453125,
+      "sha256": "5284c2e252ef41ada16d0df45e20097a2af5a93cf1a2f0d3e5ce72c572fc3c06",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2386.303568
+    },
+    {
+      "tile_xy": [
+        13,
+        7
+      ],
+      "channel": 1,
+      "xy_m": [
+        6.875000000000001,
+        3.575
+      ],
+      "gain_db": 11.0,
+      "frames": 23,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -30.296969607619605,
+      "peak_component_fs": 0.06591796875,
+      "sha256": "1edfd27064bdea5509618011b1d706526460b11194386c7555d8e357174d6ed1",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2433.223715
+    },
+    {
+      "tile_xy": [
+        13,
+        7
+      ],
+      "channel": 5,
+      "xy_m": [
+        6.875000000000001,
+        3.575
+      ],
+      "gain_db": 35.0,
+      "frames": 1,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.292960517299534,
+      "peak_component_fs": 0.10107421875,
+      "sha256": "c930c7bb982dbdf676f3b4ef53ddd21a59ff42cee0c8d5540e1922ae90824c25",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2436.275049
+    },
+    {
+      "tile_xy": [
+        13,
+        7
+      ],
+      "channel": 6,
+      "xy_m": [
+        6.875000000000001,
+        3.575
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.252655029296875,
+      "sha256": "254a3411423e37831f0f7a1efb865ded10ed95bcbaed42415c4d735b3af88484",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2454.156624
+    },
+    {
+      "tile_xy": [
+        13,
+        7
+      ],
+      "channel": 11,
+      "xy_m": [
+        6.875000000000001,
+        3.575
+      ],
+      "gain_db": 40.0,
+      "frames": 18,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -38.30563835839045,
+      "peak_component_fs": 0.20220947265625,
+      "sha256": "63a5f5de9b0e82db68a9949e3c885e8a1ac4621b7702f73c71a76428e15dd2eb",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2455.887749
+    },
+    {
+      "tile_xy": [
+        16,
+        7
+      ],
+      "channel": 1,
+      "xy_m": [
+        8.525,
+        3.575
+      ],
+      "gain_db": 11.0,
+      "frames": 29,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -27.768955752786976,
+      "peak_component_fs": 0.1220703125,
+      "sha256": "e5136628ae0a5c5035007ccf9d0159ef74284330e347eeb552b3866a3c25af06",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2503.315227
+    },
+    {
+      "tile_xy": [
+        16,
+        7
+      ],
+      "channel": 5,
+      "xy_m": [
+        8.525,
+        3.575
+      ],
+      "gain_db": 35.0,
+      "frames": 12,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -45.75035546311733,
+      "peak_component_fs": 0.44183349609375,
+      "sha256": "d6d55da4b714e1bb95d9b77f8f503190439c540863b2e854ee4f1020da56030b",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2511.540827
+    },
+    {
+      "tile_xy": [
+        16,
+        7
+      ],
+      "channel": 6,
+      "xy_m": [
+        8.525,
+        3.575
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.19921875,
+      "sha256": "e7c6338e9a095134e43a99a88bce5c5760e86d67ccf8ffbfd612f3d422206fbd",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2513.702533
+    },
+    {
+      "tile_xy": [
+        16,
+        7
+      ],
+      "channel": 11,
+      "xy_m": [
+        8.525,
+        3.575
+      ],
+      "gain_db": 40.0,
+      "frames": 9,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -39.56670304301666,
+      "peak_component_fs": 0.184478759765625,
+      "sha256": "4641ad0fde727a61483686b04bc23620603980484cb7daef96f1dc672221a9c8",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 2515.668928
+    },
+    {
+      "tile_xy": [
+        17,
+        7
+      ],
+      "channel": 1,
+      "xy_m": [
+        9.075000000000001,
+        3.575
+      ],
+      "gain_db": 11.0,
+      "frames": 163,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -31.89792030612297,
+      "peak_component_fs": 0.0914306640625,
+      "sha256": "a61ad9c08b96d3be9eaacad16d20a8c04a25c8eeef5bfa64c4f01df6f556abd8",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5127.776888
+    },
+    {
+      "tile_xy": [
+        17,
+        7
+      ],
+      "channel": 5,
+      "xy_m": [
+        9.075000000000001,
+        3.575
+      ],
+      "gain_db": 35.0,
+      "frames": 9,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -51.78368774202566,
+      "peak_component_fs": 0.095428466796875,
+      "sha256": "696a0ab9ff3adc07ab819e2d34832e08e5468f5b5eacd290de5b355ca4ffd357",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5129.489474
+    },
+    {
+      "tile_xy": [
+        17,
+        7
+      ],
+      "channel": 6,
+      "xy_m": [
+        9.075000000000001,
+        3.575
+      ],
+      "gain_db": 38.0,
+      "frames": 1,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -50.11558994807825,
+      "peak_component_fs": 0.168914794921875,
+      "sha256": "c7a34b58092a6dd77b34224aa74967ab8c71debe9900c6f4b59685fceb025b89",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5130.925565
+    },
+    {
+      "tile_xy": [
+        17,
+        7
+      ],
+      "channel": 11,
+      "xy_m": [
+        9.075000000000001,
+        3.575
+      ],
+      "gain_db": 40.0,
+      "frames": 16,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -42.23029604695087,
+      "peak_component_fs": 0.12322998046875,
+      "sha256": "a86ee1232ad2c09c2058e7f858beb0ec09c8e7fe81bbdb55445a12b6d05f98d3",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5132.886708
+    },
+    {
+      "tile_xy": [
+        18,
+        11
+      ],
+      "channel": 1,
+      "xy_m": [
+        9.625,
+        5.775
+      ],
+      "gain_db": 11.0,
+      "frames": 178,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -29.140670448704924,
+      "peak_component_fs": 0.118072509765625,
+      "sha256": "e074318f2cf90bf001c7d3b8541c3d8669db742a5f405d6bddd7877291b3b17d",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5366.582613
+    },
+    {
+      "tile_xy": [
+        18,
+        11
+      ],
+      "channel": 5,
+      "xy_m": [
+        9.625,
+        5.775
+      ],
+      "gain_db": 35.0,
+      "frames": 4,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -49.84185629054984,
+      "peak_component_fs": 0.058868408203125,
+      "sha256": "3081e633fd8a88591716ec229ed6bc41963df924045a759cb0f5576ef606d736",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5368.389283
+    },
+    {
+      "tile_xy": [
+        18,
+        11
+      ],
+      "channel": 6,
+      "xy_m": [
+        9.625,
+        5.775
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.112884521484375,
+      "sha256": "1c25e7fd41f0b60f1606b53aace694e1f903217a1e913e5416fcd88339315fbd",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5369.963391
+    },
+    {
+      "tile_xy": [
+        18,
+        11
+      ],
+      "channel": 11,
+      "xy_m": [
+        9.625,
+        5.775
+      ],
+      "gain_db": 40.0,
+      "frames": 4,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -38.70730041768164,
+      "peak_component_fs": 0.13104248046875,
+      "sha256": "77c6e2ebcc9748ac79c237e98808678f0c71b7ca728a324d6b3f99a8bc29b9ae",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5371.640664
+    },
+    {
+      "tile_xy": [
+        19,
+        11
+      ],
+      "channel": 1,
+      "xy_m": [
+        10.175,
+        5.775
+      ],
+      "gain_db": 11.0,
+      "frames": 30,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -29.18985640982443,
+      "peak_component_fs": 0.07672119140625,
+      "sha256": "6f448c1cfbb3a97035edace322592c16daf7a825cecc82bdb8bbbfbab4778a88",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5413.955108
+    },
+    {
+      "tile_xy": [
+        19,
+        11
+      ],
+      "channel": 5,
+      "xy_m": [
+        10.175,
+        5.775
+      ],
+      "gain_db": 35.0,
+      "frames": 2,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -44.71820474122185,
+      "peak_component_fs": 0.06707763671875,
+      "sha256": "01ce308a2697dfbe6f5c5adb0ba0f81eee1c89efc37987f541c6bec3ce3163f6",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5417.156381
+    },
+    {
+      "tile_xy": [
+        19,
+        11
+      ],
+      "channel": 6,
+      "xy_m": [
+        10.175,
+        5.775
+      ],
+      "gain_db": 38.0,
+      "frames": 4,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.25219059719551,
+      "peak_component_fs": 0.07220458984375,
+      "sha256": "f21683491cc7859023e1c85604a5fc59da5b207bfa4762558472ab3ff81980ac",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5419.518079
+    },
+    {
+      "tile_xy": [
+        19,
+        11
+      ],
+      "channel": 11,
+      "xy_m": [
+        10.175,
+        5.775
+      ],
+      "gain_db": 40.0,
+      "frames": 26,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -41.508248361482146,
+      "peak_component_fs": 0.182891845703125,
+      "sha256": "cf094f98a93e903c7e408440457244bc74e96f1231c46a339b85cae653a5a926",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5421.067645
+    },
+    {
+      "tile_xy": [
+        20,
+        8
+      ],
+      "channel": 1,
+      "xy_m": [
+        10.725000000000001,
+        4.125
+      ],
+      "gain_db": 11.0,
+      "frames": 41,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -36.92235643672015,
+      "peak_component_fs": 0.046783447265625,
+      "sha256": "c3f31b76e760e709510cbf2a7e741ba11da0e03fd5a259507e83a3c3910e7fe5",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5640.683156
+    },
+    {
+      "tile_xy": [
+        20,
+        8
+      ],
+      "channel": 5,
+      "xy_m": [
+        10.725000000000001,
+        4.125
+      ],
+      "gain_db": 35.0,
+      "frames": 2,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -49.82164629061673,
+      "peak_component_fs": 0.100128173828125,
+      "sha256": "45a94514a4f6efdf334e318fbc42e81c276e4e3b82d19ea0ff0a668e4eb18d99",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5642.373007
+    },
+    {
+      "tile_xy": [
+        20,
+        8
+      ],
+      "channel": 6,
+      "xy_m": [
+        10.725000000000001,
+        4.125
+      ],
+      "gain_db": 38.0,
+      "frames": 1,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -50.899539173090105,
+      "peak_component_fs": 0.085235595703125,
+      "sha256": "4bbbdd0d76c0dad36f268df84e15b7086e9104c40d01081b8a0e7fc36e7623c0",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5643.888697
+    },
+    {
+      "tile_xy": [
+        20,
+        8
+      ],
+      "channel": 11,
+      "xy_m": [
+        10.725000000000001,
+        4.125
+      ],
+      "gain_db": 40.0,
+      "frames": 22,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -48.090546360669165,
+      "peak_component_fs": 0.089508056640625,
+      "sha256": "22dacbe7c05fc4d8ee023aa75c1ff4bacff1d08166054fbd1d1d99bc2056e9a2",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5645.335446
+    },
+    {
+      "tile_xy": [
+        21,
+        8
+      ],
+      "channel": 1,
+      "xy_m": [
+        11.275,
+        4.125
+      ],
+      "gain_db": 11.0,
+      "frames": 154,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -39.094165671238244,
+      "peak_component_fs": 0.047210693359375,
+      "sha256": "d8f6be2e35f6d6e2c0e5a5bc0f930c4f0157cef4251629ba4e7cdcd75cc044d9",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5926.473279
+    },
+    {
+      "tile_xy": [
+        21,
+        8
+      ],
+      "channel": 5,
+      "xy_m": [
+        11.275,
+        4.125
+      ],
+      "gain_db": 35.0,
+      "frames": 7,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -44.5411225663316,
+      "peak_component_fs": 0.138824462890625,
+      "sha256": "c4c4b55a2e6423fccd4461e0eae1e8f81150162bd724e89977acb0b4c3a2329b",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5928.105087
+    },
+    {
+      "tile_xy": [
+        21,
+        8
+      ],
+      "channel": 6,
+      "xy_m": [
+        11.275,
+        4.125
+      ],
+      "gain_db": 38.0,
+      "frames": 4,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -47.80878659986847,
+      "peak_component_fs": 0.057525634765625,
+      "sha256": "550ffd3a1c92af4215ad141a4a3e97a018aba6cc232bed236788b250a874e14e",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5929.720835
+    },
+    {
+      "tile_xy": [
+        21,
+        8
+      ],
+      "channel": 11,
+      "xy_m": [
+        11.275,
+        4.125
+      ],
+      "gain_db": 40.0,
+      "frames": 5,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -45.900606782759745,
+      "peak_component_fs": 0.1751708984375,
+      "sha256": "4ecf2ae2bdf5acfdd655d77ca9e2ee99677505c2934babde44ec7e90363c3699",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 5931.246471
+    },
+    {
+      "tile_xy": [
+        22,
+        8
+      ],
+      "channel": 1,
+      "xy_m": [
+        11.825000000000001,
+        4.125
+      ],
+      "gain_db": 11.0,
+      "frames": 169,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -45.636404836403614,
+      "peak_component_fs": 0.0198974609375,
+      "sha256": "88285c241150ff98d4b4f23ce4b739552c6b260232e66b41ef5177f27e3a12e0",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6565.162259
+    },
+    {
+      "tile_xy": [
+        22,
+        8
+      ],
+      "channel": 5,
+      "xy_m": [
+        11.825000000000001,
+        4.125
+      ],
+      "gain_db": 35.0,
+      "frames": 2,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -48.47587896193685,
+      "peak_component_fs": 0.094970703125,
+      "sha256": "17c4696e1832f8d37a70b92cbe18137bd517ca8e7552aff1d39bb37599ba91cc",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6678.829572
+    },
+    {
+      "tile_xy": [
+        22,
+        8
+      ],
+      "channel": 6,
+      "xy_m": [
+        11.825000000000001,
+        4.125
+      ],
+      "gain_db": 38.0,
+      "frames": 1,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -44.84117809680734,
+      "peak_component_fs": 0.152984619140625,
+      "sha256": "bfa69a6fc600026fb8523c211de0ba6c40952ffc888e5186448be1f17cc6c29b",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6681.070828
+    },
+    {
+      "tile_xy": [
+        22,
+        8
+      ],
+      "channel": 11,
+      "xy_m": [
+        11.825000000000001,
+        4.125
+      ],
+      "gain_db": 40.0,
+      "frames": 11,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.13294790732603,
+      "peak_component_fs": 0.05767822265625,
+      "sha256": "0c71d400ce6fc1056bc2c2987d641830b1758324bc8150be32785da025a469d8",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6682.862794
+    },
+    {
+      "tile_xy": [
+        20,
+        7
+      ],
+      "channel": 1,
+      "xy_m": [
+        10.725000000000001,
+        3.575
+      ],
+      "gain_db": 11.0,
+      "frames": 255,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.70796728074451,
+      "peak_component_fs": 0.01483154296875,
+      "sha256": "33d76a7275941bf46c8bb127005379bdada344618f1b2c7f083403c44cfd235c",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6855.840745
+    },
+    {
+      "tile_xy": [
+        20,
+        7
+      ],
+      "channel": 5,
+      "xy_m": [
+        10.725000000000001,
+        3.575
+      ],
+      "gain_db": 35.0,
+      "frames": 19,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -51.03191352129069,
+      "peak_component_fs": 0.067596435546875,
+      "sha256": "b4d1e50f27d0ed8ac5bfa96d71f92600b6de05093e8cea161262c162f61c87ab",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6858.204216
+    },
+    {
+      "tile_xy": [
+        20,
+        7
+      ],
+      "channel": 6,
+      "xy_m": [
+        10.725000000000001,
+        3.575
+      ],
+      "gain_db": 38.0,
+      "frames": 1,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -51.173503328825404,
+      "peak_component_fs": 0.095306396484375,
+      "sha256": "1a80961fe33baaaa48c14e10c838a5534aebae4d08a7f7a56ca85ecdbc916a07",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6860.070901
+    },
+    {
+      "tile_xy": [
+        20,
+        7
+      ],
+      "channel": 11,
+      "xy_m": [
+        10.725000000000001,
+        3.575
+      ],
+      "gain_db": 40.0,
+      "frames": 5,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -49.164080389735915,
+      "peak_component_fs": 0.167877197265625,
+      "sha256": "410fba00c7cbacd87b0badb8ccba5512088b6ae536514455dbaaa3f368e66290",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6861.929021
+    },
+    {
+      "tile_xy": [
+        21,
+        7
+      ],
+      "channel": 1,
+      "xy_m": [
+        11.275,
+        3.575
+      ],
+      "gain_db": 11.0,
+      "frames": 231,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -42.95667284285816,
+      "peak_component_fs": 0.02728271484375,
+      "sha256": "0db7dbd350dabe33b83de568a173a54b4e54cc2988cbac37546bc354b14c9b12",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6909.267437
+    },
+    {
+      "tile_xy": [
+        21,
+        7
+      ],
+      "channel": 5,
+      "xy_m": [
+        11.275,
+        3.575
+      ],
+      "gain_db": 35.0,
+      "frames": 3,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -48.50845828990899,
+      "peak_component_fs": 0.10467529296875,
+      "sha256": "19fbf9b5ab8e8824c63c6668fcc4d2922dee6c44d9e81f20c634255ffed96268",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6915.413087
+    },
+    {
+      "tile_xy": [
+        21,
+        7
+      ],
+      "channel": 6,
+      "xy_m": [
+        11.275,
+        3.575
+      ],
+      "gain_db": 38.0,
+      "frames": 2,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -49.239498017475086,
+      "peak_component_fs": 0.117706298828125,
+      "sha256": "d4d532ba552137583f24cc38a6a38a1d705208a94e36fe70ed10a1c9971e0fcf",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6917.557735
+    },
+    {
+      "tile_xy": [
+        21,
+        7
+      ],
+      "channel": 11,
+      "xy_m": [
+        11.275,
+        3.575
+      ],
+      "gain_db": 40.0,
+      "frames": 25,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -51.50291128571944,
+      "peak_component_fs": 0.1058349609375,
+      "sha256": "edc7da830dfb3942832dae6acd3e6d6c7de74dc19fc6e519588820ac361cde37",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6919.195982
+    },
+    {
+      "tile_xy": [
+        22,
+        7
+      ],
+      "channel": 1,
+      "xy_m": [
+        11.825000000000001,
+        3.575
+      ],
+      "gain_db": 11.0,
+      "frames": 196,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -38.48301303517157,
+      "peak_component_fs": 0.050567626953125,
+      "sha256": "921b9e6d55aa766f8ef8537a55afaebc03a8984d0ebd9649f282b56b36045677",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6986.679171
+    },
+    {
+      "tile_xy": [
+        22,
+        7
+      ],
+      "channel": 5,
+      "xy_m": [
+        11.825000000000001,
+        3.575
+      ],
+      "gain_db": 35.0,
+      "frames": 1,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -44.656156859404305,
+      "peak_component_fs": 0.101531982421875,
+      "sha256": "12793b80921d054928b4b5b1cce7a22b3ccfa742b9f57e79835c989f81da2958",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6988.799349
+    },
+    {
+      "tile_xy": [
+        22,
+        7
+      ],
+      "channel": 6,
+      "xy_m": [
+        11.825000000000001,
+        3.575
+      ],
+      "gain_db": 38.0,
+      "frames": 1,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -50.18291406348638,
+      "peak_component_fs": 0.104705810546875,
+      "sha256": "f654efb0338248d1c34d57e094ef7a4a162db529027629cabff4e4c391bb17bc",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6990.675199
+    },
+    {
+      "tile_xy": [
+        22,
+        7
+      ],
+      "channel": 11,
+      "xy_m": [
+        11.825000000000001,
+        3.575
+      ],
+      "gain_db": 40.0,
+      "frames": 2,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -49.53273341777954,
+      "peak_component_fs": 0.071685791015625,
+      "sha256": "2a3b5eed509ef55f5fdc8ebee648093e59ec257e52a24fe577978a1893b4cdc4",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 6992.515209
+    },
+    {
+      "tile_xy": [
+        20,
+        6
+      ],
+      "channel": 1,
+      "xy_m": [
+        10.725000000000001,
+        3.0250000000000004
+      ],
+      "gain_db": 11.0,
+      "frames": 40,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -38.49940232891434,
+      "peak_component_fs": 0.038818359375,
+      "sha256": "e3843da2ae72631e60ef13c8b75b67c550f93781fd7b26dabce72a5b76b200ff",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7163.046358
+    },
+    {
+      "tile_xy": [
+        20,
+        6
+      ],
+      "channel": 5,
+      "xy_m": [
+        10.725000000000001,
+        3.0250000000000004
+      ],
+      "gain_db": 35.0,
+      "frames": 6,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -48.35558838713795,
+      "peak_component_fs": 0.052886962890625,
+      "sha256": "d4dd275b7d7864f9beb8af7994801a7186c35a9d26db2aa2141957b461a12fcc",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7165.430755
+    },
+    {
+      "tile_xy": [
+        20,
+        6
+      ],
+      "channel": 6,
+      "xy_m": [
+        10.725000000000001,
+        3.0250000000000004
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.076202392578125,
+      "sha256": "ce04e0c6af6c34efa8d13bdca63c4e831227736e548f7ee30ae4ee0b67151636",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7167.176729
+    },
+    {
+      "tile_xy": [
+        20,
+        6
+      ],
+      "channel": 11,
+      "xy_m": [
+        10.725000000000001,
+        3.0250000000000004
+      ],
+      "gain_db": 40.0,
+      "frames": 25,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -44.86897711709651,
+      "peak_component_fs": 0.09149169921875,
+      "sha256": "a484ff88dcbadc8454aded3c79b85fa70890ce2c22af3749b62bf461115375f8",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7168.824456
+    },
+    {
+      "tile_xy": [
+        21,
+        6
+      ],
+      "channel": 1,
+      "xy_m": [
+        11.275,
+        3.0250000000000004
+      ],
+      "gain_db": 11.0,
+      "frames": 25,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -35.34819241548189,
+      "peak_component_fs": 0.0440673828125,
+      "sha256": "8003079f99b1465f58ffd6a77dedc7b932a397cd5319b63c0282bd79d54e8fc3",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7202.945041
+    },
+    {
+      "tile_xy": [
+        21,
+        6
+      ],
+      "channel": 5,
+      "xy_m": [
+        11.275,
+        3.0250000000000004
+      ],
+      "gain_db": 35.0,
+      "frames": 11,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -51.74584019273274,
+      "peak_component_fs": 0.067596435546875,
+      "sha256": "3551e3c2d7198e648f387e6b694668c82a6bb0610bce49497ce98e6110808e70",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7204.680358
+    },
+    {
+      "tile_xy": [
+        21,
+        6
+      ],
+      "channel": 6,
+      "xy_m": [
+        11.275,
+        3.0250000000000004
+      ],
+      "gain_db": 38.0,
+      "frames": 29,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -54.84556343014435,
+      "peak_component_fs": 0.606903076171875,
+      "sha256": "33e6760b1959bde3461ba3b89f633b1dc3d7152fe68f894ff662caadb480d4e0",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7206.30181
+    },
+    {
+      "tile_xy": [
+        21,
+        6
+      ],
+      "channel": 11,
+      "xy_m": [
+        11.275,
+        3.0250000000000004
+      ],
+      "gain_db": 40.0,
+      "frames": 5,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.5250144043231,
+      "peak_component_fs": 0.09918212890625,
+      "sha256": "0de80fbb0f092a9df878e04a856bf868403d6fbfe43ebc44e40dd2b63be0cbae",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7207.873136
+    },
+    {
+      "tile_xy": [
+        22,
+        6
+      ],
+      "channel": 1,
+      "xy_m": [
+        11.825000000000001,
+        3.0250000000000004
+      ],
+      "gain_db": 11.0,
+      "frames": 22,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -38.48670804277306,
+      "peak_component_fs": 0.02679443359375,
+      "sha256": "978e8993baf88153387752a2f379e84866d72ca670fdfa5f3a06a52a97994718",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7246.379155
+    },
+    {
+      "tile_xy": [
+        22,
+        6
+      ],
+      "channel": 5,
+      "xy_m": [
+        11.825000000000001,
+        3.0250000000000004
+      ],
+      "gain_db": 35.0,
+      "frames": 0,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.054962158203125,
+      "sha256": "e382a4e4aa2527b35b9665ca628f8501c2b0deb1efdee40d2a0a34e4dad9d51d",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7248.301147
+    },
+    {
+      "tile_xy": [
+        22,
+        6
+      ],
+      "channel": 6,
+      "xy_m": [
+        11.825000000000001,
+        3.0250000000000004
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.065582275390625,
+      "sha256": "7bf67f58a7a8568cc0e25521c7a1343db8b5d5a8641c46a846459351e6fe1e10",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7249.890111
+    },
+    {
+      "tile_xy": [
+        22,
+        6
+      ],
+      "channel": 11,
+      "xy_m": [
+        11.825000000000001,
+        3.0250000000000004
+      ],
+      "gain_db": 40.0,
+      "frames": 9,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -49.55104138154173,
+      "peak_component_fs": 0.172027587890625,
+      "sha256": "a3b59bb3b1f8300fd8dc485d280f50667f6b0c85ac406fdfc6d9b2d1dfce94db",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7251.550303
+    },
+    {
+      "tile_xy": [
+        22,
+        5
+      ],
+      "channel": 1,
+      "xy_m": [
+        11.825000000000001,
+        2.475
+      ],
+      "gain_db": 11.0,
+      "frames": 26,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -34.233239335088655,
+      "peak_component_fs": 0.05999755859375,
+      "sha256": "74a5f966606d2816b4ec15c586ad40c9ac23ba8261d0d82b19ab4d1dc74ee4da",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7283.864601
+    },
+    {
+      "tile_xy": [
+        22,
+        5
+      ],
+      "channel": 5,
+      "xy_m": [
+        11.825000000000001,
+        2.475
+      ],
+      "gain_db": 35.0,
+      "frames": 0,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.043243408203125,
+      "sha256": "ca5113e556ee4ac9ec81c1b376550c83c19d241fab596b5d5b12eb8f15800a51",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7285.507306
+    },
+    {
+      "tile_xy": [
+        22,
+        5
+      ],
+      "channel": 6,
+      "xy_m": [
+        11.825000000000001,
+        2.475
+      ],
+      "gain_db": 38.0,
+      "frames": 1,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -52.49054464685819,
+      "peak_component_fs": 0.0565185546875,
+      "sha256": "eee531b1c50f1768a737575407f37e2438df21134efeff2e5ffb6a933ca2e44e",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7287.002317
+    },
+    {
+      "tile_xy": [
+        22,
+        5
+      ],
+      "channel": 11,
+      "xy_m": [
+        11.825000000000001,
+        2.475
+      ],
+      "gain_db": 40.0,
+      "frames": 11,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -44.03358740446443,
+      "peak_component_fs": 0.07501220703125,
+      "sha256": "20a9038c8cacb07b90ad1970fbe72cc92490a033026f1736769a9a716107000d",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7288.447018
+    },
+    {
+      "tile_xy": [
+        21,
+        5
+      ],
+      "channel": 1,
+      "xy_m": [
+        11.275,
+        2.475
+      ],
+      "gain_db": 11.0,
+      "frames": 11,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -30.231440243912168,
+      "peak_component_fs": 0.06866455078125,
+      "sha256": "a9dd7f4350a34c7034591cb9b591eb3da5e5ac2de15f66baaf51d27062b9ccb0",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7529.876449
+    },
+    {
+      "tile_xy": [
+        21,
+        5
+      ],
+      "channel": 5,
+      "xy_m": [
+        11.275,
+        2.475
+      ],
+      "gain_db": 35.0,
+      "frames": 0,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.115509033203125,
+      "sha256": "e9f6d93909c90a7cf25089919431d1d57cb4862e9a889c6aff1a889161434ec2",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7531.500551
+    },
+    {
+      "tile_xy": [
+        21,
+        5
+      ],
+      "channel": 6,
+      "xy_m": [
+        11.275,
+        2.475
+      ],
+      "gain_db": 38.0,
+      "frames": 2,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -53.398098011397494,
+      "peak_component_fs": 0.1270751953125,
+      "sha256": "2c082559191357835bdab90a4691aa72c859ec8f85a5ac1e109c93bcea2349ab",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7532.910978
+    },
+    {
+      "tile_xy": [
+        21,
+        5
+      ],
+      "channel": 11,
+      "xy_m": [
+        11.275,
+        2.475
+      ],
+      "gain_db": 40.0,
+      "frames": 5,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -50.04073018434161,
+      "peak_component_fs": 0.181854248046875,
+      "sha256": "fa06bf0efe3506c9cbeb77d33cfc3b33c726315fcec2f0e8b2357b48a03c3a7b",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7534.301562
+    },
+    {
+      "tile_xy": [
+        20,
+        5
+      ],
+      "channel": 1,
+      "xy_m": [
+        10.725000000000001,
+        2.475
+      ],
+      "gain_db": 11.0,
+      "frames": 40,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -38.91456486559089,
+      "peak_component_fs": 0.027252197265625,
+      "sha256": "167bcb5bdd75e35aefa4b8fe99520495f67b6a3efb8eb63831ac33d455d37cc1",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7565.263866
+    },
+    {
+      "tile_xy": [
+        20,
+        5
+      ],
+      "channel": 5,
+      "xy_m": [
+        10.725000000000001,
+        2.475
+      ],
+      "gain_db": 35.0,
+      "frames": 2,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -50.48177069304303,
+      "peak_component_fs": 0.214874267578125,
+      "sha256": "a80d9ffa79b1c440921e1cb8fae85b454bac498f7d1525bc2ff4d7f5886a25f3",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7566.970023
+    },
+    {
+      "tile_xy": [
+        20,
+        5
+      ],
+      "channel": 6,
+      "xy_m": [
+        10.725000000000001,
+        2.475
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.092315673828125,
+      "sha256": "5182633c532e6058c2d9ee180acc23103921f875d59ae3d1162a7af39ec68822",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7568.408746
+    },
+    {
+      "tile_xy": [
+        20,
+        5
+      ],
+      "channel": 11,
+      "xy_m": [
+        10.725000000000001,
+        2.475
+      ],
+      "gain_db": 40.0,
+      "frames": 22,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -45.45831170595347,
+      "peak_component_fs": 0.09149169921875,
+      "sha256": "7fcb88560f87c4a7b6f2c903345ee66fdd12badc33c943738dde711d4c04a14e",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7569.908689
+    },
+    {
+      "tile_xy": [
+        20,
+        4
+      ],
+      "channel": 1,
+      "xy_m": [
+        10.725000000000001,
+        1.9250000000000003
+      ],
+      "gain_db": 11.0,
+      "frames": 37,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -41.946723371769636,
+      "peak_component_fs": 0.020477294921875,
+      "sha256": "005ad9ce0411b050b28495b220915f14ca2234e1bacd416e566d5a4ed48a2450",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7616.940383
+    },
+    {
+      "tile_xy": [
+        20,
+        4
+      ],
+      "channel": 5,
+      "xy_m": [
+        10.725000000000001,
+        1.9250000000000003
+      ],
+      "gain_db": 35.0,
+      "frames": 6,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -49.50034850226382,
+      "peak_component_fs": 0.0714111328125,
+      "sha256": "9bdbff37223f3adefcf01479a232bdf505fad6be337f0c31a969ec5a1ae7b6ff",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7618.596662
+    },
+    {
+      "tile_xy": [
+        20,
+        4
+      ],
+      "channel": 6,
+      "xy_m": [
+        10.725000000000001,
+        1.9250000000000003
+      ],
+      "gain_db": 38.0,
+      "frames": 3,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -53.031827219926924,
+      "peak_component_fs": 0.121978759765625,
+      "sha256": "616cd3437bd9f644eff32d6846279cb6614acc4ee5e63e21ec14490c7f179361",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7619.997112
+    },
+    {
+      "tile_xy": [
+        20,
+        4
+      ],
+      "channel": 11,
+      "xy_m": [
+        10.725000000000001,
+        1.9250000000000003
+      ],
+      "gain_db": 40.0,
+      "frames": 42,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -51.43056436568917,
+      "peak_component_fs": 0.11639404296875,
+      "sha256": "c7bc23c880034a1c7a9b0d2fe0ab3c6db6d3ba6641a8aa4d0f1497cd48ef7118",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7621.37938
+    },
+    {
+      "tile_xy": [
+        20,
+        3
+      ],
+      "channel": 1,
+      "xy_m": [
+        10.725000000000001,
+        1.375
+      ],
+      "gain_db": 11.0,
+      "frames": 39,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -42.33958540868102,
+      "peak_component_fs": 0.0205078125,
+      "sha256": "71e2f1002d7fd821c4c4747d6281ebb41a77db7faf843b6d65903a91bca0049e",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7672.983578
+    },
+    {
+      "tile_xy": [
+        20,
+        3
+      ],
+      "channel": 5,
+      "xy_m": [
+        10.725000000000001,
+        1.375
+      ],
+      "gain_db": 35.0,
+      "frames": 3,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -51.00501007887327,
+      "peak_component_fs": 0.036865234375,
+      "sha256": "2fd0c5b17cab9f0272184c15c84e4ce17e6886a9c2a289488bc2f221df31f076",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7674.868962
+    },
+    {
+      "tile_xy": [
+        20,
+        3
+      ],
+      "channel": 6,
+      "xy_m": [
+        10.725000000000001,
+        1.375
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.093292236328125,
+      "sha256": "ba76091e6509f1b7c12a3a567e6857203aaf5c0b8ddd61fb3d30b87db30dcfc4",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7676.334189
+    },
+    {
+      "tile_xy": [
+        20,
+        3
+      ],
+      "channel": 11,
+      "xy_m": [
+        10.725000000000001,
+        1.375
+      ],
+      "gain_db": 40.0,
+      "frames": 10,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -48.48454379555727,
+      "peak_component_fs": 0.09423828125,
+      "sha256": "9cf6c84a08cffe909036fa73386078b452e455050791aba10ae7d0a090f7af1d",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7677.761123
+    },
+    {
+      "tile_xy": [
+        19,
+        2
+      ],
+      "channel": 1,
+      "xy_m": [
+        10.175,
+        0.8250000000000001
+      ],
+      "gain_db": 11.0,
+      "frames": 25,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -29.436847088870405,
+      "peak_component_fs": 0.0750732421875,
+      "sha256": "3cad01f2cb13c9c166b4b3ec1fa0ab578d6596139d0fc3b0afcf8aafb4259e82",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7732.423142
+    },
+    {
+      "tile_xy": [
+        19,
+        2
+      ],
+      "channel": 5,
+      "xy_m": [
+        10.175,
+        0.8250000000000001
+      ],
+      "gain_db": 35.0,
+      "frames": 4,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -48.14695836892221,
+      "peak_component_fs": 0.1160888671875,
+      "sha256": "92811d88ad1b8c686e8d5aea2b4391ecb3537130f5674ed1717f81d3a849512c",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7734.313208
+    },
+    {
+      "tile_xy": [
+        19,
+        2
+      ],
+      "channel": 6,
+      "xy_m": [
+        10.175,
+        0.8250000000000001
+      ],
+      "gain_db": 38.0,
+      "frames": 2,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -50.33502035568558,
+      "peak_component_fs": 0.235595703125,
+      "sha256": "6ee548531eefff3bd9b2ee57b86e905ca5b8940d24ceb49f4ee4d27d722e35c1",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7736.011111
+    },
+    {
+      "tile_xy": [
+        19,
+        2
+      ],
+      "channel": 11,
+      "xy_m": [
+        10.175,
+        0.8250000000000001
+      ],
+      "gain_db": 40.0,
+      "frames": 8,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -50.62682215460319,
+      "peak_component_fs": 0.267059326171875,
+      "sha256": "7ad9870ca248a66b89b55e38925306ebb72256d24eca2eb032133f1a08a715fe",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7737.62057
+    },
+    {
+      "tile_xy": [
+        18,
+        2
+      ],
+      "channel": 1,
+      "xy_m": [
+        9.625,
+        0.8250000000000001
+      ],
+      "gain_db": 11.0,
+      "frames": 47,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -31.43108454225579,
+      "peak_component_fs": 0.063568115234375,
+      "sha256": "2831c40fde0312d8bbdd79e76cfe85b9dad4fb164e185e06eca2e723ca74653e",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7779.238597
+    },
+    {
+      "tile_xy": [
+        18,
+        2
+      ],
+      "channel": 5,
+      "xy_m": [
+        9.625,
+        0.8250000000000001
+      ],
+      "gain_db": 35.0,
+      "frames": 11,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -45.43257801555945,
+      "peak_component_fs": 0.1005859375,
+      "sha256": "97e09b2760cbae0f52bd82575c502bb06f071f5f8bb4b6c8f3fcda09c47e1dda",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7780.994921
+    },
+    {
+      "tile_xy": [
+        18,
+        2
+      ],
+      "channel": 6,
+      "xy_m": [
+        9.625,
+        0.8250000000000001
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.12841796875,
+      "sha256": "6e1619a61a13f656b6b9cb720363cbee89d7752ec3d4fe69d36456844dc96d14",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7782.536751
+    },
+    {
+      "tile_xy": [
+        18,
+        2
+      ],
+      "channel": 11,
+      "xy_m": [
+        9.625,
+        0.8250000000000001
+      ],
+      "gain_db": 40.0,
+      "frames": 10,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -40.34157369231612,
+      "peak_component_fs": 0.24603271484375,
+      "sha256": "e96324c9c4f5a686988af468ff7b7749099396a21b61b3048762ca3ffcdad8c6",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7783.986195
+    },
+    {
+      "tile_xy": [
+        16,
+        2
+      ],
+      "channel": 1,
+      "xy_m": [
+        8.525,
+        0.8250000000000001
+      ],
+      "gain_db": 11.0,
+      "frames": 38,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -38.66177863270735,
+      "peak_component_fs": 0.036285400390625,
+      "sha256": "1707c9cb9161585d30ce2fb9f497a7b3d2ca534e48bd39ed2a77dbd5406bd089",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7846.721089
+    },
+    {
+      "tile_xy": [
+        16,
+        2
+      ],
+      "channel": 5,
+      "xy_m": [
+        8.525,
+        0.8250000000000001
+      ],
+      "gain_db": 35.0,
+      "frames": 4,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.744596297330034,
+      "peak_component_fs": 0.137176513671875,
+      "sha256": "46e481141d2526cefc537043d90002830471ae22e4d311ebbffa45d27f44f3f1",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7848.524712
+    },
+    {
+      "tile_xy": [
+        16,
+        2
+      ],
+      "channel": 6,
+      "xy_m": [
+        8.525,
+        0.8250000000000001
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.21759033203125,
+      "sha256": "d9afedc9832bdb626f6907697cb88ccd93701f7968cd327e63efd6a400d45f52",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7850.249656
+    },
+    {
+      "tile_xy": [
+        16,
+        2
+      ],
+      "channel": 11,
+      "xy_m": [
+        8.525,
+        0.8250000000000001
+      ],
+      "gain_db": 40.0,
+      "frames": 1,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -44.60824576487611,
+      "peak_component_fs": 0.342376708984375,
+      "sha256": "fd613be682406b4f86e449134a0a6595f4b35e6c8b6e6a6ca578a01ba89c244d",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7851.840508
+    },
+    {
+      "tile_xy": [
+        16,
+        1
+      ],
+      "channel": 1,
+      "xy_m": [
+        8.525,
+        0.275
+      ],
+      "gain_db": 11.0,
+      "frames": 37,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -29.145130430016582,
+      "peak_component_fs": 0.078369140625,
+      "sha256": "2a61895d5c3f0d2fb7b249ea99d427378326f7f9a969a325fc8099dc74f7ac90",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7873.803357
+    },
+    {
+      "tile_xy": [
+        16,
+        1
+      ],
+      "channel": 5,
+      "xy_m": [
+        8.525,
+        0.275
+      ],
+      "gain_db": 35.0,
+      "frames": 1,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -50.334387274863516,
+      "peak_component_fs": 0.11383056640625,
+      "sha256": "ac78079c00d6fa4f463e5be03aab20d126057a719f4b46520a76e2a03d1dd50a",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7875.647895
+    },
+    {
+      "tile_xy": [
+        16,
+        1
+      ],
+      "channel": 6,
+      "xy_m": [
+        8.525,
+        0.275
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.39801025390625,
+      "sha256": "9a76b18c70bbe3b22b69e1313239ed206fb5debb3a1012da118442b89ad5104a",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7877.353725
+    },
+    {
+      "tile_xy": [
+        16,
+        1
+      ],
+      "channel": 11,
+      "xy_m": [
+        8.525,
+        0.275
+      ],
+      "gain_db": 40.0,
+      "frames": 5,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -42.6858743774947,
+      "peak_component_fs": 0.265380859375,
+      "sha256": "27e35bdb20388485d883e99e55032ecdf2198f9b52b8aa3ce18c95bd7cf9a000",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7878.977227
+    },
+    {
+      "tile_xy": [
+        14,
+        1
+      ],
+      "channel": 1,
+      "xy_m": [
+        7.425000000000001,
+        0.275
+      ],
+      "gain_db": 11.0,
+      "frames": 11,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -32.847596907508816,
+      "peak_component_fs": 0.072021484375,
+      "sha256": "3cd5cafe083f0f85ea978501128c0722a099586bfa3a8d29bca8c3e8ea2d317f",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7911.494185
+    },
+    {
+      "tile_xy": [
+        14,
+        1
+      ],
+      "channel": 5,
+      "xy_m": [
+        7.425000000000001,
+        0.275
+      ],
+      "gain_db": 35.0,
+      "frames": 3,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -48.86532570001027,
+      "peak_component_fs": 0.1380615234375,
+      "sha256": "598328c6e196126b141cd5945e8cc6429d04a53bc887b14d19506c1da4f314a3",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7913.366625
+    },
+    {
+      "tile_xy": [
+        14,
+        1
+      ],
+      "channel": 6,
+      "xy_m": [
+        7.425000000000001,
+        0.275
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.272857666015625,
+      "sha256": "70d8dd48225938b43f5a67c23d2c9d6e3ce1b90507110b4385e2e381051ed0b3",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7914.759635
+    },
+    {
+      "tile_xy": [
+        14,
+        1
+      ],
+      "channel": 11,
+      "xy_m": [
+        7.425000000000001,
+        0.275
+      ],
+      "gain_db": 40.0,
+      "frames": 5,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -41.78793972888033,
+      "peak_component_fs": 0.34130859375,
+      "sha256": "436f55a37e0ca3e725466734aba65bdecb68e0576b911c84ec4ea6b67631b515",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7916.303462
+    },
+    {
+      "tile_xy": [
+        14,
+        2
+      ],
+      "channel": 1,
+      "xy_m": [
+        7.425000000000001,
+        0.8250000000000001
+      ],
+      "gain_db": 11.0,
+      "frames": 12,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -33.24017671809297,
+      "peak_component_fs": 0.05804443359375,
+      "sha256": "725a1776b39b35094bc3313e0da872902e36478c7fd89c02d2258e889e6355b5",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7956.504388
+    },
+    {
+      "tile_xy": [
+        14,
+        2
+      ],
+      "channel": 5,
+      "xy_m": [
+        7.425000000000001,
+        0.8250000000000001
+      ],
+      "gain_db": 35.0,
+      "frames": 19,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -50.455050603889774,
+      "peak_component_fs": 0.21563720703125,
+      "sha256": "6727da4ff6fc04df338160da1be4d81aeaea8eb19d54f005b7ad54285100cc8c",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7958.273897
+    },
+    {
+      "tile_xy": [
+        14,
+        2
+      ],
+      "channel": 6,
+      "xy_m": [
+        7.425000000000001,
+        0.8250000000000001
+      ],
+      "gain_db": 38.0,
+      "frames": 2,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -53.85127862735284,
+      "peak_component_fs": 0.2413330078125,
+      "sha256": "66c0e71318a9ba4884dcdad1136e68d264dc0d3b76b9ad1c03ce5a933284e58d",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7959.847623
+    },
+    {
+      "tile_xy": [
+        14,
+        2
+      ],
+      "channel": 11,
+      "xy_m": [
+        7.425000000000001,
+        0.8250000000000001
+      ],
+      "gain_db": 40.0,
+      "frames": 1,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -37.57842569162906,
+      "peak_component_fs": 0.19384765625,
+      "sha256": "673f47cdc24b2a810e0461c5f2e756333f1c8c01c3c5bc13d502d4b0c8e568d9",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 7961.39714
+    },
+    {
+      "tile_xy": [
+        12,
+        2
+      ],
+      "channel": 1,
+      "xy_m": [
+        6.325,
+        0.8250000000000001
+      ],
+      "gain_db": 11.0,
+      "frames": 36,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -29.457559485096706,
+      "peak_component_fs": 0.07550048828125,
+      "sha256": "bc7476a60a0f5c203efb77021471e722dd089199810d56703ead48d9edc0ab1d",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8022.26567
+    },
+    {
+      "tile_xy": [
+        12,
+        2
+      ],
+      "channel": 5,
+      "xy_m": [
+        6.325,
+        0.8250000000000001
+      ],
+      "gain_db": 35.0,
+      "frames": 15,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -52.85679513730025,
+      "peak_component_fs": 0.173675537109375,
+      "sha256": "a536609e70d5d355f4e769542755b9bc470ce7e342bc69e740acec349e31c5b1",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8023.82274
+    },
+    {
+      "tile_xy": [
+        12,
+        2
+      ],
+      "channel": 6,
+      "xy_m": [
+        6.325,
+        0.8250000000000001
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.207733154296875,
+      "sha256": "7d6c15ed1d482026322d636bd96b2beb37b287230278b1dcddcc83eeaf39f98e",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8025.191799
+    },
+    {
+      "tile_xy": [
+        12,
+        2
+      ],
+      "channel": 11,
+      "xy_m": [
+        6.325,
+        0.8250000000000001
+      ],
+      "gain_db": 40.0,
+      "frames": 29,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -38.7156033190798,
+      "peak_component_fs": 0.199676513671875,
+      "sha256": "b82a1ca9609fea80c30ef2546f1ad21ce824b072a48cf79075ab4f6c968af338",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8026.514157
+    },
+    {
+      "tile_xy": [
+        12,
+        1
+      ],
+      "channel": 1,
+      "xy_m": [
+        6.325,
+        0.275
+      ],
+      "gain_db": 11.0,
+      "frames": 21,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -36.41816824525966,
+      "peak_component_fs": 0.04339599609375,
+      "sha256": "a1e7e3f60ef7427a2d977cb6668a51449602403f19c4a0102ee01cc7365fa062",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8043.687844
+    },
+    {
+      "tile_xy": [
+        12,
+        1
+      ],
+      "channel": 5,
+      "xy_m": [
+        6.325,
+        0.275
+      ],
+      "gain_db": 35.0,
+      "frames": 10,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.064816969061056,
+      "peak_component_fs": 0.12261962890625,
+      "sha256": "8704c5f2962a0ee43b443885b99362495258f7f3cc99e4610c18564609657d8f",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8045.287318
+    },
+    {
+      "tile_xy": [
+        12,
+        1
+      ],
+      "channel": 6,
+      "xy_m": [
+        6.325,
+        0.275
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.18902587890625,
+      "sha256": "56ab07615846a1c714055ccc74b61b22ac8182bcd3c49938b67167fdda64ba49",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8046.643872
+    },
+    {
+      "tile_xy": [
+        12,
+        1
+      ],
+      "channel": 11,
+      "xy_m": [
+        6.325,
+        0.275
+      ],
+      "gain_db": 40.0,
+      "frames": 6,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -36.00910214069067,
+      "peak_component_fs": 0.31646728515625,
+      "sha256": "412b5289d8ff91007facfeef09a3de58ca3869d19b9a121ee886398ad5aedcce",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8047.976805
+    },
+    {
+      "tile_xy": [
+        10,
+        1
+      ],
+      "channel": 1,
+      "xy_m": [
+        5.2250000000000005,
+        0.275
+      ],
+      "gain_db": 11.0,
+      "frames": 46,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -34.019428510760605,
+      "peak_component_fs": 0.05767822265625,
+      "sha256": "35f4fd6b92e381f4f6a42ad2e6bd628cb1e3995041496945f18db66dc9d5c5d9",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8071.861969
+    },
+    {
+      "tile_xy": [
+        10,
+        1
+      ],
+      "channel": 5,
+      "xy_m": [
+        5.2250000000000005,
+        0.275
+      ],
+      "gain_db": 35.0,
+      "frames": 10,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -46.06409117369864,
+      "peak_component_fs": 0.1553955078125,
+      "sha256": "d9ee89a2e58afbccead0ee5510072d71b07f82eb6dc0ca459e56f42f00c7be14",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8073.40402
+    },
+    {
+      "tile_xy": [
+        10,
+        1
+      ],
+      "channel": 6,
+      "xy_m": [
+        5.2250000000000005,
+        0.275
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.2103271484375,
+      "sha256": "52be955cbdd088fed8625300f30f62d3c307061a45f426876668d14432f90b66",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8074.78051
+    },
+    {
+      "tile_xy": [
+        10,
+        1
+      ],
+      "channel": 11,
+      "xy_m": [
+        5.2250000000000005,
+        0.275
+      ],
+      "gain_db": 40.0,
+      "frames": 6,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -41.02605301154519,
+      "peak_component_fs": 0.191497802734375,
+      "sha256": "5f0cbf5e1ef31245554b516ffedbc9543659c1367d0ed6b996d2a45e6753b819",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8076.111948
+    },
+    {
+      "tile_xy": [
+        10,
+        2
+      ],
+      "channel": 1,
+      "xy_m": [
+        5.2250000000000005,
+        0.8250000000000001
+      ],
+      "gain_db": 11.0,
+      "frames": 26,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -30.56179713507467,
+      "peak_component_fs": 0.101898193359375,
+      "sha256": "db0dd4cda6cae6652ded97314b81f917f8d352d24494fbc73c7ad796460df076",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8117.432352
+    },
+    {
+      "tile_xy": [
+        10,
+        2
+      ],
+      "channel": 5,
+      "xy_m": [
+        5.2250000000000005,
+        0.8250000000000001
+      ],
+      "gain_db": 35.0,
+      "frames": 1,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -43.83458864899795,
+      "peak_component_fs": 0.23089599609375,
+      "sha256": "4efd136c48217362b40f5e4bfa1b147ea5ca5c4bf356a5fc4a146e7ab459417a",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8119.034996
+    },
+    {
+      "tile_xy": [
+        10,
+        2
+      ],
+      "channel": 6,
+      "xy_m": [
+        5.2250000000000005,
+        0.8250000000000001
+      ],
+      "gain_db": 38.0,
+      "frames": 3,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -54.49904174127468,
+      "peak_component_fs": 0.28192138671875,
+      "sha256": "8c18ca7b9678c7b322f718e9375e15ea6acdfba1f8a32edaaa10f102a5832863",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8120.406365
+    },
+    {
+      "tile_xy": [
+        10,
+        2
+      ],
+      "channel": 11,
+      "xy_m": [
+        5.2250000000000005,
+        0.8250000000000001
+      ],
+      "gain_db": 40.0,
+      "frames": 4,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -33.952520288719796,
+      "peak_component_fs": 0.349884033203125,
+      "sha256": "c026f360998d06b2ff53b9eae46caae60b2a35f0480f81a730e861521023d2d1",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8121.957031
+    },
+    {
+      "tile_xy": [
+        9,
+        2
+      ],
+      "channel": 1,
+      "xy_m": [
+        4.675000000000001,
+        0.8250000000000001
+      ],
+      "gain_db": 11.0,
+      "frames": 55,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -26.28244220937681,
+      "peak_component_fs": 0.101287841796875,
+      "sha256": "cd323193a5ea2e1e786909fb2fb418e252926ed53992fa7ac2fe1d6bd8e1e3d6",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8139.528844
+    },
+    {
+      "tile_xy": [
+        9,
+        2
+      ],
+      "channel": 5,
+      "xy_m": [
+        4.675000000000001,
+        0.8250000000000001
+      ],
+      "gain_db": 35.0,
+      "frames": 5,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -48.75774293248319,
+      "peak_component_fs": 0.17803955078125,
+      "sha256": "e7311611d4e29a88d72670256753204d0d8b2a4f2d3d9e624a790e4689aba915",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8141.136339
+    },
+    {
+      "tile_xy": [
+        9,
+        2
+      ],
+      "channel": 6,
+      "xy_m": [
+        4.675000000000001,
+        0.8250000000000001
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.25048828125,
+      "sha256": "aae75732792750e8d4b9dd79098eefa8be501965f6668413811f4f5801c61494",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8142.508847
+    },
+    {
+      "tile_xy": [
+        9,
+        2
+      ],
+      "channel": 11,
+      "xy_m": [
+        4.675000000000001,
+        0.8250000000000001
+      ],
+      "gain_db": 40.0,
+      "frames": 1,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -37.891998951742714,
+      "peak_component_fs": 0.17462158203125,
+      "sha256": "3a664b87e3049d7ae3f65c32fba03eb8786492fe8c128b838712ff3dcb250b0d",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8143.862925
+    }
+  ],
+  "history": [
+    {
+      "tile_xy": [
+        10,
+        2
+      ],
+      "channel": 1,
+      "xy_m": [
+        5.2250000000000005,
+        0.8250000000000001
+      ],
+      "gain_db": 11.0,
+      "frames": 13,
+      "center_hz": 2412000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -49.415984295290656,
+      "peak_component_fs": 0.011505126953125,
+      "sha256": "31b4ffd006e6f5b694b4c0c1e719054a0e44517c7713b21a9b77214f2bb0ee1a",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2412000000.001859,
+        "gain_db": 11.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8092.926888
+    },
+    {
+      "tile_xy": [
+        10,
+        2
+      ],
+      "channel": 5,
+      "xy_m": [
+        5.2250000000000005,
+        0.8250000000000001
+      ],
+      "gain_db": 35.0,
+      "frames": 6,
+      "center_hz": 2432000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -51.47679873525506,
+      "peak_component_fs": 0.378204345703125,
+      "sha256": "acfadefb14dfefeefc20dc932ecbbf1f1f5d4de432a24d2c58afd731507b5ac0",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2432000000.001859,
+        "gain_db": 35.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8094.492324
+    },
+    {
+      "tile_xy": [
+        10,
+        2
+      ],
+      "channel": 6,
+      "xy_m": [
+        5.2250000000000005,
+        0.8250000000000001
+      ],
+      "gain_db": 38.0,
+      "frames": 0,
+      "center_hz": 2437000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": null,
+      "peak_component_fs": 0.19598388671875,
+      "sha256": "2eeb23ca73fcd4b1781ea7ecc6237d47425c12dce44245375c4c8bed25399fa0",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2437000000.001862,
+        "gain_db": 38.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8095.883427
+    },
+    {
+      "tile_xy": [
+        10,
+        2
+      ],
+      "channel": 11,
+      "xy_m": [
+        5.2250000000000005,
+        0.8250000000000001
+      ],
+      "gain_db": 40.0,
+      "frames": 13,
+      "center_hz": 2462000000,
+      "clip_fraction": 0.0,
+      "rx_power_dbfs": -36.531964148940304,
+      "peak_component_fs": 0.45416259765625,
+      "sha256": "a55fca0e89d1ee3b6245083adc14f18cd96a678fbe2c1e350ab1fc96624ca7fd",
+      "readback": {
+        "antenna": "RX2",
+        "channel_index": 0,
+        "rate": 20000000.0,
+        "center_hz": 2462000000.0018616,
+        "gain_db": 40.0,
+        "bandwidth_hz": 20000000.0,
+        "rx_blocks": 153,
+        "received_samples": 10000000,
+        "timestamp_gap_samples": 0,
+        "overflow_count": 0,
+        "out_of_sequence_count": 0
+      },
+      "elapsed_s": 8097.208361
+    }
+  ],
+  "config": {
+    "sample_rate_hz": 20000000,
+    "bandwidth_hz": 20000000,
+    "format": "sc16",
+    "samples": 10000000
+  }
+}

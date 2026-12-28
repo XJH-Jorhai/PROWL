@@ -1,0 +1,97 @@
+
+coordinate_system:
+  mode: ceiling_tile_1based
+  origin_note: "Bottom-left corner of the 25x12 ceiling-tile grid; tile (1, 1) is the bottom-left tile."
+  grid_cols: 25
+  grid_rows: 12
+  tile_size_m: 0.55
+
+room_envelope:
+  ceiling_height_m: 4.0
+  wall_margin_m: 0.50
+  outer_bounds_m:
+    x_min: -0.50
+    x_max: 14.25
+    y_min: -0.50
+    y_max: 7.10
+  total_size_m: [14.75, 7.60, 4.0]
+  wall_modeling_note: "One exterior wall contains windows; simplified as an equivalent planar boundary wall."
+
+access_points:
+  - id: AP-1
+    role: ceiling_ap
+    tile: [13, 7]
+    xy_m: [6.875, 3.575]
+    height_m: 4.0
+  - id: AP-2
+    role: lab_workstation_router
+    tile: [6, 5]
+    xy_m: [3.025, 2.475]
+    height_m: null
+
+capture_setup:
+  sdr_model: "MicroPhase ANTSDR U200 (RX2 strictly receive-only)"
+  feedline: "10 m RG142 coaxial cable"
+  host_pc_tile: [11, 3]
+  host_pc_xy_m: [5.775, 1.375]
+  initial_antenna_tile: [6, 6]
+  initial_antenna_xy_m: [3.025, 3.025]
+  tripod_antenna_height_m: null
+  capture_coord_convention: "Raw session xy_m entries may be logged directly as 1-based tile indices (ix, iy) and converted via coordinate_system."
+
+obstacles:
+  metal_cabinets:
+    - id: cabinet_south
+      ix_range: [18, 25]
+      iy_range: [1, 1]
+      height_m_approx: 2.0
+      material: metal
+    - id: cabinet_center_vertical
+      ix_range: [18, 19]
+      iy_range: [3, 10]
+      height_m_approx: 2.0
+      material: metal
+    - id: cabinet_north
+      ix_range: [18, 22]
+      iy_range: [12, 12]
+      height_m_approx: 2.0
+      material: metal
+
+  furniture:
+    - id: tall_bench_south
+      ix_range: [3, 7]
+      iy_range: [4, 5]
+      height_m_approx: 1.6
+      material: bench_equipment
+    - id: tall_bench_north
+      ix_range: [3, 7]
+      iy_range: [8, 9]
+      height_m_approx: 1.6
+      material: bench_equipment
+    - id: office_desk_south
+      ix_range: [9, 17]
+      iy_range: [4, 5]
+      height_m_approx: 0.7
+      material: desk_with_pcs
+    - id: office_desk_north
+      ix_range: [9, 17]
+      iy_range: [8, 9]
+      height_m_approx: 0.7
+      material: desk_with_pcs
+
+walkable_zones:
+  center_aisle_los:
+    ix_range: [6, 17]
+    iy_range: [6, 7]
+  south_aisle_los:
+    ix_range: [9, 17]
+    iy_range: [2, 3]
+  south_gap_diffraction:
+    ix_range: [18, 19]
+    iy_range: [2, 2]
+  north_gap_diffraction:
+    ix_range: [18, 19]
+    iy_range: [11, 11]
+  east_shadow_zone:
+    ix_range: [20, 23]
+    iy_range: [3, 10]

@@ -1,0 +1,18 @@
+{
+  "public_subset": true,
+  "ok": true,
+  "outputs": {
+    "anchor_diagnosis.csv": "ebcdc52103b7e798711b41265ce167cf135c41a4d85f34b9c4b7b74bf3fb1efd",
+    "D101.npz": "af8aa14156961a3a672620b64bea169baf2be879bddbe16e1ef121af1db82717",
+    "D103.npz": "4ba6721a119c429eb3f2cb0cae2c808bddbfc3b4040c8f414f884b9a8711f188",
+    "D107.npz": "59f05cb727f1001b039d1e4387bfb6a5ca7144921d5bd9405f77e82152f3e633",
+    "E109.npz": "25b5ec61f46475da8db5e84d81ab0b83bfedb40ddbb6019094afaffe9213816b",
+    "E113.npz": "6fbbdf982ccef6c52126441a610544aefc676efac172f183c8bc6a5042a97f58",
+    "E127.npz": "6d1021064b5e45ca3c697a5fcc7e82caf560ad5ef10b7646bde8af31d2067206",
+    "F131.npz": "fcc6ddbe97f087418d5ae9b8c179e1bd762a6933d5a62dd0e889b802b0ffd9e9",
+    "F137.npz": "af504d3b7d431f4ce1d489beaa1c72f18b452f888e05474a945481e461f6a206",
+    "F139.npz": "54ef669f7a1ac02e608a3774c3ca01eb3551b91dcaefa2e93de5d3f71f39bb7c",
+    "metrics.json": "261125d76117e671ee00c324033e4a0b5eb3014bfc6445413c0d6b77ce389012",
+    "input.json": "dcba3b237d721dd5028f19c1fb24471709777beede9a7cd9a46146633fb48b94"
+  }
+}

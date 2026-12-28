@@ -1,0 +1,116 @@
+{
+  "runs": {
+    "bank": {
+      "directory": "outputs/experiments/wo06_bank/attempt1",
+      "commit": "1053c6e50064dc671df1fa9d458f0b0586a0bec3",
+      "input": "71121a48fa821ddd38952780ab5bac3c0815ce4974420b1996cca317243d2908",
+      "receipt": "30849aa4c9deea7da6b407d7d774dde5e175e5a4b3834bdb42bf1cb025aade4c",
+      "metrics": "3c827406a01e5658559eea54de0d545d6cf4d47712a62d786c7f9ae067c39b78"
+    },
+    "arena": {
+      "directory": "outputs/experiments/wo06_arena/attempt2",
+      "commit": "5d533d1a93f8fee0da1a2210212e3282e9473efa",
+      "input": "7c4c3cfa7fe1c03047d6688b4a85315bb6fad7515c0d64d743b6c32f08aefe50",
+      "receipt": "5292fec07515e913ea7b49256d1c12720c92e28d2717bd49c3b1d964fdd5c0ac",
+      "metrics": "d1a20c43def196a5289839ab236fd5d60fe366f1636b6e1735d795380e81b1d2"
+    },
+    "trials": {
+      "directory": "outputs/experiments/wo06_trials/attempt1",
+      "commit": "1053c6e50064dc671df1fa9d458f0b0586a0bec3",
+      "input": "d2eb0935f4c7e717518498dbe8e7bb809ddb70c96e796a486122781e5b03d3db",
+      "receipt": "a4526f3e1f88a67b3cf757adbf431f8079d5137b2b5000820e4d011bbb3c8c6c",
+      "metrics": "04d9722c4218104f11f61312f39c92f7f14149fbcd91c0a2a336527e170977f5"
+    },
+    "routes": {
+      "directory": "outputs/experiments/wo06_routes/attempt1",
+      "commit": "265329b2eabead7c1151308cdb0bce30e6457d12",
+      "input": "b13441b313835ff574438282d913280910c657d69430ce5b3e39937844cd9da0",
+      "receipt": "e591fb7ed98760c64d0e81a5acf34a406f8571134e039990ad3a1e055fbe4162",
+      "metrics": "95acfef34acf574c2a74cc846fd7c82e578d8fae6a4457bc72530c4fdff0b08b"
+    },
+    "stress": {
+      "directory": "outputs/experiments/wo06_stress/attempt1",
+      "commit": "060181e7aacd4edc695abe23a481c5ac2bcc1963",
+      "input": "4dbc3cb15408741e45e61f548e048d0fb91ef5abc1bd0621b209396f0b2cf2f3",
+      "receipt": "a0b2c32ca2bdb66202fde8b926c8426c76f4172e9dcaaf74934a38d0627fd404",
+      "metrics": "6309613cafa3fd2a4ef7c27a2cd3a261db901bc2a354c128e3d9bc3101b05a72"
+    },
+    "comparison": {
+      "directory": "outputs/experiments/wo06_comparison/attempt2",
+      "commit": "6f5d69ecafae4bd7a5a62cafcca2fa8f91b8ad94",
+      "input": "8d8b3932a0abf625e03a9d74e063021d993dfe9a8246bba701cb194eb0059cc4",
+      "receipt": "8f30e2da4dede63c2af3495dc64f58375b6f51d7a62844dd5cb8d6904f8604e8",
+      "metrics": "7df3a56e0bc2c7954e67ed1e9b0bfe5d4f53228804c98b9488e5447beca524d7"
+    },
+    "lab": {
+      "directory": "outputs/experiments/wo06_lab/attempt1",
+      "commit": "cfaf04a2cb6999e482e538304a727c13c473ea5d",
+      "input": "57e12509ff1e8e8fa6b7532a9420d6ac9f03610d8a945283bf2c3fe71f76dc6f",
+      "receipt": "cb3dab81ff75d5090433f23e89987fd1b0c544942f9357f2271983958f79e65a",
+      "metrics": "50b87774aaba4394bf5f35422b94951701b2a0b8d1ee8bce974600d50926de38"
+    },
+    "cabinet": {
+      "directory": "outputs/experiments/wo06_cabinet/attempt1",
+      "commit": "3c2b3decc7084c937579e14e2fd7e5d15c36613d",
+      "input": "ebd342137239ff7ac8e4e43c8a11def6da304c4307ab457651772104a02f0fba",
+      "receipt": "cd842e14f341f69fdd91b535e6a5d5df194356c07f4642f6ad1843b9d9834e89",
+      "metrics": "8dca3a89202da86638af8ec66b722b81dd52b418c4de651c76f461ca33f096fc"
+    },
+    "wide": {
+      "directory": "outputs/experiments/wo06_wide/attempt1",
+      "commit": "1053c6e50064dc671df1fa9d458f0b0586a0bec3",
+      "input": "0a09e5802cbcb2dd4734fc03e9063efa6ae98388002b3ee1def9c59b78c04091",
+      "receipt": "f48721d77d5cf252ddccd7fe9f24f288890b79e2cf2e7f9e61745c6dbfb9f83a",
+      "metrics": "3f80d044a09900e0b50840d9594785ffe393825fc09ba7d2a3f66daf2b16b90e"
+    },
+    "wide_maps": {
+      "directory": "outputs/experiments/wo06_wide_maps/attempt1",
+      "commit": "78036c36d3d710cb364d36026249d1490c417e1d",
+      "input": "67c947452e7f4c91f051fbe8bd6cd220f75a08f99cf1379725f5deee07f30672",
+      "receipt": "b587f29884648ee9a438d73b8b921f3b41bff3bde18e5cab04cb2aea1c171ede",
+      "metrics": "d1299ab8c03af6fe8264b67373c164d53022ff35c660c1a6874f8464216cb1f3"
+    },
+    "stable": {
+      "directory": "outputs/experiments/wo06_stable/attempt1",
+      "commit": "108c956e3b1039cb2a5725d06bb033e5aa15bfd0",
+      "input": "70b02e211194cf3fdb9e0c3215863fec51d1b95d99b412f0fdb439d8fcf77e49",
+      "receipt": "f5aaf8dfdb22a1936ada4511f9accf2b212f368b808645039c155f747de984f8",
+      "metrics": "156141d3ea78554b3c107b0a6843dac2299f97e226c70999227762799d54d8b3"
+    },
+    "wide_repeat": {
+      "directory": "outputs/experiments/wo06_wide/attempt2",
+      "commit": "cfaf04a2cb6999e482e538304a727c13c473ea5d",
+      "input": "0a09e5802cbcb2dd4734fc03e9063efa6ae98388002b3ee1def9c59b78c04091",
+      "receipt": "dff35257e6f665e9f4e9d32eca2f29e91f03da5fdfc07aef3105981f9857d868",
+      "metrics": "355f280cebdf58f593cb2c1c6f2e854486f6d0efab6aac0ecf5e3a9496f702a2"
+    },
+    "f": {
+      "directory": "outputs/experiments/wo06_replications/f1",
+      "commit": "31e44e016bc8e686e55044c6909cab0f68d2442a",
+      "input": "c809294ad59be4ee619f3a35f21510dd07315a7dc39fc8637190fef0c080f1b9",
+      "receipt": "5fd4b09c0c374716520a1d9a6cc46877906c0754227aece103875a82e37d1eca",
+      "metrics": "bf8608d1bc6fed13690d9582e744d7867f463f0b4e79b3087e57b93bc2c7c888"
+    },
+    "g": {
+      "directory": "outputs/experiments/wo06_replications/g1",
+      "commit": "31e44e016bc8e686e55044c6909cab0f68d2442a",
+      "input": "c809294ad59be4ee619f3a35f21510dd07315a7dc39fc8637190fef0c080f1b9",
+      "receipt": "e435c793fc40f6d0ba2d8b3d6cb45783b42bd1727c7c4f0652bda8788e2b2fc9",
+      "metrics": "f1089207cfab7ef35a590f7392a30de77a2b617d9ea78753e9f6009d56043bd2"
+    },
+    "h": {
+      "directory": "outputs/experiments/wo06_replications/h1",
+      "commit": "31e44e016bc8e686e55044c6909cab0f68d2442a",
+      "input": "c809294ad59be4ee619f3a35f21510dd07315a7dc39fc8637190fef0c080f1b9",
+      "receipt": "18e835ac24d8da0ac472aa0ffdfb7f4ebfbe8726bc1f919dc7fa6f3b5d826ffa",
+      "metrics": "ae1532c224a79b99a501f46e035398074e119d0081b0c3f2fd932edf6bc79666"
+    },
+    "i": {
+      "directory": "outputs/experiments/wo06_replications/i1",
+      "commit": "31e44e016bc8e686e55044c6909cab0f68d2442a",
+      "input": "c809294ad59be4ee619f3a35f21510dd07315a7dc39fc8637190fef0c080f1b9",
+      "receipt": "6f61027154e5976a7798705780d34a6aad944d5119d006db0e9a6e28034c51db",
+      "metrics": "7af8628ddf522c2a40e577b87ff8e8978c5fe0efe9c5b6e43506fae20a999908"
+    }
+  }
+}

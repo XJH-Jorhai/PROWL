@@ -1,0 +1,305 @@
+{
+  "generation_commit": "6a2182990970c7e89246617fa12ac865f712dce6",
+  "environment": {
+    "packages": {
+      "sionna-rt": "2.2.1",
+      "mitsuba": "3.9.1",
+      "drjit": "1.5.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "backend": "cuda_ad_mono_polarized",
+    "gpu_and_driver": "NVIDIA GeForce RTX 5080, 610.88",
+    "cuda_driver_api": "13.3",
+    "python": "3.12.13"
+  },
+  "config_sha256": "28f35077bb39084438241dd22b42250d159dea19fbe439ac237f2e8cd54c6298",
+  "physics": {
+    "frequency_hz": 2400000000,
+    "bandwidth_hz": 20000000,
+    "subcarriers": 64,
+    "tx_power_dbm": 15,
+    "ap_z_m": 1.9,
+    "rx_z_m": 1.2,
+    "step_m": 0.25,
+    "clearance_m": 0.25,
+    "shell_thickness_m": 0.25,
+    "batch_rx": 96,
+    "solver": {
+      "max_depth": 3,
+      "los": true,
+      "specular_reflection": true,
+      "refraction": true,
+      "diffuse_reflection": false,
+      "diffraction": false,
+      "samples_per_src": 32768,
+      "max_num_paths_per_src": 250000,
+      "seed": 42
+    }
+  },
+  "high_hz": 5200000000,
+  "spacing_hz": 312500,
+  "bandwidth_mhz": [
+    20,
+    160,
+    320
+  ],
+  "scenes": {
+    "scene_a_partition": {
+      "npz": "outputs/sim_scenes/scene_a_partition/scene_data_scaling.npz",
+      "sha256": "0b084a7764e7c65e3bbd64c55feb2a2732260da5b415bf02c92f0d3ac3b47b57",
+      "source_sha256": [
+        "920d36d3f1ca3eb892f756704c151684009ec8bfa427ef0672995f755c90e44f",
+        "f90eab2379f6915f019bf074287abe0cdabd04a795040b20fc0f81706fb07d6e"
+      ],
+      "ap_xyz_m": [
+        [
+          3.125,
+          3.125,
+          1.9
+        ],
+        [
+          8.875,
+          3.125,
+          1.9
+        ],
+        [
+          9.375,
+          8.125,
+          1.9
+        ],
+        [
+          1.375,
+          8.625,
+          1.9
+        ],
+        [
+          5.125,
+          7.625,
+          1.9
+        ],
+        [
+          10.875,
+          1.125,
+          1.9
+        ]
+      ],
+      "original_count": 3,
+      "valid_rx": 1705,
+      "nonfinite": 0,
+      "original_total_rmse_db": [
+        0.4872097671031952,
+        0.12532544136047363
+      ],
+      "diagnostic": {
+        "available": 9134,
+        "missing": 1096,
+        "errors": {
+          "total_20": {
+            "mae_db": 8.832529299447998,
+            "sd_db": 11.196400169926733,
+            "bias_db": 7.518508069947059,
+            "over_6db": 0.3513247208232976,
+            "p95_abs_db": 31.10220127252098
+          },
+          "fp_20": {
+            "mae_db": 8.87822435740448,
+            "sd_db": 11.312789652511576,
+            "bias_db": 7.3047406958344405,
+            "over_6db": 0.3476023647908912,
+            "p95_abs_db": 31.06185287268447
+          },
+          "fp_160": {
+            "mae_db": 6.047631975123828,
+            "sd_db": 10.48828611312964,
+            "bias_db": 4.768264265102286,
+            "over_6db": 0.16236041164878476,
+            "p95_abs_db": 30.38061094863009
+          },
+          "fp_320": {
+            "mae_db": 5.508674039377,
+            "sd_db": 10.32386048111343,
+            "bias_db": 4.53822886266524,
+            "over_6db": 0.14933216553536238,
+            "p95_abs_db": 29.937463385017967
+          }
+        },
+        "retry_depth5_samples131072": {
+          "2400": 0,
+          "5200": 5
+        }
+      }
+    },
+    "scene_b_pillar_block": {
+      "npz": "outputs/sim_scenes/scene_b_pillar_block/scene_data_scaling.npz",
+      "sha256": "980ff3621edba07bb70857eb32d4475d16492535fafd266d5aea74322028cf8e",
+      "source_sha256": [
+        "c7d4d0cbcd8f1108f357f82982ae00778f1801f5773475e8e5bc24440e6b3cd3",
+        "aee5b8d7e37d9f3a3b1ccf6702ddd22b4440ca812f3b75e2fb6dc4ffc70f664b"
+      ],
+      "ap_xyz_m": [
+        [
+          3.125,
+          3.125,
+          1.9
+        ],
+        [
+          8.875,
+          3.125,
+          1.9
+        ],
+        [
+          3.375,
+          8.125,
+          1.9
+        ],
+        [
+          10.625,
+          8.625,
+          1.9
+        ],
+        [
+          1.375,
+          4.875,
+          1.9
+        ],
+        [
+          7.625,
+          1.375,
+          1.9
+        ]
+      ],
+      "original_count": 3,
+      "valid_rx": 1660,
+      "nonfinite": 0,
+      "original_total_rmse_db": [
+        0.0763145163655281,
+        0.05980314686894417
+      ],
+      "diagnostic": {
+        "available": 7482,
+        "missing": 2478,
+        "errors": {
+          "total_20": {
+            "mae_db": 9.64156402545711,
+            "sd_db": 11.403104794534727,
+            "bias_db": 8.419749288531122,
+            "over_6db": 0.3950815290029404,
+            "p95_abs_db": 30.918889800095915
+          },
+          "fp_20": {
+            "mae_db": 9.65246392944864,
+            "sd_db": 11.514165905079404,
+            "bias_db": 8.197620250648065,
+            "over_6db": 0.392542101042502,
+            "p95_abs_db": 30.828236742673038
+          },
+          "fp_160": {
+            "mae_db": 6.245315090467327,
+            "sd_db": 10.656838148334156,
+            "bias_db": 5.0034301266625105,
+            "over_6db": 0.1781609195402299,
+            "p95_abs_db": 30.818814290954222
+          },
+          "fp_320": {
+            "mae_db": 5.615535988867127,
+            "sd_db": 10.387722394916294,
+            "bias_db": 4.7183429582705445,
+            "over_6db": 0.16265704357123764,
+            "p95_abs_db": 30.466588867299503
+          }
+        },
+        "retry_depth5_samples131072": {
+          "2400": 0,
+          "5200": 3
+        }
+      }
+    },
+    "scene_c_multimaterial_corridor": {
+      "npz": "outputs/sim_scenes/scene_c_multimaterial_corridor/scene_data_scaling.npz",
+      "sha256": "66f9ac67edd1c1bc442c392b218ff28c74b7e31cb7dd290017a3e761b02c6c42",
+      "source_sha256": [
+        "549e1fb190b2e705b0362e75bcff09c4ac68ef9f0160794fab6a594c23c45839",
+        "ee2ad92910ee1a2fc5d7b42d3a1a973dceebfcc1ac3524634f8f77e98cd3795b"
+      ],
+      "ap_xyz_m": [
+        [
+          2.125,
+          5.625,
+          1.9
+        ],
+        [
+          9.625,
+          5.625,
+          1.9
+        ],
+        [
+          12.625,
+          8.375,
+          1.9
+        ],
+        [
+          6.875,
+          1.125,
+          1.9
+        ],
+        [
+          1.375,
+          1.125,
+          1.9
+        ],
+        [
+          12.875,
+          3.625,
+          1.9
+        ]
+      ],
+      "original_count": 4,
+      "valid_rx": 1967,
+      "nonfinite": 0,
+      "original_total_rmse_db": [
+        0.3072490096092224,
+        0.4847892224788666
+      ],
+      "diagnostic": {
+        "available": 9806,
+        "missing": 1996,
+        "errors": {
+          "total_20": {
+            "mae_db": 11.15652069501446,
+            "sd_db": 14.747776503935757,
+            "bias_db": 9.900631728543843,
+            "over_6db": 0.35182541301244136,
+            "p95_abs_db": 40.006820506111104
+          },
+          "fp_20": {
+            "mae_db": 11.221961898426153,
+            "sd_db": 14.831535864320754,
+            "bias_db": 9.671818283094893,
+            "over_6db": 0.35253926167652455,
+            "p95_abs_db": 39.9422092319828
+          },
+          "fp_160": {
+            "mae_db": 9.269353700389365,
+            "sd_db": 14.412833899771497,
+            "bias_db": 8.189080575397037,
+            "over_6db": 0.2566795839282072,
+            "p95_abs_db": 39.3752554525357
+          },
+          "fp_320": {
+            "mae_db": 8.721872994012314,
+            "sd_db": 14.246480428619787,
+            "bias_db": 7.884994390102768,
+            "over_6db": 0.24434019987762595,
+            "p95_abs_db": 38.85596264180408
+          }
+        },
+        "retry_depth5_samples131072": {
+          "2400": 0,
+          "5200": 1
+        }
+      }
+    }
+  },
+  "padding": "Excluded solids only: -225 dBm and 0 ns"
+}

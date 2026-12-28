@@ -1,0 +1,8 @@
+{
+  "public_subset": true,
+  "ok": true,
+  "outputs": {
+    "metrics.json": "50b87774aaba4394bf5f35422b94951701b2a0b8d1ee8bce974600d50926de38",
+    "input.json": "57e12509ff1e8e8fa6b7532a9420d6ac9f03610d8a945283bf2c3fe71f76dc6f"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "source_sha256": "47e0dead5de9e04d61f8b576faa4a2f4ee35bca6e787a072247445379f49d180",
+  "track": "oracle_ap_active2",
+  "synthetic": {
+    "seed": 306041,
+    "train": 320,
+    "validation": 40,
+    "epochs": 38,
+    "batch": 16,
+    "lr": 0.002
+  },
+  "inr": {
+    "width": 112,
+    "frequencies": 32,
+    "steps": 650,
+    "check_every": 10,
+    "patience": 11,
+    "lr": 0.004,
+    "l1": 0.13
+  },
+  "pnp": {
+    "rounds": 3,
+    "steps": 52,
+    "blend": 0.38,
+    "anchor": 0.18,
+    "lr": 0.13,
+    "max_observed_increase_db": 0.55
+  },
+  "effect": {
+    "relative_far_reduction": 0.2,
+    "absolute_f1_or_iou_gain": 0.03,
+    "min_paired_wins": 2,
+    "heldout_warning_db": 1
+  },
+  "support_calibration": {
+    "beta": 0.5,
+    "thresholds_db_per_m": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      3.5,
+      4,
+      4.5,
+      5,
+      5.5,
+      6
+    ],
+    "detection_db_per_m": 4
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "bank": {
+    "commit": "1053c6e50064dc671df1fa9d458f0b0586a0bec3",
+    "directory": "outputs/experiments/wo06_bank/attempt1",
+    "metrics": "3c827406a01e5658559eea54de0d545d6cf4d47712a62d786c7f9ae067c39b78",
+    "receipt": "fa2e9534cfaab6623c1b2d967ce54ff0d95116f00d35e9537a11ab01b0a71589",
+    "input": "75d9968721357061f7574319a2691487bf6208acbe1298f5d2075d8d6177a250",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sionna-rt": "2.2.1",
+      "mitsuba": "3.9.1",
+      "drjit": "1.5.0"
+    }
+  },
+  "arena": {
+    "commit": "5d533d1a93f8fee0da1a2210212e3282e9473efa",
+    "directory": "outputs/experiments/wo06_arena/attempt2",
+    "metrics": "d1a20c43def196a5289839ab236fd5d60fe366f1636b6e1735d795380e81b1d2",
+    "receipt": "6397ce74e0c13cfe6bfcfbd632118d83e9651e68ae33c3991117c6dc1b60e67b",
+    "input": "23c5e9e40a43afba7e386e5bf4b0c1e9dab4be0cefd1dfa9eed49d9c2d8956a8",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "trials": {
+    "commit": "1053c6e50064dc671df1fa9d458f0b0586a0bec3",
+    "directory": "outputs/experiments/wo06_trials/attempt1",
+    "metrics": "04d9722c4218104f11f61312f39c92f7f14149fbcd91c0a2a336527e170977f5",
+    "receipt": "7bf47f5d9746f41d999040a36db44374a002b86a96e0aa7885ab6df22d91cd68",
+    "input": "091b30fc8a0990356b7bc237a8cd00399d9405d99081ce097a21f3c32ce6b5db",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "routes": {
+    "commit": "265329b2eabead7c1151308cdb0bce30e6457d12",
+    "directory": "outputs/experiments/wo06_routes/attempt1",
+    "metrics": "95acfef34acf574c2a74cc846fd7c82e578d8fae6a4457bc72530c4fdff0b08b",
+    "receipt": "924bced58654faa2e6faf8233aee6d54bfdd84571c1fc6a47d12876e240c2a38",
+    "input": "7106908b60942a3dd5ec4234d8571014d575bcfa61223589dcd98ca3d8705bb2",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "stress": {
+    "commit": "060181e7aacd4edc695abe23a481c5ac2bcc1963",
+    "directory": "outputs/experiments/wo06_stress/attempt1",
+    "metrics": "6309613cafa3fd2a4ef7c27a2cd3a261db901bc2a354c128e3d9bc3101b05a72",
+    "receipt": "5ac87a3e0f030454bdefb2fb4b9a28029362e543014c7993bac14d21e9dcae1b",
+    "input": "856f19e3179564cda37b75eea5b5668c3ee7de0a2a513963c2d1787adc1ecf1c",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "comparison": {
+    "commit": "6f5d69ecafae4bd7a5a62cafcca2fa8f91b8ad94",
+    "directory": "outputs/experiments/wo06_comparison/attempt2",
+    "metrics": "7df3a56e0bc2c7954e67ed1e9b0bfe5d4f53228804c98b9488e5447beca524d7",
+    "receipt": "d3e6ced922bc2757579bb88ed179d4be435164a273e3d893c55bcec33e15c62b",
+    "input": "efe665358f2e28aac07a9592cd1861ed4c2903c7752674f66605de2c6caceccd",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "lab": {
+    "commit": "cfaf04a2cb6999e482e538304a727c13c473ea5d",
+    "directory": "outputs/experiments/wo06_lab/attempt1",
+    "metrics": "50b87774aaba4394bf5f35422b94951701b2a0b8d1ee8bce974600d50926de38",
+    "receipt": "20cdc316764d32bee61f3d6aa33ef6da53723b80dc0cd4f0439bcea423a18802",
+    "input": "27b70437c23d181e950d89bf8f9d78c7bff8a6ee25f00521c2eb8da0ce3a960f",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "cabinet": {
+    "commit": "3c2b3decc7084c937579e14e2fd7e5d15c36613d",
+    "directory": "outputs/experiments/wo06_cabinet/attempt1",
+    "metrics": "8dca3a89202da86638af8ec66b722b81dd52b418c4de651c76f461ca33f096fc",
+    "receipt": "0b31ac64b4c4bbc408bea0eed7b86922bcabcbf51db0f1b5635878f5b24c8606",
+    "input": "e61a3d6ace1854d6508d0e4b84b944c05a9cc6d98f0c56771742a6971db8f467",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "wide": {
+    "commit": "1053c6e50064dc671df1fa9d458f0b0586a0bec3",
+    "directory": "outputs/experiments/wo06_wide/attempt1",
+    "metrics": "3f80d044a09900e0b50840d9594785ffe393825fc09ba7d2a3f66daf2b16b90e",
+    "receipt": "844c596cec0f14a4ea13978d8cb1604e50820fa919274288b1f91e8d7fb22b54",
+    "input": "48ca43d9b6c2d7374c6fba41988c5fb43cf4152c80c1d0b08e86696f2967d25b",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sionna-rt": "2.2.1",
+      "mitsuba": "3.9.1",
+      "drjit": "1.5.0"
+    }
+  },
+  "wide_maps": {
+    "commit": "78036c36d3d710cb364d36026249d1490c417e1d",
+    "directory": "outputs/experiments/wo06_wide_maps/attempt1",
+    "metrics": "d1299ab8c03af6fe8264b67373c164d53022ff35c660c1a6874f8464216cb1f3",
+    "receipt": "dfbe2ca56ddee10e2a853c1b0261357b210a63a49ef9f21d7636000197455991",
+    "input": "ee244c9d722ea348754920b9fd90e2545bdc28a0a50b3b63757864387fa47a08",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "stable": {
+    "commit": "108c956e3b1039cb2a5725d06bb033e5aa15bfd0",
+    "directory": "outputs/experiments/wo06_stable/attempt1",
+    "metrics": "156141d3ea78554b3c107b0a6843dac2299f97e226c70999227762799d54d8b3",
+    "receipt": "37e036a6327a0fb6b4eb01ff08e28120c375f16fc35f8bd387201313f2b1551b",
+    "input": "b1d04882366e9bf66dbe4440f9beb7735051d3152859d92dbc9389210ecd467b",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "wide_repeat": {
+    "commit": "cfaf04a2cb6999e482e538304a727c13c473ea5d",
+    "directory": "outputs/experiments/wo06_wide/attempt2",
+    "metrics": "355f280cebdf58f593cb2c1c6f2e854486f6d0efab6aac0ecf5e3a9496f702a2",
+    "receipt": "f2acc922a307ea8b39581509084d7a9a27db746253a0e001475993fe99ba6200",
+    "input": "8d85b7af27d8c03526452464098c7a2ac7e83565bb653d6862d6459b57e374bc",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "sionna-rt": "2.2.1",
+      "mitsuba": "3.9.1",
+      "drjit": "1.5.0"
+    }
+  },
+  "f": {
+    "commit": "31e44e016bc8e686e55044c6909cab0f68d2442a",
+    "directory": "outputs/experiments/wo06_replications/f1",
+    "metrics": "bf8608d1bc6fed13690d9582e744d7867f463f0b4e79b3087e57b93bc2c7c888",
+    "receipt": "edb5d0ac504d7efd3971a4c2dbbcac4615467a3927d05221beb1f7b7585dd777",
+    "input": "e150bbd41c233193a0a526a1327158586185baaca43ebc53e31b0dec913d1ef3",
+    "packages": {
+      "torch": "2.15.0+cu132",
+      "scipy": "1.16.3",
+      "numpy": "2.5.4",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0"
+    }
+  },
+  "g": {
+    "commit": "31e44e016bc8e686e55044c6909cab0f68d2442a",
+    "directory": "outputs/experiments/wo06_replications/g1",
+    "metrics": "f1089207cfab7ef35a590f7392a30de77a2b617d9ea78753e9f6009d56043bd2",
+    "receipt": "4ac6db6b3b21d9a68c8cd146f89a99a1cf86a8b96b8d8ec6b928bb43fd866460",
+    "input": "a1dcc4bb311da98b4a5b342d6f6578aa4d6bd7e559633d9e04e7f73cf194c991",
+    "packages": {
+      "torch": "2.15.0+cu132",
+      "scipy": "1.16.3",
+      "numpy": "2.5.4",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0"
+    }
+  },
+  "h": {
+    "commit": "31e44e016bc8e686e55044c6909cab0f68d2442a",
+    "directory": "outputs/experiments/wo06_replications/h1",
+    "metrics": "ae1532c224a79b99a501f46e035398074e119d0081b0c3f2fd932edf6bc79666",
+    "receipt": "59814cb6257917968070e5d2d506edd0a141c0f11cdfe5efb49cb30b2c32d479",
+    "input": "d6f94b92cb6fdfdfec4de020fccd7bc7d5599064f4a71ac3b7bb42a3a3efbcfb",
+    "packages": {
+      "torch": "2.15.0+cu132",
+      "scipy": "1.16.3",
+      "numpy": "2.5.4",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0"
+    }
+  },
+  "i": {
+    "commit": "31e44e016bc8e686e55044c6909cab0f68d2442a",
+    "directory": "outputs/experiments/wo06_replications/i1",
+    "metrics": "7af8628ddf522c2a40e577b87ff8e8978c5fe0efe9c5b6e43506fae20a999908",
+    "receipt": "32170b2f12d14c44758c462e8403d1ec28d5bb1d803274c323eb01143eb2fe64",
+    "input": "543395155c42a5c7a7cc0972e0182b74d200050eadf1ad101b1551a495675d9a",
+    "packages": {
+      "torch": "2.15.0+cu132",
+      "scipy": "1.16.3",
+      "numpy": "2.5.4",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0"
+    }
+  },
+  "course_motion": {
+    "commit": "d1e27b8f7c0f4dc58a92da59d520af82143ed526",
+    "directory": "outputs/experiments/wo06_course_motion/attempt1",
+    "metrics": "ff38b691b928697157e86aa7597c897d90e022e52f5afbb00582c09f5ae61287",
+    "receipt": "3d62255345630c4f91dd33a7d6121d243f875d4ec38a7cb87bf1d3dee58ff2d9",
+    "input": "39cce6e1c55bc7fc43d4e8b0d02fa368ce5880210d42b37b1c06aa063d4b9a9b",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "course_anchor": {
+    "commit": "4d3128801ad30ca112c6cff356d89b5237ab9e6f",
+    "directory": "outputs/experiments/wo06_course_anchor/attempt1",
+    "metrics": "cec9935a1aaf7b37a193567352da71db6299c54dd909d0f85449fef36a071553",
+    "receipt": "8396de02b01c47e190628389f4d8964ca8c66629fd361559696e0acdc40f9f50",
+    "input": "458fc1c73e064153decba0ea48e323024992a45f1cb6e09b451610352a4897ec",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "course_replay": {
+    "commit": "296daffadd98bc2bd3702c8802129da99358b5b6",
+    "directory": "outputs/experiments/wo06_course_replay/attempt1",
+    "metrics": "b02a201b7f6248c8e0435e24c68f1c3f5601d2a3a01452330b71e8904a945f23",
+    "receipt": "535243f0f2590662019baaaea78f381cbad37e72b034713c704e559df58da75b",
+    "input": "877d77e78b0246ac08cc3adf9560e7f6c86c3b89d9782ef0f6e3df39a6e24d45",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "course_diagnosis": {
+    "commit": "e10d67fd12a10982f322d6d1aa6939a7a0a12d01",
+    "directory": "outputs/experiments/wo06_course_diagnosis/attempt1",
+    "metrics": "261125d76117e671ee00c324033e4a0b5eb3014bfc6445413c0d6b77ce389012",
+    "receipt": "bb885cf2a30a1adcff432423e35c22b0b7c10b649749a51f4c3776bee6b91808",
+    "input": "c4ffd851e3c86f05d31de9468a636350895758e7e7c07962314f66b1d59c0398",
+    "packages": {
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "torch": "2.15.0+cu132"
+    }
+  }
+}

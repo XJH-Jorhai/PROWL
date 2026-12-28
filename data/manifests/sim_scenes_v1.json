@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "generation_commit": "ca6f7d60a5a31c0bc690585d1df0d48058da0369",
+  "config_sha256": "28f35077bb39084438241dd22b42250d159dea19fbe439ac237f2e8cd54c6298",
+  "physics": {
+    "frequency_hz": 2400000000,
+    "bandwidth_hz": 20000000,
+    "subcarriers": 64,
+    "tx_power_dbm": 15,
+    "ap_z_m": 1.9,
+    "rx_z_m": 1.2,
+    "step_m": 0.25,
+    "clearance_m": 0.25,
+    "shell_thickness_m": 0.25,
+    "batch_rx": 96,
+    "solver": {
+      "max_depth": 3,
+      "los": true,
+      "specular_reflection": true,
+      "refraction": true,
+      "diffuse_reflection": false,
+      "diffraction": false,
+      "samples_per_src": 32768,
+      "max_num_paths_per_src": 250000,
+      "seed": 42
+    }
+  },
+  "material_ids": {
+    "air": 0,
+    "concrete": 1,
+    "wood": 2
+  },
+  "environment": {
+    "packages": {
+      "sionna-rt": "2.2.1",
+      "mitsuba": "3.9.1",
+      "drjit": "1.5.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "backend": "cuda_ad_mono_polarized",
+    "gpu_and_driver": "NVIDIA GeForce RTX 5080, 610.88",
+    "cuda_driver_api": "13.3",
+    "python": "3.12.13"
+  },
+  "scenes": {
+    "scene_a_partition": {
+      "npz": "outputs/sim_scenes/scene_a_partition/scene_data.npz",
+      "sha256": "920d36d3f1ca3eb892f756704c151684009ec8bfa427ef0672995f755c90e44f",
+      "generation_commit": "ca6f7d60a5a31c0bc690585d1df0d48058da0369",
+      "grid_shape_yx": [
+        40,
+        48
+      ],
+      "ap_count": 3,
+      "materials": [
+        "concrete"
+      ]
+    },
+    "scene_b_pillar_block": {
+      "npz": "outputs/sim_scenes/scene_b_pillar_block/scene_data.npz",
+      "sha256": "c7d4d0cbcd8f1108f357f82982ae00778f1801f5773475e8e5bc24440e6b3cd3",
+      "generation_commit": "ca6f7d60a5a31c0bc690585d1df0d48058da0369",
+      "grid_shape_yx": [
+        40,
+        48
+      ],
+      "ap_count": 3,
+      "materials": [
+        "concrete"
+      ]
+    },
+    "scene_c_multimaterial_corridor": {
+      "npz": "outputs/sim_scenes/scene_c_multimaterial_corridor/scene_data.npz",
+      "sha256": "549e1fb190b2e705b0362e75bcff09c4ac68ef9f0160794fab6a594c23c45839",
+      "generation_commit": "ca6f7d60a5a31c0bc690585d1df0d48058da0369",
+      "grid_shape_yx": [
+        40,
+        56
+      ],
+      "ap_count": 4,
+      "materials": [
+        "concrete",
+        "wood"
+      ]
+    }
+  }
+}

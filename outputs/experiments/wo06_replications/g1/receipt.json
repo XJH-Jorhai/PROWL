@@ -1,0 +1,8 @@
+{
+  "public_subset": true,
+  "passed": true,
+  "output_hashes": {
+    "metrics.json": "f1089207cfab7ef35a590f7392a30de77a2b617d9ea78753e9f6009d56043bd2",
+    "input.json": "c809294ad59be4ee619f3a35f21510dd07315a7dc39fc8637190fef0c080f1b9"
+  }
+}

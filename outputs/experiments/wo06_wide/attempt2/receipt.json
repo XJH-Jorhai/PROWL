@@ -1,0 +1,14 @@
+{
+  "public_subset": true,
+  "ok": true,
+  "outputs": {
+    "A/channels.npz": "c421bd22550282f6a0f836ce20d17046643bbf7aef50eaab76d7d05459ff4999",
+    "A/estimates.npz": "a496c646e3d45d05f70a78b95fbd3145adf8edf1133385d90068017ee4934adf",
+    "B/channels.npz": "a0b8f2af1c64f8741d3487966d64f95c69f2b4aec22d344ee4dd0c53cffda959",
+    "B/estimates.npz": "5226b2cb83d64919ae9d12addf82fcda920397fc57c1e5328e42d9de59f7676c",
+    "C/channels.npz": "3cb067eb4c27d5160e8f8c80a22c661fc29bde95131a01f5b0d30753b9dc5cf6",
+    "C/estimates.npz": "aefba91671956d31b7b1073a99d42eec6c5a78841c9fe932764de083e60a13aa",
+    "metrics.json": "355f280cebdf58f593cb2c1c6f2e854486f6d0efab6aac0ecf5e3a9496f702a2",
+    "input.json": "0a09e5802cbcb2dd4734fc03e9063efa6ae98388002b3ee1def9c59b78c04091"
+  }
+}

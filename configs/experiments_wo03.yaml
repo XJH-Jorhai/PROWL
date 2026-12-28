@@ -1,0 +1,21 @@
+{
+  "seeds": [17, 43, 89],
+  "policies": ["random_walk", "lawnmower", "rssi_greedy", "active_tomo_rssi", "active_tomo_cfr"],
+  "step_m": 0.25, "edge_budget": 240, "sample_every_edges": 2, "replan_edges": 12,
+  "checkpoints_edges": [24, 60, 120, 180, 240],
+  "noise_sd_db": 1.0, "cfr_floor_db": 3.5, "cfr_quantile": 0.90,
+  "cfr_min_weight": 0.78, "cfr_boundary_bonus": 0.12,
+  "nbv_candidates": 256, "angle_bins": 12, "dist_weight_per_m": 0.065,
+  "uncertainty_weight": 0.30, "ensemble": 3, "ray_samples": 64,
+  "path_exponent": 2.0, "dz_m": 0.7, "p0_prior_dbm": -25.05, "p0_prior_sd_db": 3.0,
+  "field_lr": 0.24, "power_lr": 0.045, "field_steps": 38, "checkpoint_steps": 150,
+  "wall_basis_cells": [7, 13, 25], "visited_penalty": 0.5,
+  "tv": 0.40, "l1": 0.32, "huber_db": 4.0, "occupancy_threshold_db_per_m": 4.0,
+  "warmup_steps": 300, "warmup_ap_lr_m": 0.055, "shadow_weight": 0.15,
+  "unknown_steps": 480, "unknown_ap_lr_m": 0.009, "warmup_anchor_sd_m": 0.75, "coarse_radius_m": 2.5,
+  "revisit_outbound_edges": 48, "endpoint_bias_m": 2.0, "odom_increment_sd_m": 0.008,
+  "particles": 1600, "rf_scale_db": 4.0, "particle_bias_sd_m_per_edge": 0.035,
+  "fingerprint_radius_m": 0.60,
+  "unknown_p0_offset_db": 6.0, "unknown_p0_sd_db": 15.0,
+  "novel_sample_fraction": 0.70, "explored_radius_m": 2.0
+}

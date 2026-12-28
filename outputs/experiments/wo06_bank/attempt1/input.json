@@ -1,0 +1,12 @@
+{
+  "public_subset": true,
+  "inputs": {
+    "configs/wo06_holdout.yaml": "3023fb9192e062cdc483cf10e8b111af80aebf76e51c4fd8fce8848a633dacb0",
+    "scripts/run_wo06.py": "5a8fc43ab43d687b2d4ae4e9a8b4d0ff15e656d7e548aa59380c4578d8e4cf78",
+    "scripts/wo06_evidence.py": "37ba3fb06d5476c2f9941107f69a27ff0f6a5c3669e9c3559fefd3dbd9cdb428",
+    "simulation/wo06_bank.py": "63dd37a7ec2f81350626d861f4f5fed30ad5d77b810dd95993a33145ae69be2e",
+    "configs/simulation_scenes.yaml": "b13c61eaf72c8916405d00c6b7808e626923de9d2cf5e297fb3af953fa6d2daa",
+    "simulation/scene_specs.py": "6055786ede8314475243574c3bdb1e3aa79dbf869e5eed5a15b59342910188ba",
+    "simulation/generate_scene_bank.py": "a79e67e0efaf25f668a7d8cb49d209cdaa33c44cde99b259842dd2b7c83beff3"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "public_subset": true,
+  "passed": true,
+  "output_hashes": {
+    "metrics.json": "bf8608d1bc6fed13690d9582e744d7867f463f0b4e79b3087e57b93bc2c7c888",
+    "pnp_prior.weights.npz": "ff6ab821e5c2fa97e23c748ddfa5365182650d967d809ca25bf82d6660ee4d7e",
+    "pnp_prior.training.json": "bf3566e5ffb1e2148ce64ecbfb0cf8daca0f5bdcfdf5ed1eba0213241578bdee",
+    "input.json": "c809294ad59be4ee619f3a35f21510dd07315a7dc39fc8637190fef0c080f1b9"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "public_subset": true,
+  "inputs": {
+    "configs/wo06_holdout.yaml": "3023fb9192e062cdc483cf10e8b111af80aebf76e51c4fd8fce8848a633dacb0",
+    "scripts/run_wo06.py": "5a8fc43ab43d687b2d4ae4e9a8b4d0ff15e656d7e548aa59380c4578d8e4cf78",
+    "scripts/wo06_evidence.py": "37ba3fb06d5476c2f9941107f69a27ff0f6a5c3669e9c3559fefd3dbd9cdb428",
+    "simulation/wo06_wide.py": "9e65521fd1145a88dddb2c576355c639644f7e88c7a578c8f5a31e9e4a7cdcad",
+    "data/manifests/sim_scenes_scaling_v1.json": "b782b194ef67f3ba156b7ce43c0d1d08180b58135d9cb7a764d383dcf630a08c",
+    "configs/experiments_wo03i.yaml": "335e0ca8e59c3d2c9ad3e7984c60df84b039eb981e22e2871e5cc5a2b12c63b4",
+    "configs/simulation_scenes.yaml": "b13c61eaf72c8916405d00c6b7808e626923de9d2cf5e297fb3af953fa6d2daa",
+    "src/prowl_tomo/wideband.py": "a3d537c4829a98ee9d138bce3383abdc24d5a6f6a8a25700654b4851820d629a",
+    "simulation/scene_specs.py": "6055786ede8314475243574c3bdb1e3aa79dbf869e5eed5a15b59342910188ba",
+    "simulation/generate_scaling_bank.py": "57893460668af671eba663ef786c09253a7fd7aa1c685db1bc0b6fc0872da5a4",
+    "simulation/generate_scene_bank.py": "a79e67e0efaf25f668a7d8cb49d209cdaa33c44cde99b259842dd2b7c83beff3",
+    "outputs/sim_scenes/scene_a_partition/scene_data_scaling.npz": "0b084a7764e7c65e3bbd64c55feb2a2732260da5b415bf02c92f0d3ac3b47b57",
+    "outputs/sim_scenes/scene_b_pillar_block/scene_data_scaling.npz": "980ff3621edba07bb70857eb32d4475d16492535fafd266d5aea74322028cf8e",
+    "outputs/sim_scenes/scene_c_multimaterial_corridor/scene_data_scaling.npz": "66f9ac67edd1c1bc442c392b218ff28c74b7e31cb7dd290017a3e761b02c6c42"
+  }
+}

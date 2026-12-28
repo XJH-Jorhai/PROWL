@@ -1,0 +1,9 @@
+{
+  "public_subset": true,
+  "ok": true,
+  "outputs": {
+    "fields.npz": "9d37a091fe2a596096d27fef7fa98fffad5a1b5b41992eb9b28fb8c0a3fe18eb",
+    "metrics.json": "8dca3a89202da86638af8ec66b722b81dd52b418c4de651c76f461ca33f096fc",
+    "input.json": "ebd342137239ff7ac8e4e43c8a11def6da304c4307ab457651772104a02f0fba"
+  }
+}

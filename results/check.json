@@ -1,0 +1,98 @@
+{
+  "channels": {
+    "1": {
+      "MHz": 2412.0,
+      "readback_db": 11.0,
+      "nominal_loss_db": 7.69965126498422,
+      "effective_gain_db": 3.3003487350157803
+    },
+    "5": {
+      "MHz": 2432.0,
+      "readback_db": 35.0,
+      "nominal_loss_db": 7.737970948490282,
+      "effective_gain_db": 27.262029051509717
+    },
+    "6": {
+      "MHz": 2437.0,
+      "readback_db": 38.0,
+      "nominal_loss_db": 7.747534520950746,
+      "effective_gain_db": 30.252465479049256
+    },
+    "11": {
+      "MHz": 2462.0,
+      "readback_db": 40.0,
+      "nominal_loss_db": 7.795255294153296,
+      "effective_gain_db": 32.20474470584671
+    }
+  },
+  "pairs": 1757,
+  "max_pair_change_db": 0.0,
+  "frames": 3259,
+  "ch1_refit": {
+    "given_ap2": {
+      "ap": 0.0,
+      "Classic_RTI": 4.884981308350689e-15,
+      "Pixel_TV": 0.020582918858664256,
+      "Classic_RTI_auc82_original_and_corrected": [
+        0.9788182831661093,
+        0.9788182831661093
+      ],
+      "Pixel_TV_auc82_original_and_corrected": [
+        0.6354515050167224,
+        0.6354515050167224
+      ]
+    },
+    "blind_prowl_n20": {
+      "ap": 0.0,
+      "Classic_RTI": 4.593547764386585e-15,
+      "Pixel_TV": 0.006091741799236772,
+      "Classic_RTI_auc82_original_and_corrected": [
+        0.8740245261984393,
+        0.8740245261984393
+      ],
+      "Pixel_TV_auc82_original_and_corrected": [
+        0.5953177257525083,
+        0.5953177257525083
+      ]
+    },
+    "blind_prowl_n15": {
+      "ap": 0.0,
+      "Classic_RTI": 3.941291737419306e-15,
+      "Pixel_TV": 0.0037834396232376832,
+      "Classic_RTI_auc82_original_and_corrected": [
+        0.8004459308807135,
+        0.8004459308807135
+      ],
+      "Pixel_TV_auc82_original_and_corrected": [
+        0.47714604236343366,
+        0.47826086956521735
+      ]
+    },
+    "blind_l2_n20": {
+      "ap": 0.0,
+      "Classic_RTI": 3.552713678800501e-15,
+      "Pixel_TV": 0.17030902034745843,
+      "Classic_RTI_auc82_original_and_corrected": [
+        0.8182831661092531,
+        0.8182831661092531
+      ],
+      "Pixel_TV_auc82_original_and_corrected": [
+        0.6967670011148273,
+        0.6967670011148273
+      ]
+    },
+    "blind_l2_n15": {
+      "ap": 0.0,
+      "Classic_RTI": 3.774758283725532e-15,
+      "Pixel_TV": 0.005942686228442184,
+      "Classic_RTI_auc82_original_and_corrected": [
+        0.826644370122631,
+        0.826644370122631
+      ],
+      "Pixel_TV_auc82_original_and_corrected": [
+        0.5635451505016722,
+        0.5635451505016722
+      ]
+    }
+  }
+}

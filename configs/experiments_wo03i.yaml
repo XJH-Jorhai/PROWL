@@ -1,0 +1,55 @@
+{
+  "extra_xy_m": {
+    "scene_a_partition": [
+      [
+        1.375,
+        8.625
+      ],
+      [
+        5.125,
+        7.625
+      ],
+      [
+        10.875,
+        1.125
+      ]
+    ],
+    "scene_b_pillar_block": [
+      [
+        10.625,
+        8.625
+      ],
+      [
+        1.375,
+        4.875
+      ],
+      [
+        7.625,
+        1.375
+      ]
+    ],
+    "scene_c_multimaterial_corridor": [
+      [
+        1.375,
+        1.125
+      ],
+      [
+        12.875,
+        3.625
+      ]
+    ]
+  },
+  "source_sha256": "47e0dead5de9e04d61f8b576faa4a2f4ee35bca6e787a072247445379f49d180",
+  "bandwidth_mhz": [
+    20,
+    160,
+    320
+  ],
+  "pixel_steps": 650,
+  "seeds": [
+    17,
+    43,
+    89
+  ],
+  "track": "oracle_ap_active2"
+}

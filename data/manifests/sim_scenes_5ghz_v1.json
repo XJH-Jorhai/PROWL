@@ -1,0 +1,64 @@
+{
+  "generation_commit": "40d91087ccb7d9aa2b55e30771df4a0fcd47c931",
+  "environment": {
+    "packages": {
+      "sionna-rt": "2.2.1",
+      "mitsuba": "3.9.1",
+      "drjit": "1.5.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "backend": "cuda_ad_mono_polarized",
+    "gpu_and_driver": "NVIDIA GeForce RTX 5080, 610.88",
+    "cuda_driver_api": "13.3",
+    "python": "3.12.13"
+  },
+  "config_sha256": "28f35077bb39084438241dd22b42250d159dea19fbe439ac237f2e8cd54c6298",
+  "physics": {
+    "frequency_hz": 5200000000,
+    "bandwidth_hz": 20000000,
+    "subcarriers": 64,
+    "tx_power_dbm": 15,
+    "ap_z_m": 1.9,
+    "rx_z_m": 1.2,
+    "step_m": 0.25,
+    "clearance_m": 0.25,
+    "shell_thickness_m": 0.25,
+    "batch_rx": 96,
+    "solver": {
+      "max_depth": 3,
+      "los": true,
+      "specular_reflection": true,
+      "refraction": true,
+      "diffuse_reflection": false,
+      "diffraction": false,
+      "samples_per_src": 32768,
+      "max_num_paths_per_src": 250000,
+      "seed": 42
+    }
+  },
+  "scenes": {
+    "scene_a_partition": {
+      "sha256": "f90eab2379f6915f019bf074287abe0cdabd04a795040b20fc0f81706fb07d6e",
+      "source_sha256": "920d36d3f1ca3eb892f756704c151684009ec8bfa427ef0672995f755c90e44f",
+      "max_error_db": 3.814465642903997e-06,
+      "nonfinite": 0,
+      "npz": "outputs/sim_scenes/scene_a_partition/scene_data_5ghz.npz"
+    },
+    "scene_b_pillar_block": {
+      "sha256": "aee5b8d7e37d9f3a3b1ccf6702ddd22b4440ca812f3b75e2fb6dc4ffc70f664b",
+      "source_sha256": "c7d4d0cbcd8f1108f357f82982ae00778f1801f5773475e8e5bc24440e6b3cd3",
+      "max_error_db": 3.811169733580755e-06,
+      "nonfinite": 0,
+      "npz": "outputs/sim_scenes/scene_b_pillar_block/scene_data_5ghz.npz"
+    },
+    "scene_c_multimaterial_corridor": {
+      "sha256": "ee2ad92910ee1a2fc5d7b42d3a1a973dceebfcc1ac3524634f8f77e98cd3795b",
+      "source_sha256": "549e1fb190b2e705b0362e75bcff09c4ac68ef9f0160794fab6a594c23c45839",
+      "max_error_db": 3.8146493466229003e-06,
+      "nonfinite": 0,
+      "npz": "outputs/sim_scenes/scene_c_multimaterial_corridor/scene_data_5ghz.npz"
+    }
+  },
+  "padding": "Excluded solids only: H=1e-12, RSSI=-225 dBm, spread=0. Use valid_rx."
+}
