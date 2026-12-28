@@ -636,6 +636,9 @@ def figures(t, r, replay, survey):
 
 if __name__=="__main__":
     if not __debug__:raise RuntimeError("Run without -O")
+    import course_guard_report as guard
+    guard.build()
+    assert (OUT/'guard.tex').read_bytes()==(ROOT/'tables/guard.tex').read_bytes()
     survey=prepare()
     t,r=read('trials'),read('routes')
     aggregate(t,r,survey)

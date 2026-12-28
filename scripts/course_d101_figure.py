@@ -563,6 +563,7 @@ def profiles(fig, data):
     for k, label, color, ls in [
         ("off", "无功率观测", RUST, (0, (3, 1.65))),
         ("act_power", "有功率观测", TEAL, "-"),
+        ("guard", "联合修正", "#745293", "-"),
     ]:
         errors.plot(distance, data["errors"][k], c=color, ls=ls, lw=1.03, label=label)
     for j, tag, shift in zip(PAIR, "PQ", [(22, -7), (-14, 14)]):
@@ -626,12 +627,12 @@ def profiles(fig, data):
         ax.legend(
             loc="center right",
             bbox_to_anchor=(1.016, 1.225),
-            ncol=2,
-            fontsize=7.35,
+            ncol=3 if ax is errors else 2,
+            fontsize=6.85 if ax is errors else 7.35,
             frameon=False,
-            handlelength=1.86,
+            handlelength=1.55,
             handletextpad=0.48,
-            columnspacing=1.25,
+            columnspacing=0.98,
             borderaxespad=0,
         )
 
@@ -640,6 +641,13 @@ def export(index, verify, runfile, read, trials, routes):
     import matplotlib.pyplot as plt
 
     data, facts = read_example(index, verify, runfile, read, trials, routes)
+    from course_guard_report import FINAL
+
+    with np.load(FINAL / (KEY + ".npz")) as tracks:
+        np.testing.assert_array_equal(tracks["preset_0_biased_truth"], data["truth"])
+        err = np.linalg.norm(tracks["preset_0_biased_guard"] - data["truth"], axis=1)
+        data["errors"]["guard"] = err
+        facts["guard_ate_m"] = float(np.sqrt(np.mean(err**2)))
     fig = plt.figure(figsize=(W / 72, H / 72))
     isometric(fig, data)
     plan_view(fig, data)
@@ -664,6 +672,7 @@ def check_labels(page, facts):
         "探索采样点",
         "无功率观测",
         "有功率观测",
+        "联合修正",
         "射线追踪",
         "地图预测",
         "错位隔墙",

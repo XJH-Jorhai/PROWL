@@ -1,0 +1,17 @@
+{
+  "dev1": {
+    "directory": "outputs/experiments/guard_v11/dev1",
+    "sha256": "df837e28763412feeab3fa25cd3a8d8d2c85736522ee82d2470f96a35968e73c",
+    "commit": "1f1a8266c88083637a2cfcba1e73d7515853f58a"
+  },
+  "final1": {
+    "directory": "outputs/experiments/guard_v11/final1",
+    "sha256": "fea2fbaaa1a23579e2f4265a88f6e73d2f548f0a0d7966008119b8a8e10a4091",
+    "commit": "7db7231b239ea4fd295ee9609ea6b385b1b9747f"
+  },
+  "run1": {
+    "directory": "outputs/experiments/guard_v11/run1",
+    "sha256": "228ddc32c075653f3b0d2748c335ca4ae258f4623c877b6e0518ac19add74526",
+    "commit": "1f1a8266c88083637a2cfcba1e73d7515853f58a"
+  }
+}

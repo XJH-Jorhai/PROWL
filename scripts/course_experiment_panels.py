@@ -73,7 +73,6 @@ def motion(groups, runfile, read):
     records = []
     plots = []
     for room in "DEF":
-        curves = []
         for i, g in enumerate(groups[room]):
             k = g["key"]
             with (
@@ -120,8 +119,6 @@ def motion(groups, runfile, read):
                             m: np.linalg.norm(data[prefix + m] - truth, axis=2)
                             for m, data in (("off", a), ("power", a), ("anchor", b))
                         }
-                        if kind == "hold" and mode == "biased":
-                            curves.append(np.stack(list(err.values())))
                         for j in range(10):
                             key = (k, j, kind, mode)
                             row = dict(
@@ -143,7 +140,7 @@ def motion(groups, runfile, read):
                                         assert abs(row[label] - number) < 1e-10
                                     row[label] = float(number)
                             records.append(row)
-        plots.append((groups[room][0], example, np.mean(curves, axis=(0, 2))))
+        plots.append((groups[room][0], example))
     dump(TABLES[0], records)
     summary = {}
     for kind in ("hold", "loop"):
@@ -158,31 +155,63 @@ def motion(groups, runfile, read):
             }
             detail["improved"] = sum(t["off_rmse_m"] > t["power_rmse_m"] for t in rows)
             summary[kind + "_" + mode] = detail
-    movement_plate(plots, summary)
+    movement_plate(plots)
     return summary
 
 
-def movement_plate(rows, summary):
+def movement_plate(rows):
+    from course_guard_report import FINAL
     from matplotlib.colors import ListedColormap
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
 
-    fig, axes, text = canvas(516, 301)
-    # Physical scale is identical on the three plans. All coordinates in metres.
-    for j, (group, tracks, curves) in enumerate(rows):
+    fig, axes, text = canvas(516, 224)
+    colors = {
+        "truth": INK,
+        "raw": RUST,
+        "old": PURPLE,
+        "matched": "#637C94",
+        "guard": TEAL,
+    }
+    styles = {
+        "truth": "-",
+        "raw": (0, (3, 1.3)),
+        "old": "-",
+        "matched": (0, (1.1, 1.1)),
+        "guard": "-",
+    }
+    titles = {
+        "truth": "真值",
+        "raw": "里程计",
+        "old": "功率 PF",
+        "matched": "仅运动",
+        "guard": "联合修正",
+    }
+    curve = {
+        kind: {m: [] for m in list(colors)[1:]} for kind in ("hold", "loop", "variable")
+    }
+    for f in sorted(FINAL.glob("*.npz")):
+        with np.load(f) as data:
+            for kind, lines in curve.items():
+                for i in range(10):
+                    prefix = f"fresh_{kind}_{i}_biased_"
+                    truth = data[prefix + "truth"]
+                    for m, series in lines.items():
+                        series.append(np.linalg.norm(data[prefix + m] - truth, axis=1))
+    for j, (group, tracks) in enumerate(rows):
         room = group["key"][0]
         x = 20 + j * 172
         width = group["wall"].shape[1] / 4
-        text(x - 10, 276, "abc"[j], size=10, bold=True)
-        text(x + 3, 276, NAMES[room], size=8.5, bold=True)
+        text(x - 10, 215, "abc"[j], size=10, bold=True)
+        text(x + 3, 215, NAMES[room], size=8.5, bold=True)
         text(
             x + 144,
-            276,
+            215,
             f"{width:.0f} × 10 m   ·   {len(group['ap'])} 个 AP",
             size=7.2,
             align="right",
         )
-        ax = axes(x + (14 - width) * 5.05, 166, 10.1 * width, 101)
+        ax = axes(x + (14 - width) * 5.05, 105, 10.1 * width, 101)
         ax.imshow(
             group["material"],
             origin="lower",
@@ -201,22 +230,23 @@ def movement_plate(rows, summary):
             lw=0.88,
             zorder=5,
         )
-        for i, track in enumerate(tracks):
-            ax.plot(
-                *track.T,
-                color=(INK, RUST, TEAL)[i],
-                ls=("-", (0, (3, 1.3)), "-")[i],
-                lw=(1.12, 1.09, 1.05)[i],
-            )
-            if i:
-                ax.scatter(
-                    *track[-1],
-                    s=10,
-                    ec="white",
-                    fc=[INK, RUST, TEAL][i],
-                    lw=0.45,
-                    zorder=5,
+        with np.load(FINAL / (group["key"] + ".npz")) as replay:
+            for m in ("truth", "raw", "old", "guard"):
+                track = replay["loop_0_biased_" + m]
+                if m in ("truth", "old"):
+                    np.testing.assert_allclose(
+                        track, tracks[0 if m == "truth" else 2], rtol=0, atol=1e-10
+                    )
+                ax.plot(
+                    *track.T,
+                    color=colors[m],
+                    ls=styles[m],
+                    lw=1.25 if m == "truth" else 0.95,
                 )
+                if m != "truth":
+                    ax.scatter(
+                        *track[-1], s=10, ec="white", fc=colors[m], lw=0.45, zorder=5
+                    )
         ax.scatter(*tracks[0][0], s=22, ec=INK, fc="white", lw=1.15, zorder=6)
         ax.set(
             xlim=(0, width), ylim=(0, 10), xticks=[0, 4, 8, width], yticks=[0, 5, 10]
@@ -225,100 +255,58 @@ def movement_plate(rows, summary):
         for spine in ax.spines.values():
             spine.set_visible(True)
             spine.set_linewidth(0.5)
-        text(x - 10, 148, "def"[j], size=10, bold=True)
-        text(x + 3, 148, "定点平均误差 (m)", size=7.45, bold=True)
-        bottom = axes(x, 95, 143, 45)
-        bottom.grid(axis="y", color=GRID, lw=0.46)
-        bottom.set_axisbelow(True)
+        text(x - 10, 74, "def"[j], size=10, bold=True)
+        text(x + 3, 74, ["定点", "方形航线", "随机步长长航线"][j], size=8.3, bold=True)
+        text(x + 144, 74, "平均位置误差 (m)", size=7.2, align="right")
+        bottom = axes(x, 18, 143, 46)
+        bottom.grid(axis="y", color=GRID, lw=0.5)
+        for m, series in list(curve.values())[j].items():
+            assert len(series) == 90
+            mean = np.mean(series, axis=0)
+            bottom.plot(
+                mean, c=colors[m], ls=styles[m], lw=1.14 if m == "guard" else 1.0
+            )
         bottom.set(
-            xlim=(0, 48), ylim=(0, 5), xticks=[0, 12, 24, 36, 48], yticks=[0, 2, 4]
+            xlim=(0, len(mean) - 1),
+            xticks=np.linspace(0, len(mean) - 1, 5),
+            yticks=[0, 0.5, 1, 1.5, 2],
+            ylim=(-0.04, 2.08),
         )
-        bottom.set_xlabel("更新步数", labelpad=0.65, fontsize=7)
-        bottom.tick_params(labelsize=6.8)
-        for mean, color, ls in zip(
-            curves,
-            (RUST, TEAL, PURPLE),
-            ((0, (3, 1.55)), "-", (0, (1.5, 1))),
-            strict=True,
-        ):
-            assert mean.max() < 5
-            bottom.plot(np.arange(49), mean, lw=1.15, c=color, ls=ls)
-    keys = [
-        Patch(fc="#8292A6", label="混凝土"),
-        Patch(fc="#DCAF78", label="木隔断"),
-        Line2D(
-            [], [], ls="", marker="^", mfc="white", ms=4.5, color=INK, label="AP 真值"
-        ),
-        Line2D(
-            [],
-            [],
-            ls="",
-            marker="o",
-            mfc="white",
-            ms=4.3,
-            color=INK,
-            label="起点与定点",
-        ),
+        bottom.set_yticklabels(["0", "", "1", "", "2"])
+        bottom.tick_params(labelsize=7, pad=1.4, length=2)
+        bottom.set_xlabel("更新步数", labelpad=0.45, fontsize=7.2)
+        bottom.spines[["top", "right"]].set_visible(False)
+    handles = [
+        Line2D([], [], lw=1.35, color=c, ls=styles[k], label=titles[k])
+        for k, c in colors.items()
     ]
-    for color, ls, title in [
-        (INK, "-", "真值"),
-        (RUST, "--", "无功率观测"),
-        (TEAL, "-", "有功率观测"),
-        (PURPLE, ":", "起点校准后"),
-    ]:
-        keys.append(Line2D([], [], color=color, ls=ls, lw=1.15, label=title))
-    fig.legend(
-        handles=keys,
-        ncol=8,
-        loc="center",
-        bbox_to_anchor=(0.5, 0.978),
-        frameon=False,
-        columnspacing=1.42,
-        handlelength=1.66,
-        handletextpad=0.46,
-        fontsize=7.42,
+    handles.extend(
+        [
+            Line2D(
+                [],
+                [],
+                marker="^",
+                ms=4.3,
+                ls="none",
+                mec=INK,
+                mfc="white",
+                label="接入点",
+            ),
+            Patch(fc="#8292A6", label="混凝土墙"),
+            Patch(fc="#DCAF78", label="木隔断"),
+        ]
     )
-    for j, mode in enumerate(("biased", "jitter")):
-        x = 10 + j * 258
-        text(x, 65, "gh"[j], size=9.8, bold=True)
-        text(
-            x + 12,
-            65,
-            ("累积偏置 1 m" if not j else "无固定偏置") + " · 三场景平均 RMSE (m)",
-            size=7.65,
-            bold=True,
-        )
-        ax = axes(x + 32, 12, 200, 45)
-        ax.set_axisbelow(True)
-        ax.grid(axis="x", lw=0.43, color=GRID)
-        ax.set(
-            xlim=(0, 2.55),
-            xticks=np.arange(0, 2.51, 0.5),
-            ylim=(-0.45, 1.45),
-            yticks=[0, 1],
-            yticklabels=["方形航线", "定点"],
-        )
-        ax.tick_params(labelsize=6.9)
-        ax.tick_params(axis="y", length=0, pad=3)
-        for i, key in enumerate(("hold", "loop")):
-            for m, delta, color in zip(
-                ("off", "power", "anchor"),
-                (0.30, 0, -0.30),
-                (RUST, TEAL, PURPLE),
-                strict=True,
-            ):
-                value = summary[key + "_" + mode][m]
-                y = 1 - i + delta
-                ax.barh(y, value, height=0.18, align="center", color=color)
-                ax.text(
-                    value + 0.034,
-                    y,
-                    f"{value:.3f}",
-                    ha="left",
-                    va="center",
-                    color=color,
-                    fontsize=6.65,
-                )
+    fig.legend(
+        handles=handles,
+        loc="center",
+        bbox_to_anchor=(0.5, 89 / 224),
+        frameon=False,
+        fontsize=7.4,
+        ncol=len(handles),
+        columnspacing=1.62,
+        handlelength=1.85,
+        handletextpad=0.47,
+    )
     finish(fig, 0)
 
 
@@ -554,12 +542,17 @@ def check(pages, control, tex):
         plate = tex.index("}{" + tag + "}{")
         assert first < plate, tag
     assert clean[5].index("室内定点实测") < clean[5].index("ANTSDRU200")
-    assert "起点校准后" in clean[2]
+    for label in (
+        "起点校准后",
+        "联合修正",
+        "平均位置误差",
+        "方形航线",
+        "随机步长长航线",
+    ):
+        assert label in clean[2], label
     for key, row in control["paired"].items():
-        for name in ("off", "power", "anchor"):
-            assert f"{row[name]:.3f}" in clean[2], (key, name)
-        if key.endswith("_biased"):
-            assert f"{row['improved']}/90" in clean[2]
+        for name in ("off", "power"):
+            assert f"{row[name]:.3f}" in clean[3], (key, name)
     for n in control["lab"]["prefixes"]:
         assert f"{n['n']}点" in clean[5] and f"{n['elapsed_min']:.1f}" in clean[5]
     for row in control["lab"]["stats"]:
