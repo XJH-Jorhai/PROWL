@@ -4,7 +4,10 @@ import csv
 import json
 from pathlib import Path
 
+import course_plot_styles as style
 import numpy as np
+from course_plot_styles import GRID, TEAL
+from course_plot_styles import NAVY as INK
 
 OUT = Path(__file__).resolve().parents[1] / "outputs/paper_course"
 NAMES = dict(
@@ -14,7 +17,7 @@ NAMES = dict(
         strict=True,
     )
 )
-INK, TEAL, RUST, PURPLE, GRID = "#1B365D", "#00776B", "#BB5126", "#745293", "#D7E0E8"
+
 TABLES = (
     "motion_pairs.csv",
     "lab_sequence.csv",
@@ -166,30 +169,8 @@ def movement_plate(rows):
     from matplotlib.patches import Patch
 
     fig, axes, text = canvas(516, 224)
-    colors = {
-        "truth": INK,
-        "raw": RUST,
-        "old": PURPLE,
-        "matched": "#637C94",
-        "guard": TEAL,
-    }
-    styles = {
-        "truth": "-",
-        "raw": (0, (3, 1.3)),
-        "old": "-",
-        "matched": (0, (1.1, 1.1)),
-        "guard": "-",
-    }
-    titles = {
-        "truth": "真值",
-        "raw": "里程计",
-        "old": "功率 PF",
-        "matched": "仅运动",
-        "guard": "联合修正",
-    }
-    curve = {
-        kind: {m: [] for m in list(colors)[1:]} for kind in ("hold", "loop", "variable")
-    }
+    keys = ("truth", "raw", "old", "matched", "guard")
+    curve = {kind: {m: [] for m in keys[1:]} for kind in ("hold", "loop", "variable")}
     for f in sorted(FINAL.glob("*.npz")):
         with np.load(f) as data:
             for kind, lines in curve.items():
@@ -219,15 +200,13 @@ def movement_plate(rows):
             extent=(0, width, 0, 10),
             vmin=0,
             vmax=2,
-            cmap=ListedColormap(["#FAFBFD", "#8292A6", "#DCAF78"]),
+            cmap=ListedColormap(style.MATERIALS),
         )
         ax.scatter(
             *group["ap"].T,
-            marker="^",
-            s=22,
-            edgecolor=INK,
-            facecolor="white",
-            lw=0.88,
+            s=26,
+            **style.SIM_AP,
+            lw=0.5,
             zorder=5,
         )
         with np.load(FINAL / (group["key"] + ".npz")) as replay:
@@ -239,13 +218,17 @@ def movement_plate(rows):
                     )
                 ax.plot(
                     *track.T,
-                    color=colors[m],
-                    ls=styles[m],
+                    **style.line_style(m),
                     lw=1.25 if m == "truth" else 0.95,
                 )
                 if m != "truth":
                     ax.scatter(
-                        *track[-1], s=10, ec="white", fc=colors[m], lw=0.45, zorder=5
+                        *track[-1],
+                        s=10,
+                        ec="white",
+                        fc=style.POSITION[m].color,
+                        lw=0.45,
+                        zorder=5,
                     )
         ax.scatter(*tracks[0][0], s=22, ec=INK, fc="white", lw=1.15, zorder=6)
         ax.set(
@@ -263,9 +246,7 @@ def movement_plate(rows):
         for m, series in list(curve.values())[j].items():
             assert len(series) == 90
             mean = np.mean(series, axis=0)
-            bottom.plot(
-                mean, c=colors[m], ls=styles[m], lw=1.14 if m == "guard" else 1.0
-            )
+            bottom.plot(mean, **style.line_style(m), lw=1.14 if m == "guard" else 1.0)
         bottom.set(
             xlim=(0, len(mean) - 1),
             xticks=np.linspace(0, len(mean) - 1, 5),
@@ -276,24 +257,19 @@ def movement_plate(rows):
         bottom.tick_params(labelsize=7, pad=1.4, length=2)
         bottom.set_xlabel("更新步数", labelpad=0.45, fontsize=7.2)
         bottom.spines[["top", "right"]].set_visible(False)
-    handles = [
-        Line2D([], [], lw=1.35, color=c, ls=styles[k], label=titles[k])
-        for k, c in colors.items()
-    ]
+    handles = [Line2D([], [], lw=1.35, **style.line_style(k)) for k in keys]
     handles.extend(
         [
             Line2D(
                 [],
                 [],
-                marker="^",
-                ms=4.3,
+                ms=5.0,
                 ls="none",
-                mec=INK,
-                mfc="white",
-                label="接入点",
+                **style.legend_marker(style.SIM_AP),
+                label="AP 真值",
             ),
-            Patch(fc="#8292A6", label="混凝土墙"),
-            Patch(fc="#DCAF78", label="木隔断"),
+            Patch(fc=style.MATERIALS[1], label="混凝土墙"),
+            Patch(fc=style.MATERIALS[2], label="木隔断"),
         ]
     )
     fig.legend(
@@ -312,6 +288,7 @@ def movement_plate(rows):
 
 def sequence(runfile):
     import matplotlib as mpl
+    from matplotlib import patheffects as pe
     from matplotlib.colors import LinearSegmentedColormap
     from matplotlib.lines import Line2D
     from matplotlib.patches import Rectangle
@@ -438,14 +415,24 @@ def sequence(runfile):
         ("AP-2", (-6, -10), "工位 AP-2"),
     ):
         ap = room.aps[key]
-        ax.scatter(*ap, marker="*", s=76, fc="#F4C066", ec=INK, lw=0.63, zorder=5)
+        ref = style.LAB_REFERENCE if key == "AP-2" else INK
+        ax.scatter(
+            *ap,
+            marker="o",
+            s=47,
+            fc="none",
+            ec=ref,
+            lw=1.15,
+            path_effects=[pe.withStroke(linewidth=2.05, foreground="white")],
+            zorder=5,
+        )
         ax.annotate(
             label,
             ap,
             xytext=offset,
             textcoords="offset points",
             fontsize=7.1,
-            color=INK,
+            color=ref,
             va="center",
             ha="center",
             bbox={"fc": "white", "ec": "none", "pad": 0.35},
@@ -470,27 +457,34 @@ def sequence(runfile):
         a = axes(px, py, 79, 79 * 12 / 25)
         a.imshow(
             field,
-            cmap="magma",
+            cmap=style.ATTENUATION,
             origin="lower",
             extent=(0.5, 25.5, 0.5, 12.5),
             vmin=0,
-            vmax=4,
+            vmax=style.LAB_RTI_MAX,
             interpolation="nearest",
         )
         a.add_patch(
             Rectangle(
-                (17.5, 2.5), 2, 8, fill=False, ec="#B1F2F1", lw=0.61, ls=(0, (2, 1.2))
+                (17.5, 2.5),
+                2,
+                8,
+                fill=False,
+                ec=style.CABINET,
+                lw=0.63,
+                ls=style.CABINET_DASH,
+                path_effects=[pe.withStroke(linewidth=1.3, foreground="white")],
             )
         )
         a.set_axis_off()
-    text(2, 6, "RTI 衰减密度 (dB/m)", size=6.93)
+    text(2, 6, "RTI 衰减密度 (dB/m)", c=style.METHOD_COLORS["RTI"], size=6.93)
     cb = axes(85, 3, 73, 4.4)
     mpl.colorbar.ColorbarBase(
         cb,
-        cmap="magma",
-        norm=mpl.colors.Normalize(0, 4),
+        cmap=style.ATTENUATION,
+        norm=mpl.colors.Normalize(0, style.LAB_RTI_MAX),
         orientation="horizontal",
-        ticks=[0, 2, 4],
+        ticks=style.LAB_RTI_TICKS,
     )
     cb.tick_params(labelsize=6.45, length=1, pad=0.4)
     cb.xaxis.set_ticks_position("top")
@@ -499,8 +493,8 @@ def sequence(runfile):
             [174 / 252, 185 / 252],
             [6 / 273] * 2,
             transform=fig.transFigure,
-            ls="--",
-            color=TEAL,
+            ls=style.CABINET_DASH,
+            color=style.CABINET,
             lw=0.9,
         )
     )

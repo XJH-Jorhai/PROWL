@@ -11,6 +11,7 @@ from pathlib import Path
 from statistics import mean
 
 import course_d101_figure as opening
+import course_plot_styles as visual
 import course_experiment_panels as tests
 import course_lab_figures as lab_panels
 import sys
@@ -409,7 +410,7 @@ def plot_revisits(examples):
     from matplotlib.colors import ListedColormap
     from matplotlib.lines import Line2D
 
-    navy, teal, rust = "#1B365D", "#087A71", "#BF572A"
+    navy, teal, off_color = (visual.POSITION[k].color for k in ("truth", "old", "off"))
     dims = (516, 271)
     fig = plt.figure(figsize=(dims[0] / 72, dims[1] / 72))
 
@@ -435,12 +436,11 @@ def plot_revisits(examples):
             plan.set_ylabel("$y$ (m)", labelpad=2)
         plan.set_xlabel("$x$ (m)", labelpad=0)
         truth, off, on = row["tracks"]
-        for track, color, style in [
-            (truth, navy, "-"),
-            (off, rust, "--"),
-            (on, teal, "-"),
-        ]:
-            plan.plot(*track.T, c=color, ls=style, lw=1.15 if color == navy else 1.0)
+        for track, key in ((truth, "truth"), (off, "off"), (on, "old")):
+            color = visual.POSITION[key].color
+            plan.plot(
+                *track.T, **visual.line_style(key), lw=1.15 if key == "truth" else 1.0
+            )
             plan.scatter(
                 *track[-1],
                 s=13,
@@ -466,7 +466,7 @@ def plot_revisits(examples):
         )
         for right, text, color in [
             (60, "ATE (m)", navy),
-            (37, f"{top['off_ate_m']:.3f}", rust),
+            (37, f"{top['off_ate_m']:.3f}", off_color),
             (25, "→", navy),
             (0, f"{top['act_power_ate_m']:.3f}", teal),
         ]:
@@ -512,7 +512,7 @@ def plot_revisits(examples):
             ate_off,
             s=8.1,
             facecolors="white",
-            edgecolors=rust,
+            edgecolors=off_color,
             lw=0.8,
             marker="o",
             zorder=2,
@@ -537,25 +537,23 @@ def plot_revisits(examples):
             textcoords="offset points",
             ha="left" if dx > 0 else "right",
             va="center",
-            color="#0F625C",
+            color=teal,
             fontsize=7.15,
             bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.25},
         )
     fig.legend(
         handles=[
-            Line2D([], [], lw=1.2, c=navy, label="真值"),
+            Line2D([], [], lw=1.2, **visual.line_style("truth")),
             Line2D(
                 [],
                 [],
                 lw=1.0,
-                ls="--",
-                c=rust,
+                **visual.line_style("off"),
                 marker="o",
                 ms=3.5,
                 mfc="white",
-                label="无功率观测",
             ),
-            Line2D([], [], lw=1.05, c=teal, marker="D", ms=3.15, label="有功率观测"),
+            Line2D([], [], lw=1.05, **visual.line_style("old"), marker="D", ms=3.15),
             Line2D([], [], marker="o", ms=3.7, color=navy, ls="", label="起点"),
             Line2D([], [], marker="s", ms=3.5, color=navy, ls="", label="终点"),
         ],

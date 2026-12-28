@@ -4,7 +4,9 @@
 
 ## 先复核论文数字
 
-v1.1.0 增加里程计漂移估计、消融实验与另抽路线的复核。旧版使用相同的 [core.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/core.zip)，本版另需 [revisit.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/revisit.zip)。在 v1.1.0 源码根目录执行。建议用 Python 3.12，下载也可用浏览器完成。解压源码时保留原始换行，两个数据包放入 downloads，保留 ZIP 文件。
+v1.1.1 统一各图的方法配色、线型和可比色标，新增图 1(d) 第 41 步的逐源回放图。沿用 v1.1.0 的实测与仿真归档、定位算法和评价结果。
+
+v1.1.0 增加里程计漂移估计、消融实验与另抽路线的复核。旧版使用相同的 [core.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/core.zip)，本版另需 [revisit.zip](https://github.com/XJH-Jorhai/PROWL/releases/download/v1.1.0/revisit.zip)。在 v1.1.1 源码根目录执行。建议用 Python 3.12，下载也可用浏览器完成。解压源码时保留原始换行，两个数据包放入 downloads，保留 ZIP 文件。
 
 ~~~sh
 python -m pip install numpy
@@ -76,6 +78,8 @@ python scripts/replot.py
 ~~~
 
 制图默认在 Windows 用微软雅黑，在其他系统用 Noto Sans CJK SC。也可用环境变量 PROWL_FONT 指定已安装的中文字体。输出在 outputs/paper_course。公开版仅重画数值图，图 6 和图 7 不包含实拍。复算用了已保存的观测和估计场，无须重新训练。
+
+回放图 `outputs/paper_course/step41.png` 对应图 1(d) 青绿色的功率 PF 曲线，紫色为联合修正。在同一步、同一批粒子上分别移除一项功率观测，结果见 `d101_filter.csv`。图中的右侧区域（横坐标大于 11 m）只用于事后统计权重。
 
 算法位于 src/prowl_tomo，场景生成位于 simulation，阶段程序、仪器采集和离线分析位于 scripts。模型权重转成 NPZ 数值数组，键为参数名，训练记录另存。完整追踪和训练还依赖 Sionna RT、Mitsuba、Dr.Jit 或 PyTorch，各轮原环境版本见 audit/runs.json。原始工作单入口包含私有归档、硬件和本地 Git 校验，公开版只保证上述离线流程。采集代码仅供检查，未经实物配置与现场授权请勿运行。
 

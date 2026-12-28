@@ -5,6 +5,7 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
+import course_plot_styles as visual
 import numpy as np
 from course_experiment_panels import NAMES
 
@@ -178,7 +179,7 @@ def compare_one(key, data, fields, trial, test, meta, cfg, replay):
             "f1": float(f1),
             "power_rmse_db": float(rmse),
             "ate_m": ate,
-            "display_clipped_cells": int((z > 20.0).sum()),
+            "display_clipped_cells": int((z > visual.DENSITY_MAX).sum()),
             "track_sha256": meta["identity"]["track"],
             "powers_sha256": meta["identity"]["rssi_dbm"],
         }
@@ -304,7 +305,7 @@ def scene_plate(rows, atlas_page=None):
             "上三行为开发场景，下三行为新增场景。每行共用探索数据及重访轨迹。图下依次为未访格 AUC 和仅用功率更新的 ATE（m）。",
             ha="left",
         )
-    levels = ListedColormap(["#F1F4F7", "#243C54", "#BD692E"])
+    levels = ListedColormap(visual.MATERIALS)
     occupation = LinearSegmentedColormap.from_list(
         "ikv", ["#173669", "#85909B", "#F5D362"], N=257
     )
@@ -321,7 +322,14 @@ def scene_plate(rows, atlas_page=None):
     assert len(names) == len(METHODS) + 1
     y = height - intro
     for j, label in enumerate(names):
-        text(left + j * (w + gap) + w / 2, y - 6.0, label, size=7.6, weight="bold")
+        text(
+            left + j * (w + gap) + w / 2,
+            y - 6.0,
+            label,
+            c=visual.METHOD_COLORS.get(label, NAVY),
+            size=7.6,
+            weight="bold",
+        )
     y -= top
     for ix, (row, h) in enumerate(zip(rows, heights, strict=True)):
         y -= h
@@ -366,11 +374,9 @@ def scene_plate(rows, atlas_page=None):
                 )
                 ax.scatter(
                     *row["ap"].T,
-                    marker="o",
-                    s=14,
-                    edgecolors="#127A65",
-                    facecolors="white",
-                    lw=0.92,
+                    **visual.SIM_AP,
+                    s=18,
+                    lw=0.5,
                     zorder=4,
                 )
                 text(cx - 7, y - 5.55, "AUC", TEAL, 6.7, "bold", ha="right")
@@ -381,11 +387,11 @@ def scene_plate(rows, atlas_page=None):
                 ax.imshow(
                     row["maps"][key],
                     origin="lower",
-                    cmap=occupation if ikv else "magma",
+                    cmap=occupation if ikv else visual.ATTENUATION,
                     interpolation="nearest",
                     extent=ext,
                     vmin=0,
-                    vmax=1 if ikv else 20,
+                    vmax=1 if ikv else visual.DENSITY_MAX,
                 )
                 # Dashed outline follows the ground truth. Contours never enter the estimator.
                 q = ax.contour(
@@ -409,7 +415,10 @@ def scene_plate(rows, atlas_page=None):
         y -= row_label
     assert abs(y - foot) < 1e-6
     yc = 12.0
-    for x, c, label in [(left, "#243C54", "混凝土"), (left + 38, "#BD692E", "木隔断")]:
+    for x, c, label in [
+        (left, visual.MATERIALS[1], "混凝土"),
+        (left + 38, visual.MATERIALS[2], "木隔断"),
+    ]:
         fig.add_artist(
             Rectangle(
                 (x / width, (yc - 2.45) / height),
@@ -426,13 +435,12 @@ def scene_plate(rows, atlas_page=None):
         yc,
         x,
         yc,
-        "#127A65",
-        marker="o",
-        markersize=4.3,
-        markeredgewidth=0.95,
-        markerfacecolor="white",
+        NAVY,
+        **visual.legend_marker(visual.SIM_AP),
+        markersize=5.0,
+        markeredgewidth=0.4,
     )
-    text(x + 6, yc, "AP", ha="left")
+    text(x + 5, yc, "AP", ha="left")
     rule(x + 22, yc, x + 33, yc, NAVY, 0.8, ls=(0, (2, 1.5)))
     text(x + 36, yc, "墙体真值", ha="left")
 
@@ -452,7 +460,7 @@ def scene_plate(rows, atlas_page=None):
             rule(xx, yc + 0.5, xx, yc - 0.8, "#708399", 0.5)
             text(xx, yc - 5.25, s, size=6.55)
 
-    bar(241, 104, "magma", "等效衰减 (dB/m)", ["0", "5", "10", "15", "≥20"])
+    bar(241, 104, visual.ATTENUATION, "等效衰减 (dB/m)", visual.DENSITY_LABELS)
     bar(424, 78, occupation, "IkV 占用评分", ["0", "0.5 未判定", "1"])
     return fig
 
@@ -487,7 +495,7 @@ def export_comparison(groups, replay):
         "shared_inputs": sum(len(v) for v in groups.values()),
         "metrics_verified": sum(len(v) for v in groups.values()) * len(METHODS),
         "pf_replay": replay,
-        "attenuation_ceiling_db_m": 20,
+        "attenuation_ceiling_db_m": visual.DENSITY_MAX,
         "paper_metrics": [s["results"] for s in sample],
     }
     if replay:

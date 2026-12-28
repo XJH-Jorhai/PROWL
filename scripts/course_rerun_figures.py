@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from course_experiment_panels import NAMES
+from course_plot_styles import GRID, METHOD_COLORS, SCENE_COLORS
 from scipy.ndimage import distance_transform_edt
 
 from prowl_tomo.metrics import binary_auc, position_rmse
@@ -15,8 +16,8 @@ FILES = ("paired_maps.pdf", "ap_bandwidth.pdf")
 TABLES = ("map_checkpoints.csv", "los_pairs.csv", "ap_bandwidth.csv")
 DIST = (15, 30, 60, 90, 120)
 METHODS = ("pixel_tv", "masked_inr", "pnp_prior")
-COLORS = ("#1B365D", "#B65123", "#00766E")
-INK, GRID = "#24374B", "#D5DEE6"
+SCALING_METHODS = ("Pixel-TV", "INR")
+INK = "#24374B"
 MODES = ("dual2", "dual_native", "dual6")
 BAND = (20, 160, 320)
 
@@ -323,15 +324,15 @@ def legend(fig, items):
     )
 
 
-def curve(ax, x, y, i, dashed):
+def curve(ax, x, y, i, dashed, color):
     ax.plot(
         x,
         y,
         marker=("o", "s", "^")[i],
         ms=2.78,
-        color=COLORS[i],
+        color=color,
         mew=0.6,
-        mfc="white" if dashed else COLORS[i],
+        mfc="white" if dashed else color,
         lw=0.96,
         ls=(0, (3, 1.5)) if dashed else "-",
         clip_on=False,
@@ -346,14 +347,21 @@ def mapping(summary):
         fig,
         [
             (NAMES[room], col, "-", sym)
-            for room, col, sym in zip("DEF", COLORS, "os^", strict=True)
+            for room, col, sym in zip("DEF", SCENE_COLORS, "os^", strict=True)
         ]
         + [("单频", INK, "-", None), ("双频", INK, "--", None)],
     )
     for j, ax in enumerate(axes[:2]):
         for i, room in enumerate("DEF"):
             for b in (0, 1):
-                curve(ax, DIST, np.array(summary["checkpoints"][room])[b, :, j], i, b)
+                curve(
+                    ax,
+                    DIST,
+                    np.array(summary["checkpoints"][room])[b, :, j],
+                    i,
+                    b,
+                    SCENE_COLORS[i],
+                )
         ax.set(xlim=(12, 123), xticks=DIST)
         ax.set_xlabel("探索里程 (m)", fontsize=7, labelpad=0.65)
     axes[0].set(ylim=(0, 7), yticks=[0, 2, 4, 6])
@@ -363,19 +371,23 @@ def mapping(summary):
             for k, pair in enumerate(summary["los"][room]):
                 x = k + (i - 1) * 0.284 + np.asarray([-0.070, 0.070])
                 vals = np.array(pair)[:, j]
-                ax.plot(x, vals, color=COLORS[i], lw=1.07, zorder=2)
+                ax.plot(x, vals, color=SCENE_COLORS[i], lw=1.07, zorder=2)
                 for t, value in enumerate(vals):
                     ax.scatter(
                         [x[t]],
                         [value],
                         s=11.5,
                         marker="os^"[i],
-                        fc=COLORS[i] if t else "white",
-                        ec=COLORS[i],
+                        fc=SCENE_COLORS[i] if t else "white",
+                        ec=SCENE_COLORS[i],
                         lw=0.81,
                         zorder=3 + t,
                     )
-        ax.set(xlim=(-0.52, 2.52), xticks=range(3), xticklabels=["TV", "INR", "PnP-S"])
+        ax.set(
+            xlim=(-0.52, 2.52), xticks=range(3), xticklabels=[*SCALING_METHODS, "PnP-S"]
+        )
+        for tick in ax.get_xticklabels():
+            tick.set_color(METHOD_COLORS.get(tick.get_text(), INK))
         ax.tick_params(axis="x", length=0, pad=3, labelsize=7.15)
         for x in (0.5, 1.5):
             ax.axvline(x, color=GRID, lw=0.46, ls=(0, (2, 2)))
@@ -389,8 +401,10 @@ def scaling_plate(stats):
     legend(
         fig,
         [
-            ("Pixel-TV", COLORS[0], "-", "o"),
-            ("INR", COLORS[1], "-", "s"),
+            *(
+                (m, METHOD_COLORS[m], "-", shape)
+                for m, shape in zip(SCALING_METHODS, "os", strict=True)
+            ),
             ("理想频响", INK, "-", None),
             ("联合扰动", INK, "--", None),
         ],
@@ -405,6 +419,7 @@ def scaling_plate(stats):
                     np.array(stats[mode])[m, :, j // 2],
                     m,
                     mode == "all",
+                    METHOD_COLORS[SCALING_METHODS[m]],
                 )
         if right:
             ax.set(xlim=(0, 340), xticks=BAND)
@@ -427,12 +442,15 @@ def export(groups, read, runfile):
     return report
 
 
-def check_labels(pages, report, p8):
+def check_labels(pages, report, p8, p7_right):
     p2, p5 = ("".join(pages[x - 1].split()) for x in (2, 5))
     drop = report["opening_figure"]["drop"]
     z = drop["current"]
     for word in (
         f"{z['distance_m']:.2f}m",
+        f"{abs(z['obs_ap2_dbm']):.2f}",
+        f"{abs(z['right_ap2_dbm']):.2f}",
+        f"{abs(z['left_ap2_dbm']):.2f}",
         f"{z['prior_mass_x_gt11']:.1%}",
         f"{z['post_mass_x_gt11']:.1%}",
         f"{drop['previous']['error_m']:.3f}",
@@ -476,4 +494,4 @@ def check_labels(pages, report, p8):
     for n in numbers:
         assert f"{n:.3f}" in p5, n
     assert "原信道与重新追踪的信道" in p8 and "沿用开发期结果" not in p8
-    assert "增大带宽未见同样收益" in p8
+    assert "增大带宽未见同样收益" in p7_right

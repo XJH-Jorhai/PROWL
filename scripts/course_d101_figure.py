@@ -4,17 +4,20 @@ import csv
 import json
 from pathlib import Path
 
+import course_plot_styles as style
+import course_step41
 import numpy as np
+from course_plot_styles import GRID, NAVY, TEAL
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs/paper_course"
 FILE = "d101_revisit.pdf"
 TRACE = "d101_revisit.csv"
 FILTER = "d101_filter.csv"
+DIAGNOSTIC = "step41.png"
 KEY, AP = "D101", 2  # zero-based AP, third column in the 2.4 GHz block
 PAIR = [22, 30]  # illustrative, selected after simulation at a wall edge
-NAVY, TEAL, RUST = "#1B365D", "#087A71", "#BF572A"
-MUTED, GRID = "#435A71", "#CBD6E0"
+MUTED = "#435A71"
 W, H = 516, 304
 
 
@@ -124,7 +127,7 @@ def read_example(index, verify, runfile, read, trials, routes):
         "shared_power_cells": len(
             set(map(tuple, path[::2])).intersection(map(tuple, cells))
         ),
-        "sigma_above_scale": int((sigma > 15).sum()),
+        "sigma_above_scale": int((sigma > style.DENSITY_MAX).sum()),
         "cfr_cells": int(np.isfinite(rss).sum()),
         "route_points": len(cells),
     }
@@ -172,6 +175,7 @@ def read_example(index, verify, runfile, read, trials, routes):
     j = int(np.diff(err["act_power"]).argmin()) + 1
     assert j == 41 and replay[j - 1]["resample_after"]
     data["drop"] = j
+    data["replay"] = replay
     facts["drop"] = {"previous": replay[j - 2], "current": replay[j - 1]}
     with (OUT / FILTER).open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(replay[0]))
@@ -370,7 +374,7 @@ def isometric(fig, data):
             path_effects=[pe.withStroke(linewidth=1.4, foreground="white")],
         )
         ax.scatter(*foot, s=4, fc=NAVY, ec="white", lw=0.45, zorder=9)
-        ax.scatter(*center, s=23, marker="^", fc=NAVY, ec="white", lw=0.55, zorder=10)
+        ax.scatter(*center, s=23, **style.SIM_AP, lw=0.55, zorder=10)
         if i == AP:
             ax.annotate(
                 "AP 3",
@@ -426,22 +430,27 @@ def isometric(fig, data):
 
 def plan_view(fig, data):
     from matplotlib import patheffects as pe
-    from matplotlib.colors import LinearSegmentedColormap
     from matplotlib.lines import Line2D
     from matplotlib.patches import Rectangle
 
     heading(fig, 273, 297, "b", "反演衰减密度 (dB/m)")
-    cmap = LinearSegmentedColormap.from_list(
-        "attenuation",
-        ["#FCFCFA", "#F9E9D0", "#F2CD87", "#ECA457", "#CF6D3C", "#A0442F", "#692634"],
+    cmap = style.ATTENUATION
+    scale(
+        fig,
+        286,
+        280,
+        91,
+        cmap,
+        (0, style.DENSITY_MAX),
+        style.DENSITY_TICKS,
+        style.DENSITY_LABELS,
     )
-    scale(fig, 288, 280, 80, cmap, (0, 15), [0, 5, 10, 15], ["0", "5", "10", "≥15"])
     ax = axes(fig, 307, 116, 175.2, 146)
     ax.imshow(
         data["sigma"],
         extent=[0, 12, 0, 10],
         vmin=0,
-        vmax=15,
+        vmax=style.DENSITY_MAX,
         cmap=cmap,
         origin="lower",
         interpolation="nearest",
@@ -454,17 +463,26 @@ def plan_view(fig, data):
     ax.set_ylabel("$y$ (m)", labelpad=1.2)
     for _, x, y, u, v in walls(data["spec"]):
         ax.add_patch(
-            Rectangle((x, y), u - x, v - y, ec=MUTED, fc="none", lw=0.60, zorder=5)
+            Rectangle(
+                (x, y),
+                u - x,
+                v - y,
+                ec="white",
+                fc="none",
+                lw=0.59,
+                ls=style.WALL_DASH,
+                zorder=2,
+                path_effects=[pe.withStroke(linewidth=1.05, foreground=NAVY)],
+            )
         )
     aps, est = data["aps"][:, :2], data["est"]
     truth = data["truth"]
     ax.plot(
         *truth.T,
-        lw=0.96,
-        c=NAVY,
-        ls=(0, (3, 1.8)),
+        lw=1.01,
+        **style.line_style("truth"),
         zorder=3,
-        path_effects=[pe.withStroke(linewidth=1.8, foreground="white")],
+        path_effects=[pe.withStroke(linewidth=2.05, foreground="white")],
     )
     for point in truth[PAIR]:
         ax.plot(
@@ -482,8 +500,8 @@ def plan_view(fig, data):
             c=MUTED,
             zorder=5,
         )
-    ax.scatter(*aps.T, s=22, marker="^", ec="white", fc=NAVY, lw=0.5, zorder=6)
-    ax.scatter(*est.T, s=11, marker="o", ec=NAVY, fc="white", lw=0.83, zorder=6)
+    ax.scatter(*aps.T, s=31, **style.SIM_AP, lw=0.65, zorder=6)
+    ax.scatter(*est.T, s=36, **style.SOURCE_ESTIMATE, lw=0.32, zorder=7)
     ax.scatter(*truth[PAIR].T, s=15, marker="o", ec="white", fc=NAVY, lw=0.56, zorder=7)
     for name, step, dx in zip("PQ", PAIR, [-9, 8]):
         ax.annotate(
@@ -501,12 +519,27 @@ def plan_view(fig, data):
             arrowprops={"arrowstyle": "-", "lw": 0.56, "color": NAVY, "shrinkA": 0},
         )
     labels = [
-        Line2D([], [], c=NAVY, marker="^", ls="none", ms=4.2, label="AP 真值"),
         Line2D(
-            [], [], c=NAVY, marker="o", ls="none", mfc="white", ms=3.6, label="AP 估计"
+            [],
+            [],
+            ls="none",
+            ms=5.0,
+            label="AP 真值",
+            **style.legend_marker(style.SIM_AP),
         ),
-        Line2D([], [], c=NAVY, ls=(0, (3, 1.8)), lw=0.95, label="重访轨迹"),
-        Line2D([], [], c=MUTED, lw=0.62, label="墙体轮廓"),
+        Line2D(
+            [],
+            [],
+            ls="none",
+            ms=6,
+            mew=0.5,
+            label="AP 估计",
+            **style.legend_marker(style.SOURCE_ESTIMATE),
+        ),
+        Line2D(
+            [], [], c=NAVY, ls=style.POSITION["truth"].ls, lw=0.95, label="重访真值"
+        ),
+        Line2D([], [], c=NAVY, ls=style.WALL_DASH, lw=0.8, label="墙体轮廓"),
     ]
     fig.legend(
         handles=labels,
@@ -560,12 +593,14 @@ def profiles(fig, data):
     )
     errors.set(ylim=(0, 2.5), yticks=np.arange(0, 2.6, 0.5))
     errors.yaxis.set_major_formatter(FormatStrFormatter("%g"))
-    for k, label, color, ls in [
-        ("off", "无功率观测", RUST, (0, (3, 1.65))),
-        ("act_power", "有功率观测", TEAL, "-"),
-        ("guard", "联合修正", "#745293", "-"),
-    ]:
-        errors.plot(distance, data["errors"][k], c=color, ls=ls, lw=1.03, label=label)
+    for k, role in (("off", "off"), ("act_power", "old"), ("guard", "guard")):
+        errors.plot(
+            distance,
+            data["errors"][k],
+            lw=1.1 if role == "guard" else 1.0,
+            **style.line_style(role),
+        )
+    power_color = style.POSITION["old"].color
     for j, tag, shift in zip(PAIR, "PQ", [(22, -7), (-14, 14)]):
         p = data["ray"][j]
         powers.scatter(distance[j], p, s=12, fc=NAVY, ec="white", lw=0.48, zorder=5)
@@ -597,14 +632,14 @@ def profiles(fig, data):
             distance[j],
             data["errors"]["act_power"][j],
             s=12,
-            fc=TEAL,
+            fc=power_color,
             ec="white",
             lw=0.5,
             zorder=5,
         )
     j = data["drop"]
     spot = distance[j], data["errors"]["act_power"][j]
-    errors.scatter(*spot, s=14, ec=TEAL, fc="white", lw=0.88, zorder=6)
+    errors.scatter(*spot, s=14, ec=power_color, fc="white", lw=0.88, zorder=6)
     errors.annotate(
         f"第 {j} 步",
         spot,
@@ -612,12 +647,12 @@ def profiles(fig, data):
         ha="center",
         va="center",
         fontsize=7.05,
-        color=TEAL,
+        color=power_color,
         weight="bold",
         arrowprops={
             "arrowstyle": "-",
             "lw": 0.58,
-            "color": TEAL,
+            "color": power_color,
             "shrinkA": 1,
             "shrinkB": 2.5,
         },
@@ -648,6 +683,12 @@ def export(index, verify, runfile, read, trials, routes):
         err = np.linalg.norm(tracks["preset_0_biased_guard"] - data["truth"], axis=1)
         data["errors"]["guard"] = err
         facts["guard_ate_m"] = float(np.sqrt(np.mean(err**2)))
+        facts["drop"]["guard_errors_m"] = err[
+            data["drop"] - 1 : data["drop"] + 1
+        ].tolist()
+    course_step41.render(
+        data["replay"], facts["drop"]["guard_errors_m"], OUT / DIAGNOSTIC
+    )
     fig = plt.figure(figsize=(W / 72, H / 72))
     isometric(fig, data)
     plan_view(fig, data)
@@ -670,9 +711,10 @@ def check_labels(page, facts):
         "AP3链路功率",
         "位置误差",
         "探索采样点",
-        "无功率观测",
-        "有功率观测",
-        "联合修正",
+        *(
+            style.POSITION[key].label.replace(" ", "")
+            for key in ("off", "old", "guard")
+        ),
         "射线追踪",
         "地图预测",
         "错位隔墙",

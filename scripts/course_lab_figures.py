@@ -3,13 +3,14 @@
 import json
 from pathlib import Path
 
+import course_plot_styles as visual
 import numpy as np
+from course_plot_styles import GRID, NAVY, RUST, TEAL
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs/paper_course/figures"
 FILES = ("lab_replay.pdf", "lab_maps.pdf")
-NAVY, TEAL, RUST = "#1B365D", "#006F71", "#BA5129"
-INK, MUTED, GRID = "#1C3042", "#485F74", "#D4DFE7"
+INK, MUTED = "#1C3042", "#485F74"
 METHODS = ("Classic_RTI", "Pixel_TV")
 COLUMNS = ("given_ap2", "blind_prowl_n20", "blind_prowl_n15")
 POLICIES = {
@@ -428,8 +429,7 @@ def maps_plate(items, tiles):
     ext = (0.5, 25.5, 0.5, 12.5)
     muted = "#DDE5EC"
     cyan = "#89E0EE"
-    green = "#16965B"
-    gold = "#F7BE44"
+    green = visual.LAB_REFERENCE
     names = ["给定 AP-2", "盲估  n = 2.0", "盲估  n = 1.5"]
     for i, label in enumerate(("射线覆盖", "RTI", "Pixel-TV")):
         y = [185, 108, 31][i]
@@ -437,7 +437,7 @@ def maps_plate(items, tiles):
             7.5 / 510,
             (y + height / 2) / 261,
             label,
-            color=INK,
+            color=visual.METHOD_COLORS.get(label, INK),
             fontsize=8.2,
             fontweight="bold",
             rotation=90,
@@ -474,9 +474,9 @@ def maps_plate(items, tiles):
                     origin="lower",
                     extent=ext,
                     interpolation="nearest",
-                    cmap="magma",
+                    cmap=visual.ATTENUATION,
                     vmin=0,
-                    vmax=3 if i == 1 else 15,
+                    vmax=visual.LAB_RTI_MAX if i == 1 else visual.DENSITY_MAX,
                 )
             heading(
                 fig, x, y + height + 6.9, "abcdefghi"[i * 3 + j], title, detail, span
@@ -491,9 +491,9 @@ def maps_plate(items, tiles):
                     8,
                     fill=False,
                     lw=0.74,
-                    ec="white",
-                    ls=(0, (3.1, 2.1)),
-                    path_effects=[pe.withStroke(linewidth=1.26, foreground=NAVY)],
+                    ec=visual.CABINET,
+                    ls=visual.CABINET_DASH,
+                    path_effects=[pe.withStroke(linewidth=1.54, foreground="white")],
                     zorder=4,
                 )
             )
@@ -513,9 +513,7 @@ def maps_plate(items, tiles):
             if j:
                 ax.scatter(
                     *a,
-                    marker="*",
-                    color=gold,
-                    edgecolor="#142635",
+                    **visual.SOURCE_ESTIMATE,
                     s=49,
                     lw=0.48,
                     zorder=7,
@@ -540,7 +538,7 @@ def maps_plate(items, tiles):
                 ax.set_xlabel("列号", labelpad=0.2, fontsize=7.3)
         if i > 0:
             cax = paper_axes(fig, 470, y, 5.4, height)
-            ticks = [0, 1, 2, 3] if i == 1 else [0, 5, 10, 15]
+            ticks = visual.LAB_RTI_TICKS if i == 1 else visual.DENSITY_TICKS
             cb = fig.colorbar(
                 image, cax=cax, ticks=ticks, extend="max" if i == 2 else "neither"
             )
@@ -560,7 +558,13 @@ def maps_plate(items, tiles):
             ls="",
             label="实测点",
         ),
-        Patch(facecolor="none", edgecolor=NAVY, ls="--", lw=0.9, label="主柜"),
+        Patch(
+            facecolor="none",
+            edgecolor=visual.CABINET,
+            ls=visual.CABINET_DASH,
+            lw=0.9,
+            label="主柜",
+        ),
         Line2D(
             [],
             [],
@@ -575,10 +579,8 @@ def maps_plate(items, tiles):
         Line2D(
             [],
             [],
-            marker="*",
+            **visual.legend_marker(visual.SOURCE_ESTIMATE),
             ms=6.9,
-            mec="#142635",
-            mfc=gold,
             mew=0.5,
             ls="",
             label="估计源位置",
