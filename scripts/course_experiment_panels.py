@@ -168,7 +168,7 @@ def movement_plate(rows):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
 
-    fig, axes, text = canvas(516, 224)
+    fig, axes, text = canvas(472, 215)
     keys = ("truth", "raw", "old", "matched", "guard")
     curve = {kind: {m: [] for m in keys[1:]} for kind in ("hold", "loop", "variable")}
     for f in sorted(FINAL.glob("*.npz")):
@@ -181,18 +181,19 @@ def movement_plate(rows):
                         series.append(np.linalg.norm(data[prefix + m] - truth, axis=1))
     for j, (group, tracks) in enumerate(rows):
         room = group["key"][0]
-        x = 20 + j * 172
+        x = (21, 174, 327)[j]
         width = group["wall"].shape[1] / 4
-        text(x - 10, 215, "abc"[j], size=10, bold=True)
-        text(x + 3, 215, NAMES[room], size=8.5, bold=True)
+        span = 9.2 * width
+        text(x - 10, 208, "abc"[j], size=11, bold=True)
+        text(x + 3, 208, NAMES[room], size=9.2, bold=True)
         text(
-            x + 144,
-            215,
-            f"{width:.0f} × 10 m   ·   {len(group['ap'])} 个 AP",
-            size=7.2,
+            x + span + 5,
+            208,
+            f"{width:.0f}×10 m · {len(group['ap'])} 个 AP",
+            size=8.0,
             align="right",
         )
-        ax = axes(x + (14 - width) * 5.05, 105, 10.1 * width, 101)
+        ax = axes(x, 105, span, 92)
         ax.imshow(
             group["material"],
             origin="lower",
@@ -234,14 +235,20 @@ def movement_plate(rows):
         ax.set(
             xlim=(0, width), ylim=(0, 10), xticks=[0, 4, 8, width], yticks=[0, 5, 10]
         )
-        ax.tick_params(labelsize=6.9)
+        ax.tick_params(labelsize=7.9, pad=1.6, length=2)
         for spine in ax.spines.values():
             spine.set_visible(True)
             spine.set_linewidth(0.5)
-        text(x - 10, 74, "def"[j], size=10, bold=True)
-        text(x + 3, 74, ["定点", "方形航线", "随机步长长航线"][j], size=8.3, bold=True)
-        text(x + 144, 74, "平均位置误差 (m)", size=7.2, align="right")
-        bottom = axes(x, 18, 143, 46)
+        text(x - 10, 68, "def"[j], size=11, bold=True)
+        text(x + 3, 68, ["定点", "方形航线", "随机步长长航线"][j], size=9.1, bold=True)
+        text(x + span + 5, 68, "平均位置误差 (m)", size=8.0, align="right")
+        bottom = axes(x, 20, span, 38)
+        np.testing.assert_allclose(
+            ax.get_position().intervalx,
+            bottom.get_position().intervalx,
+            rtol=0,
+            atol=1e-12,
+        )
         bottom.grid(axis="y", color=GRID, lw=0.5)
         for m, series in list(curve.values())[j].items():
             assert len(series) == 90
@@ -254,8 +261,8 @@ def movement_plate(rows):
             ylim=(-0.04, 2.08),
         )
         bottom.set_yticklabels(["0", "", "1", "", "2"])
-        bottom.tick_params(labelsize=7, pad=1.4, length=2)
-        bottom.set_xlabel("更新步数", labelpad=0.45, fontsize=7.2)
+        bottom.tick_params(labelsize=7.9, pad=1.4, length=2)
+        bottom.set_xlabel("更新步数", labelpad=0.45, fontsize=8.1)
         bottom.spines[["top", "right"]].set_visible(False)
     handles = [Line2D([], [], lw=1.35, **style.line_style(k)) for k in keys]
     handles.extend(
@@ -275,12 +282,12 @@ def movement_plate(rows):
     fig.legend(
         handles=handles,
         loc="center",
-        bbox_to_anchor=(0.5, 89 / 224),
+        bbox_to_anchor=(0.5, 84 / 215),
         frameon=False,
-        fontsize=7.4,
+        fontsize=8.48,
         ncol=len(handles),
-        columnspacing=1.62,
-        handlelength=1.85,
+        columnspacing=1.2,
+        handlelength=1.52,
         handletextpad=0.47,
     )
     finish(fig, 0)
@@ -338,9 +345,9 @@ def sequence(runfile):
     )
     dump(TABLES[3], spec["stats"])
     fig, axes, text = canvas(252, 273)
-    text(1, 266, "b", size=9.4, bold=True)
-    text(12, 266, "实验室测点与采样顺序", size=7.55, bold=True)
-    text(250, 266, "每格 0.55 m", size=7.1, align="right")
+    text(1, 266, "b", size=10, bold=True)
+    text(12, 266, "实验室测点与采样顺序", size=8.1, bold=True)
+    text(250, 266, "每格 0.55 m", size=7.5, align="right")
     ax = axes(15, 146, 230, 110.4)
     ax.set(
         xlim=(0.5, 25.5),
@@ -348,7 +355,7 @@ def sequence(runfile):
         xticks=[1, 5, 10, 15, 20, 25],
         yticks=[1, 4, 8, 12],
     )
-    ax.tick_params(labelsize=6.6, pad=1.4, length=1.6)
+    ax.tick_params(labelsize=7.05, pad=1.4, length=1.6)
     for spine in ax.spines.values():
         spine.set_visible(True)
     for x in np.arange(1.5, 25):
@@ -405,7 +412,7 @@ def sequence(runfile):
             va="center",
             ha="center",
             color=INK,
-            fontsize=6.65,
+            fontsize=7.05,
             bbox={"fc": "white", "ec": "none", "pad": 0.05},
             zorder=6,
         )
@@ -437,13 +444,13 @@ def sequence(runfile):
             ha="center",
             bbox={"fc": "white", "ec": "none", "pad": 0.35},
         )
-    text(10, 129, "采样序号", size=6.85)
+    text(10, 129, "采样序号", size=7.2)
     strip = axes(53, 127, 61, 4)
     strip.imshow(np.linspace(0, 1, 60)[None], aspect="auto", cmap=cmap)
     strip.set_axis_off()
-    text(49, 129, "1", size=6.6, align="right")
-    text(118, 129, "35", size=6.6)
-    text(247, 129, "灰色区域为金属柜", size=6.85, align="right")
+    text(49, 129, "1", size=7.0, align="right")
+    text(118, 129, "35", size=7.0)
+    text(247, 129, "灰色区域为金属柜", size=7.2, align="right")
     for i, (field, r) in enumerate(zip(fields, spec["prefixes"], strict=True)):
         px = 2 + 84 * (i % 3)
         py = 72 - 52 * (i // 3)
@@ -452,8 +459,8 @@ def sequence(runfile):
             np.array(np.unravel_index(field.argmax(), field.shape))[::-1] + 1,
             r["peak_xy"],
         )
-        text(px, py + 43, "cdefgh"[i], size=8.6, bold=True)
-        text(px + 10, py + 43, f"{r['n']} 点 · {r['elapsed_min']:.1f} min", size=6.95)
+        text(px, py + 43, "cdefgh"[i], size=9.1, bold=True)
+        text(px + 10, py + 43, f"{r['n']} 点 · {r['elapsed_min']:.1f} min", size=7.3)
         a = axes(px, py, 79, 79 * 12 / 25)
         a.imshow(
             field,
@@ -477,7 +484,7 @@ def sequence(runfile):
             )
         )
         a.set_axis_off()
-    text(2, 6, "RTI 衰减密度 (dB/m)", c=style.METHOD_COLORS["RTI"], size=6.93)
+    text(2, 6, "RTI 衰减密度 (dB/m)", c=style.METHOD_COLORS["RTI"], size=7.2)
     cb = axes(85, 3, 73, 4.4)
     mpl.colorbar.ColorbarBase(
         cb,
@@ -486,7 +493,7 @@ def sequence(runfile):
         orientation="horizontal",
         ticks=style.LAB_RTI_TICKS,
     )
-    cb.tick_params(labelsize=6.45, length=1, pad=0.4)
+    cb.tick_params(labelsize=7, length=1, pad=0.4)
     cb.xaxis.set_ticks_position("top")
     fig.add_artist(
         Line2D(
@@ -498,7 +505,7 @@ def sequence(runfile):
             lw=0.9,
         )
     )
-    text(188, 6, "主柜位置", size=6.8)
+    text(188, 6, "主柜位置", size=7.25)
     finish(fig, 1)
     return spec
 

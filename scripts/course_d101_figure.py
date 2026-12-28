@@ -22,7 +22,7 @@ AP_COLORS = ("#A24767", TEAL, NAVY)  # 2.4 GHz AP 1, 2, 3
 PRED_DASH = (0, (3.6, 1.9))
 PAIR = [22, 30]  # illustrative, selected after simulation at a wall edge
 MUTED = "#435A71"
-W, H = 516, 304
+W, H = 516, 265
 
 
 def read_example(index, verify, runfile, read, trials, routes):
@@ -169,6 +169,9 @@ def read_example(index, verify, runfile, read, trials, routes):
         "verified_updates": len(replay),
         "plotted_steps_inclusive": [replay[0]["step"], replay[-1]["step"]],
         "power_series": ["pf_input_dbm", "map_at_truth_dbm"],
+        "rmse_map_vs_input_db": np.sqrt(
+            np.mean((inputs - predictions[1:]) ** 2, axis=0)
+        ).tolist(),
         "drone_anchor_xy_m": truth[0].tolist(),
         "markers": {name: i for i, name in marks.items()},
         "y_xy_m": truth[j].tolist(),
@@ -249,8 +252,8 @@ def text(fig, x, y, title, **kwargs):
 
 
 def heading(fig, x, y, letter, name):
-    text(fig, x, y, letter, fontsize=10.1, weight="bold", color=NAVY)
-    text(fig, x + 14, y, name, fontsize=8.1, color=NAVY)
+    text(fig, x, y, letter, fontsize=10.6, weight="bold", color=NAVY)
+    text(fig, x + 14, y, name, fontsize=8.9, color=NAVY)
 
 
 def scale(fig, x, y, width, cmap, limits, ticks, labels):
@@ -263,7 +266,7 @@ def scale(fig, x, y, width, cmap, limits, ticks, labels):
         interpolation="nearest",
     )
     v.set(yticks=[], xticks=ticks, xticklabels=labels)
-    v.tick_params(labelsize=6.9, length=1.6, pad=1.0)
+    v.tick_params(labelsize=7.6, length=1.6, pad=1.0)
     for spine in v.spines.values():
         spine.set_linewidth(0.3)
         spine.set_visible(True)
@@ -332,7 +335,7 @@ def isometric(fig, data):
             ]
         )
 
-    heading(fig, 2, 297, "a", "AP 3 接收功率 (dBm)")
+    heading(fig, 2, 257, "a", "AP 3 接收功率 (dBm)")
     field = LinearSegmentedColormap.from_list(
         "power",
         ["#FAF7EE", "#E4EBDB", "#AFD5C9", "#65ADA9", "#368194", "#285377", "#192D4D"],
@@ -340,15 +343,15 @@ def isometric(fig, data):
     scale(
         fig,
         120,
-        296,
+        256,
         83,
         field,
         (-75, -20),
         [-75, -60, -40, -20],
         ["−75", "−60", "−40", "−20"],
     )
-    ax = axes(fig, 0, 153, 208, 137)
-    ax.set(xlim=(0, 271), ylim=(0, 183), aspect="equal")
+    ax = axes(fig, 0, 145, 208, 104)
+    ax.set(xlim=(0, 271), ylim=(-1, 179), aspect="equal")
     ax.set_axis_off()
 
     boundary = np.array([[0, 0], [12, 0], [12, 10], [0, 10]])
@@ -436,7 +439,7 @@ def isometric(fig, data):
             va="center",
             color=AP_COLORS[i],
             weight="bold",
-            fontsize=7.3,
+            fontsize=8.35,
             zorder=11,
             path_effects=[pe.withStroke(linewidth=1.65, foreground="white")],
             arrowprops={
@@ -462,35 +465,22 @@ def isometric(fig, data):
         x, y = iso(t, 0, 1.05)
         ax.plot([x, x + 1], [y, y - 2], c=MUTED, lw=0.48)
         ax.text(
-            x + 2, y - 6, str(t), ha="center", va="center", fontsize=6.8, color=MUTED
+            x + 2, y - 7.5, str(t), ha="center", va="center", fontsize=7.2, color=MUTED
         )
     for t in (2, 4, 6, 8, 10):
         x, y = iso(0, t, 1.05)
         ax.plot([x, x - 1.8], [y, y - 1.5], c=MUTED, lw=0.48)
         ax.text(
-            x - 3.2,
-            y - 5.6,
+            x - 7.5,
+            y - 7.1,
             str(t),
             ha="center",
             va="center",
-            fontsize=6.8,
+            fontsize=7.45,
             color=MUTED,
         )
-    ax.text(174, 21, "$x$ (m)", fontsize=7.5, ha="center")
-    ax.text(25, 34, "$y$ (m)", fontsize=7.5, ha="center")
-    ax.plot(
-        [128, 134, 140],
-        [6] * 3,
-        marker="o",
-        mfc="white",
-        mec="#58758D",
-        mew=0.5,
-        ms=2.3,
-        ls="none",
-    )
-    ax.text(145, 6, "探索采样点", va="center", fontsize=7.05)
-    ax.plot([203, 221], [6, 6], c=NAVY, lw=1.05)
-    ax.text(225, 6, "重访真值", va="center", fontsize=7.05)
+    ax.text(171, 12, "$x$ (m)", fontsize=8.15, ha="center")
+    ax.text(16, 36, "$y$ (m)", fontsize=8.15, ha="center")
 
 
 def draw_revisit(ax, data, project=None):
@@ -550,7 +540,7 @@ def draw_revisit(ax, data, project=None):
             va="center",
             color=color,
             weight="bold",
-            fontsize=7.6,
+            fontsize=8.1,
             zorder=18,
             annotation_clip=False,
             path_effects=[pe.withStroke(linewidth=1.95, foreground="white")],
@@ -569,19 +559,19 @@ def plan_view(fig, data):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Rectangle
 
-    heading(fig, 2, 144, "b", "反演衰减密度 (dB/m)")
+    heading(fig, 2, 133, "b", "反演衰减密度 (dB/m)")
     cmap = style.ATTENUATION
     scale(
         fig,
         120,
-        143,
+        132,
         83,
         cmap,
         (0, style.DENSITY_MAX),
         style.DENSITY_TICKS,
         style.DENSITY_LABELS,
     )
-    ax = axes(fig, 23, 20, 130.8, 109)
+    ax = axes(fig, 60, 36, 96, 80)
     ax.imshow(
         data["sigma"],
         extent=[0, 12, 0, 10],
@@ -593,10 +583,10 @@ def plan_view(fig, data):
         aspect="equal",
     )
     ax.set(xlim=(0, 12), ylim=(0, 10), xticks=range(0, 13, 2), yticks=range(0, 11, 2))
-    ax.tick_params(labelsize=7.0)
+    ax.tick_params(labelsize=7.7)
     ax.spines[["top", "right"]].set_visible(True)
-    ax.set_xlabel("$x$ (m)", labelpad=0.4)
-    ax.set_ylabel("$y$ (m)", labelpad=1.2)
+    ax.set_xlabel("$x$ (m)", fontsize=8.1, labelpad=0.4)
+    ax.set_ylabel("$y$ (m)", fontsize=8.1, labelpad=1.2)
     for _, x, y, u, v in walls(data["spec"]):
         ax.add_patch(
             Rectangle(
@@ -637,6 +627,17 @@ def plan_view(fig, data):
         Line2D(
             [],
             [],
+            marker="o",
+            ls="none",
+            mfc="white",
+            mec="#58758D",
+            mew=0.7,
+            ms=3.7,
+            label="探索采样点",
+        ),
+        Line2D(
+            [],
+            [],
             ls="none",
             ms=5.0,
             label="AP 真值",
@@ -674,14 +675,14 @@ def plan_view(fig, data):
     ]
     fig.legend(
         handles=labels,
-        loc="center right",
-        bbox_to_anchor=(209 / W, 86 / H),
-        ncol=1,
+        loc="center",
+        bbox_to_anchor=(0.5, 7 / H),
+        ncol=len(labels),
         handlelength=1.55,
-        columnspacing=1.45,
+        columnspacing=2.42,
         labelspacing=0.54,
         handletextpad=0.45,
-        fontsize=7.25,
+        fontsize=8.3,
         borderaxespad=0,
         frameon=False,
     )
@@ -693,19 +694,19 @@ def profiles(fig, data):
     from matplotlib.lines import Line2D
     from matplotlib.ticker import FormatStrFormatter
 
-    heading(fig, 217, 297, "c", "重访链路功率 (dBm)")
-    heading(fig, 217, 105, "d", "位置误差 (m)")
+    heading(fig, 217, 257, "c", "重访链路功率 (dBm)")
+    heading(fig, 217, 133, "d", "位置误差 (m)")
     distance = np.arange(len(data["truth"])) * 0.25
     j = data["drop"]
     x0, width = 238, 251
-    powers = axes(fig, x0, 120, width, 160)
-    errors = axes(fig, x0, 21, width, 71)
+    powers = axes(fig, x0, 145, width, 98)
+    errors = axes(fig, x0, 36, width, 80)
     errors.sharex(powers)
     for ax in (powers, errors):
         ax.grid(axis="y", color=GRID, lw=0.46)
         ax.set_axisbelow(True)
         ax.set(xlim=(0, 24), xticks=range(0, 25, 4))
-        ax.tick_params(labelsize=7.1)
+        ax.tick_params(labelsize=7.8)
         for i in PAIR:
             ax.axvline(distance[i], color="#93A7B9", lw=0.6, ls=(0, (2, 2)), zorder=1)
         ax.axvline(distance[j], color=Y_COLOR, lw=0.72, ls=(0, (3, 1.55)), zorder=1)
@@ -746,10 +747,10 @@ def profiles(fig, data):
             va="center",
             color=color,
             weight="bold",
-            fontsize=7.4,
+            fontsize=8.2,
         )
     # Direct labels identify the equidistant pair specifically on AP 3.
-    for i, tag, shift in zip(PAIR, "PQ", [(-15, -29), (0, 26)], strict=True):
+    for i, tag, shift in zip(PAIR, "PQ", [(-17, -18), (0, 16)], strict=True):
         val = inputs[i - 1, AP]
         ax = powers
         ax.scatter(distance[i], val, s=13, fc=NAVY, ec="white", lw=0.55, zorder=5)
@@ -761,7 +762,7 @@ def profiles(fig, data):
             ha="center",
             va="center",
             weight="bold",
-            fontsize=6.95,
+            fontsize=7.55,
             color=NAVY,
             zorder=6,
             arrowprops={
@@ -778,13 +779,13 @@ def profiles(fig, data):
     powers.annotate(
         f"Y   {obs:.2f}".replace("-", "−"),
         (distance[j], obs),
-        xytext=(27, 12),
+        xytext=(27, 7),
         textcoords="offset points",
         ha="center",
         va="center",
         color=Y_COLOR,
         weight="bold",
-        fontsize=7.15,
+        fontsize=7.7,
         zorder=8,
         arrowprops={
             "arrowstyle": "-",
@@ -797,7 +798,7 @@ def profiles(fig, data):
     )
     errors.set(ylim=(0, 2.5), yticks=np.arange(0, 2.6, 0.5))
     errors.yaxis.set_major_formatter(FormatStrFormatter("%g"))
-    errors.set_xlabel("重访路程 (m)", labelpad=1)
+    errors.set_xlabel("重访路程 (m)", fontsize=8.1, labelpad=1)
     for k, role in (("off", "off"), ("act_power", "old"), ("guard", "guard")):
         errors.plot(
             distance,
@@ -813,7 +814,7 @@ def profiles(fig, data):
             ha="center",
             va="center",
             weight="bold",
-            fontsize=7.5,
+            fontsize=8.1,
             color=Y_COLOR if i == j else NAVY,
             bbox={"fc": "white", "ec": "none", "pad": 0.15},
         )
@@ -836,7 +837,7 @@ def profiles(fig, data):
         ha="center",
         va="center",
         weight="bold",
-        fontsize=7.05,
+        fontsize=7.85,
         color=Y_COLOR,
         arrowprops={
             "arrowstyle": "-",
@@ -848,15 +849,15 @@ def profiles(fig, data):
         bbox={"fc": "white", "ec": "none", "pad": 0.2},
     )
     for y, lines in [
-        (297, [line1, line2, Line2D([], [], **diamond, label="Y 点")]),
-        (105, errors.get_legend_handles_labels()[0]),
+        (257, [line1, line2, Line2D([], [], **diamond, label="Y 点")]),
+        (133, errors.get_legend_handles_labels()[0]),
     ]:
         fig.legend(
             handles=lines,
             loc="center right",
             bbox_to_anchor=(512 / W, y / H),
             ncol=3,
-            fontsize=7.15,
+            fontsize=8.2,
             frameon=False,
             handlelength=1.65,
             handletextpad=0.5,
@@ -909,6 +910,8 @@ def check_labels(page, facts):
     assert panel.count("重访真值") >= 2
     for tag in ("重访起点", "重访终点"):
         assert tag in panel, tag
+    rmses = facts["links_2p4_ghz"]["rmse_map_vs_input_db"]
+    assert "、".join(f"{v:.2f}" for v in rmses) + "dB" in panel
     y = facts["drop"]["current"]
     assert f"Y{y['obs_ap2_dbm']:.2f}" in panel
     assert f"第{y['step']}步{y['error_m']:.3f}m" in panel

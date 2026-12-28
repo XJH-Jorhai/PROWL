@@ -264,7 +264,7 @@ def plate(titles):
             (x - 18) / W,
             (y + 59.5) / H,
             tag,
-            fontsize=9.1,
+            fontsize=9.8,
             weight="bold",
             va="center",
             color=INK,
@@ -273,12 +273,12 @@ def plate(titles):
             (x - 6) / W,
             (y + 59) / H,
             t,
-            fontsize=7.55,
+            fontsize=8.0,
             weight="bold",
             va="center",
             color=INK,
         )
-        ax.tick_params(labelsize=6.85, colors=INK, pad=1.5)
+        ax.tick_params(labelsize=7.15, colors=INK, pad=1.5)
         ax.set_axisbelow(True)
         ax.grid(axis="y", color=GRID, lw=0.46)
         axes.append(ax)
@@ -320,7 +320,7 @@ def legend(fig, items):
         handletextpad=0.39,
         borderaxespad=0,
         frameon=False,
-        fontsize=7.15,
+        fontsize=7.5,
     )
 
 
@@ -363,7 +363,7 @@ def mapping(summary):
                     SCENE_COLORS[i],
                 )
         ax.set(xlim=(12, 123), xticks=DIST)
-        ax.set_xlabel("探索里程 (m)", fontsize=7, labelpad=0.65)
+        ax.set_xlabel("探索里程 (m)", fontsize=7.35, labelpad=0.65)
     axes[0].set(ylim=(0, 7), yticks=[0, 2, 4, 6])
     axes[1].set(ylim=(0.5, 0.9), yticks=[0.5, 0.6, 0.7, 0.8, 0.9])
     for j, ax in enumerate(axes[2:]):
@@ -427,7 +427,7 @@ def scaling_plate(stats):
             ax.set(
                 xlim=(-0.14, 2.14), xticks=range(3), xticklabels=["2", "原布局", "6"]
             )
-        ax.set_xlabel("带宽 (MHz)" if right else "AP 数量", fontsize=7, labelpad=0.6)
+        ax.set_xlabel("带宽 (MHz)" if right else "AP 数量", fontsize=7.35, labelpad=0.6)
     axes[0].set(ylim=(0.76, 0.90), yticks=[0.76, 0.80, 0.84, 0.88])
     axes[1].set(ylim=(0.76, 0.82), yticks=[0.76, 0.78, 0.80, 0.82])
     axes[2].set(ylim=(0.35, 0.50), yticks=[0.35, 0.40, 0.45, 0.50])

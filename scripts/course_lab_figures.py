@@ -12,7 +12,20 @@ OUT = ROOT / "outputs/paper_course/figures"
 FILES = ("lab_replay.pdf", "lab_maps.pdf")
 INK, MUTED = "#1C3042", "#485F74"
 METHODS = ("Classic_RTI", "Pixel_TV")
-COLUMNS = ("given_ap2", "blind_prowl_n20", "blind_prowl_n15")
+COLUMNS = (
+    "given_ap2",
+    "blind_prowl_n20",
+    "blind_prowl_n15",
+    "blind_l2_n20",
+    "blind_l2_n15",
+)
+MAP_TITLES = (
+    "给定 AP-2",
+    "上包络 n = 2",
+    "上包络 n = 1.5",
+    "平方损失 n = 2",
+    "平方损失 n = 1.5",
+)
 POLICIES = {
     "Active-Legacy": ("功率变化选点", RUST, "o"),
     "Active-Density": ("距离覆盖选点", TEAL, "D"),
@@ -147,8 +160,18 @@ def map_data(archive, tiles, xy, cab):
 
     own_masks = {k: get(k, "covered").reshape(SHAPE) for k in cab}
     common5 = np.logical_and.reduce(list(own_masks.values()))
-    assert len(cab) == 5 and common5.sum() == 82 and (common5 & cabinet).sum() == 13
+    assert (
+        set(cab) == set(COLUMNS)
+        and common5.sum() == 82
+        and (common5 & cabinet).sum() == 13
+    )
     result, stats = [], {}
+
+    def peak(field, domain):
+        y, x = np.unravel_index(np.where(domain, field, -np.inf).argmax(), SHAPE)
+        assert np.count_nonzero(field[domain] == field[y, x]) == 1
+        return [int(x + 1), int(y + 1), float(field[y, x])]
+
     for key in cab:
         ap_m = get(key, "ap")
         ap = ap_m / STEP + 0.5
@@ -174,24 +197,42 @@ def map_data(archive, tiles, xy, cab):
                 rtol=0,
             )
         stats[key] = {"offset": offset, "auc82": table}
-        if key in COLUMNS:
-            result.append(
-                {
-                    "ap": ap,
-                    "coverage": mask,
-                    "fields": fields,
-                    "statistics": {
-                        "key": key,
-                        "covered": int(mask.sum()),
-                        "unvisited": int(own.sum()),
-                        "common": int(paired.sum()),
-                        "offset_m": offset,
-                        "auc_own_and_pair": scores,
-                    },
-                }
-            )
+        peaks82 = [peak(fields[m], common5) for m in METHODS]
+        result.append(
+            {
+                "ap": ap,
+                "coverage": mask,
+                "fields": fields,
+                "statistics": {
+                    "key": key,
+                    "covered": int(mask.sum()),
+                    "unvisited": int(own.sum()),
+                    "common": int(paired.sum()),
+                    "offset_m": offset,
+                    "auc_own_and_pair": scores,
+                    "auc82": table,
+                    "peaks82_xy_db_per_m": peaks82,
+                    "peaks_own_xy_db_per_m": [peak(fields[m], own) for m in METHODS],
+                },
+            }
+        )
     result.sort(key=lambda a: COLUMNS.index(a["statistics"]["key"]))
-    assert [r["statistics"]["common"] for r in result] == [87, 83, 84]
+    assert [r["statistics"]["common"] for r in result] == [87, 83, 84, 84, 83]
+    assert [r["statistics"]["unvisited"] for r in result] == [87, 103, 90, 95, 92]
+    for method_index, expected in enumerate((5, 2)):
+        peaks = [r["statistics"]["peaks82_xy_db_per_m"][method_index] for r in result]
+        assert sum(cabinet[y - 1, x - 1] for x, y, _ in peaks) == expected
+    upper = result[1]["statistics"]
+    for domain, expected_xy, value in [
+        ("peaks_own_xy_db_per_m", (8, 2), 25.71),
+        ("peaks82_xy_db_per_m", (18, 7), 25.13),
+    ]:
+        rti, tv = upper[domain]
+        assert (
+            rti[:2] == [18, 7]
+            and tuple(tv[:2]) == expected_xy
+            and round(tv[2], 2) == value
+        )
     return result, stats
 
 
@@ -277,7 +318,7 @@ def replay_plate(measured, curves, budgets, receiver):
             item["mhz"] + side * 12,
             y,
             f"{item['mhz']:.0f}",
-            fontsize=6.6,
+            fontsize=6.85,
             ha="left" if side > 0 else "right",
             va="center",
             color=col,
@@ -303,7 +344,7 @@ def replay_plate(measured, curves, budgets, receiver):
         xlim=(2400, 2475), ylim=(-0.5, 3.5), xticks=[2400, 2425, 2450, 2475], yticks=[]
     )
     band_ax.spines["left"].set_visible(False)
-    band_ax.tick_params(labelsize=6.25, pad=1.1)
+    band_ax.tick_params(labelsize=6.75, pad=1.1)
     txt(249, 215, "35 个测点 × 4 个信道，选用 140 段", s=6.4, align="right")
     names = ("前导频偏分布", "主柜两侧相对功率", "全区留一预测", "柜后留一预测")
     axes = []
@@ -314,7 +355,7 @@ def replay_plate(measured, curves, budgets, receiver):
         txt(x - 11, y + 65, title, s=7.4, bold=True, align="left")
         ax.grid(axis="y", lw=0.45, color=GRID)
         ax.set_axisbelow(True)
-        ax.tick_params(labelsize=6.7)
+        ax.tick_params(labelsize=7.05)
         axes.append(ax)
     hist, profile = axes[:2]
     for ch, color in ((1, NAVY), (11, RUST)):
@@ -330,7 +371,7 @@ def replay_plate(measured, curves, budgets, receiver):
             ha="center",
             color=color,
             va="center",
-            fontsize=6.55,
+            fontsize=6.9,
         )
         for tag, style, marker in [("raw", "--", "s"), ("clean", "-", "o")]:
             for cols, idx in [([16, 17], slice(2)), ([20, 21, 22], slice(2, 5))]:
@@ -351,15 +392,15 @@ def replay_plate(measured, curves, budgets, receiver):
         xticks=[-60, -30, 0, 30],
         yticks=[0, 10, 20, 30],
     )
-    hist.set_xlabel("频偏 (kHz)", fontsize=6.8, labelpad=0.6)
-    hist.set_ylabel("检测占比 (%)", fontsize=6.8, labelpad=0.75)
+    hist.set_xlabel("频偏 (kHz)", fontsize=7.1, labelpad=0.6)
+    hist.set_ylabel("检测占比 (%)", fontsize=7.1, labelpad=0.75)
     hist.legend(
         loc="upper left",
         frameon=False,
         handlelength=1.1,
         handletextpad=0.5,
         borderaxespad=0.35,
-        fontsize=6.55,
+        fontsize=6.9,
     )
     profile.axvspan(17.5, 19.5, color="#E7ECF1", zorder=0, lw=0)
     profile.text(18.5, -7.6, "主柜", va="center", ha="center", fontsize=7.4, color=INK)
@@ -369,8 +410,8 @@ def replay_plate(measured, curves, budgets, receiver):
         ylim=(-20, 4),
         yticks=[-20, -15, -10, -5, 0],
     )
-    profile.set_xlabel("测点列号", fontsize=6.8, labelpad=0.6)
-    profile.set_ylabel("相对功率 (dB)", fontsize=6.8, labelpad=0.75)
+    profile.set_xlabel("测点列号", fontsize=7.1, labelpad=0.6)
+    profile.set_ylabel("相对功率 (dB)", fontsize=7.1, labelpad=0.75)
     for ax, region in zip(axes[2:], ("all", "east"), strict=True):
         for tag, style in (("raw", "--"), ("clean", "-")):
             for name, (_, color, mk) in POLICIES.items():
@@ -388,8 +429,8 @@ def replay_plate(measured, curves, budgets, receiver):
                     lw=1.0 if tag == "clean" else 0.85,
                 )
         ax.set(xlim=(4.6, 20.4), xticks=budgets, ylim=(3, 6.3), yticks=(3, 4, 5, 6))
-        ax.set_xlabel("已选测点数", fontsize=6.8, labelpad=0.6)
-        ax.set_ylabel("MAE (dB)", fontsize=6.8, labelpad=0.75)
+        ax.set_xlabel("已选测点数", fontsize=7.1, labelpad=0.6)
+        ax.set_ylabel("MAE (dB)", fontsize=7.1, labelpad=0.75)
     legend = [
         Line2D(
             [], [], lw=1, color=c, marker=mk, ms=3.4, mew=0.85, mfc="white", label=label
@@ -410,7 +451,7 @@ def replay_plate(measured, curves, budgets, receiver):
         labelspacing=0.35,
         handlelength=1.42,
         handletextpad=0.48,
-        fontsize=6.95,
+        fontsize=7.35,
     )
     save(fig, FILES[0])
 
@@ -422,20 +463,21 @@ def maps_plate(items, tiles):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch, Rectangle
 
-    # All nine panels use square 0.55 m cells with identical coordinates.
-    fig = plt.figure(figsize=(510 / 72, 261 / 72))
-    span = 128
+    # All fifteen panels use square 0.55 m cells with identical coordinates.
+    paper_h = 205
+    fig = plt.figure(figsize=(510 / 72, paper_h / 72))
+    span = 86.5
     height = span * 12 / 25
     ext = (0.5, 25.5, 0.5, 12.5)
     muted = "#DDE5EC"
     cyan = "#89E0EE"
     green = visual.LAB_REFERENCE
-    names = ["给定 AP-2", "盲估  n = 2.0", "盲估  n = 1.5"]
+    assert [row["statistics"]["key"] for row in items] == list(COLUMNS)
     for i, label in enumerate(("射线覆盖", "RTI", "Pixel-TV")):
-        y = [185, 108, 31][i]
+        y = [147, 88, 29][i]
         fig.text(
             7.5 / 510,
-            (y + height / 2) / 261,
+            (y + height / 2) / paper_h,
             label,
             color=visual.METHOD_COLORS.get(label, INK),
             fontsize=8.2,
@@ -445,15 +487,14 @@ def maps_plate(items, tiles):
             ha="center",
         )
         for j, row in enumerate(items):
-            x = 36 + 148 * j
+            x = 27 + 91 * j
             ax = paper_axes(fig, x, y, span, height)
             a = row["ap"]
             mask = row["coverage"]
             stats = row["statistics"]
             ax.set_facecolor(muted)
             if i == 0:
-                title = names[j]
-                detail = f"覆盖 {stats['covered']} 格"
+                title = MAP_TITLES[j]
                 ax.imshow(
                     np.ma.masked_where(~mask, mask),
                     origin="lower",
@@ -462,13 +503,24 @@ def maps_plate(items, tiles):
                     cmap=ListedColormap(["#FFFFFF"]),
                 )
                 for point in tiles:
-                    ax.plot(*zip(a, point), lw=0.46, color=NAVY, alpha=0.62)
+                    ax.plot(*zip(a, point), lw=0.38, color=NAVY, alpha=0.62)
             else:
                 method = METHODS[i - 1]
-                own, pair = stats["auc_own_and_pair"][method]
-                title = f"本图 AUC {own:.3f}"
-                detail = f"交集 AUC {pair:.3f}"
+                own = stats["auc_own_and_pair"][method][0]
+                common = stats["auc82"][i - 1]
+                title = f"AUC  {own:.3f} / {common:.3f}"
                 grid = row["fields"][method]
+                px, py, _ = stats["peaks82_xy_db_per_m"][i - 1]
+                ax.plot(
+                    px,
+                    py,
+                    marker="+",
+                    ms=4.45,
+                    mew=0.95,
+                    color=INK,
+                    zorder=9,
+                    path_effects=[pe.withStroke(linewidth=1.94, foreground="white")],
+                )
                 image = ax.imshow(
                     np.ma.masked_where(~mask, grid),
                     origin="lower",
@@ -479,7 +531,7 @@ def maps_plate(items, tiles):
                     vmax=visual.LAB_RTI_MAX if i == 1 else visual.DENSITY_MAX,
                 )
             heading(
-                fig, x, y + height + 6.9, "abcdefghi"[i * 3 + j], title, detail, span
+                fig, x, y + height + 7.8, "abcdefghijklmno"[i * len(COLUMNS) + j], title
             )
             for sp in ax.spines.values():
                 sp.set_visible(True)
@@ -490,60 +542,56 @@ def maps_plate(items, tiles):
                     2,
                     8,
                     fill=False,
-                    lw=0.74,
+                    lw=0.64,
                     ec=visual.CABINET,
                     ls=visual.CABINET_DASH,
-                    path_effects=[pe.withStroke(linewidth=1.54, foreground="white")],
+                    path_effects=[pe.withStroke(linewidth=1.24, foreground="white")],
                     zorder=4,
                 )
             )
             ax.scatter(
-                *tiles.T, s=6.6, facecolor=cyan, edgecolor="#183C52", lw=0.42, zorder=5
+                *tiles.T, s=4.4, facecolor=cyan, edgecolor="#183C52", lw=0.36, zorder=5
             )
             ax.scatter(
                 6,
                 5,
-                s=40,
+                s=27,
                 facecolor="none",
                 edgecolor=green,
-                lw=1.2,
-                path_effects=[pe.withStroke(linewidth=1.9, foreground="white")],
+                lw=0.93,
+                path_effects=[pe.withStroke(linewidth=1.55, foreground="white")],
                 zorder=6,
             )
             if j:
                 ax.scatter(
                     *a,
                     **visual.SOURCE_ESTIMATE,
-                    s=49,
+                    s=34,
                     lw=0.48,
                     zorder=7,
                 )
             ax.set(
                 xlim=ext[:2],
                 ylim=ext[2:],
-                xticks=[1, 5, 10, 15, 20, 25],
+                xticks=[5, 10, 15, 20, 25],
                 yticks=[1, 4, 8, 12],
             )
             ax.tick_params(
                 pad=1.1,
-                labelsize=6.9,
+                labelsize=7.35,
                 labelleft=j == 0,
                 labelbottom=i == 2,
                 left=j == 0,
                 bottom=i == 2,
             )
-            if j == 0:
-                ax.set_ylabel("行号", labelpad=1.8, fontsize=7.4)
-            if i == 2:
-                ax.set_xlabel("列号", labelpad=0.2, fontsize=7.3)
         if i > 0:
-            cax = paper_axes(fig, 470, y, 5.4, height)
-            ticks = visual.LAB_RTI_TICKS if i == 1 else visual.DENSITY_TICKS
+            cax = paper_axes(fig, 481.5, y, 5.25, height)
+            ticks = [0, 2, 4] if i == 1 else [0, 10, 20]
             cb = fig.colorbar(
                 image, cax=cax, ticks=ticks, extend="max" if i == 2 else "neither"
             )
-            cb.set_label("dB/m", fontsize=7.0, labelpad=1.1)
-            cb.ax.tick_params(labelsize=6.8, pad=1.2, length=1.7)
+            cb.set_label("dB/m", fontsize=7.5, labelpad=1.5)
+            cb.ax.tick_params(labelsize=7.3, pad=1.2, length=1.7)
     legend = [
         Patch(facecolor=muted, edgecolor="#95A4B7", lw=0.45, label="未覆盖区域"),
         Line2D([], [], color=NAVY, lw=0.75, label="源与测点连线"),
@@ -585,17 +633,18 @@ def maps_plate(items, tiles):
             ls="",
             label="估计源位置",
         ),
+        Line2D([], [], marker="+", ls="", ms=5, mew=1.1, color=INK, label="共同域峰值"),
     ]
     fig.legend(
         handles=legend,
         loc="center",
-        bbox_to_anchor=(0.5, 6.1 / 261),
-        ncol=6,
+        bbox_to_anchor=(0.5, 7 / paper_h),
+        ncol=len(legend),
         frameon=False,
-        columnspacing=1.65,
+        columnspacing=1.55,
         handletextpad=0.4,
         handlelength=1.65,
-        fontsize=7.25,
+        fontsize=8.2,
     )
     save(fig, FILES[1])
 
@@ -633,13 +682,18 @@ def check_labels(pages, audit):
     ):
         assert f"{number:.2f}" in replay, number
     assert f"{check['p'][0]:.5f}" in replay and f"{check['p'][1]:.3f}" in replay
+    assert [z["key"] for z in audit["maps"]] == list(COLUMNS)
     for i, z in enumerate(audit["maps"]):
-        title = ("a给定AP-2", "b盲估n=2.0", "c盲估n=1.5")[i]
-        assert f"{title}覆盖{z['covered']}格" in maps
+        title = "abcde"[i] + MAP_TITLES[i].replace(" ", "")
+        assert title in maps, title
         for j, method in enumerate(METHODS):
-            own, pair = z["auc_own_and_pair"][method]
-            tag = "defghi"[3 * j + i]
-            assert f"{tag}本图AUC{own:.3f}交集AUC{pair:.3f}" in maps
+            own = z["auc_own_and_pair"][method][0]
+            common = z["auc82"][j]
+            tag = "fghijklmno"[len(COLUMNS) * j + i]
+            pair = f"{tag}AUC{own:.3f}/{common:.3f}"
+            assert pair in maps, pair
+    assert "、".join(str(z["unvisited"]) for z in audit["maps"]) + "格" in maps
+    assert "82个未测格" in maps and "25.71" in maps and "25.13" in maps
     for word in (
         "CFOdistribution",
         "Active-Legacy",

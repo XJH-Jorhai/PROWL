@@ -258,7 +258,7 @@ def scene_plate(rows, atlas_page=None):
     def panel(x, y, dx, dy):
         return fig.add_axes([x / width, y / height, dx / width, dy / height])
 
-    def text(x, y, label, c=NAVY, size=7.0, weight="normal", ha="center", **kwargs):
+    def text(x, y, label, c=NAVY, size=7.35, weight="normal", ha="center", **kwargs):
         return fig.text(
             x / width,
             y / height,
@@ -327,7 +327,7 @@ def scene_plate(rows, atlas_page=None):
             y - 6.0,
             label,
             c=visual.METHOD_COLORS.get(label, NAVY),
-            size=7.6,
+            size=8.45,
             weight="bold",
         )
     y -= top
@@ -346,7 +346,7 @@ def scene_plate(rows, atlas_page=None):
             left / 2 - 1.0,
             y + h / 2 - (0 if atlas_page else 4),
             NAMES[row["key"][0]],
-            size=7.2,
+            size=7.5,
             weight="bold",
             rotation=90,
         )
@@ -407,10 +407,10 @@ def scene_plate(rows, atlas_page=None):
                     [pe.withStroke(linewidth=0.7, foreground="#152333", alpha=0.58)]
                 )
                 stat = row["results"][key]
-                text(cx - 3.2, y - 5.55, f"{stat['auc']:.3f}", TEAL, 6.85, ha="right")
-                text(cx, y - 5.55, "/", "#8C97A2", 6.65)
+                text(cx - 3.2, y - 5.55, f"{stat['auc']:.3f}", TEAL, 7.65, ha="right")
+                text(cx, y - 5.55, "/", "#8C97A2", 7.3)
                 text(
-                    cx + 3.2, y - 5.55, f"{stat['ate_m']:.3f}", ORANGE, 6.85, ha="left"
+                    cx + 3.2, y - 5.55, f"{stat['ate_m']:.3f}", ORANGE, 7.65, ha="left"
                 )
         y -= row_label
     assert abs(y - foot) < 1e-6
@@ -445,7 +445,7 @@ def scene_plate(rows, atlas_page=None):
     text(x + 36, yc, "墙体真值", ha="left")
 
     def bar(x, span, palette, label, tick):
-        text(x - 6, yc + 3, label, size=7, ha="right")
+        text(x - 6, yc + 3, label, size=7.25, ha="right")
         a = panel(x, yc + 0.7, span, 5.0)
         a.imshow(
             np.linspace(0, 1, 513)[None, :],
@@ -458,7 +458,7 @@ def scene_plate(rows, atlas_page=None):
         for i, s in enumerate(tick):
             xx = x + span * i / (len(tick) - 1)
             rule(xx, yc + 0.5, xx, yc - 0.8, "#708399", 0.5)
-            text(xx, yc - 5.25, s, size=6.55)
+            text(xx, yc - 5.25, s, size=7.2)
 
     bar(241, 104, visual.ATTENUATION, "等效衰减 (dB/m)", visual.DENSITY_LABELS)
     bar(424, 78, occupation, "IkV 占用评分", ["0", "0.5 未判定", "1"])
