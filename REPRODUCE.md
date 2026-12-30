@@ -22,21 +22,41 @@ python scripts/course_guard_report.py --archives downloads
 
 ## 重建首页动图
 
-运行上面的两条核验命令后，用现有数据绘图。无需追加宽带缓存，也不需要接收设备。
+先按上节核对并解包两份数据。使用 Python 3.12、NumPy、SciPy、Matplotlib、Pillow 和中文字体。以下命令全部离线运行，结果写入 `outputs/readme/`。
 
 ~~~sh
 python -m pip install -r requirements.txt pillow
+python scripts/prefix_replay.py
 python scripts/course_gifs.py
 ~~~
 
-安装微软雅黑或 Noto Sans CJK SC，或用环境变量 `PROWL_FONT` 指定中文字体文件路径。可用 `PROWL_FONT_BOLD` 另指定粗体。脚本写入 `outputs/readme/`，不会覆盖仓库中的展示文件。不同字体和渲染库可能导致像素差异。
+只需图 7 时，可把后两条命令改为 `python scripts/prefix_replay.py --lab-only` 和 `python scripts/course_gifs.py --only cabinet`。图 2 单独运行 `python scripts/course_gifs.py --only layouts` 即可。完整复算会用至多三个进程分别处理三个仿真场景。绘图默认查找微软雅黑、Noto Sans CJK SC 等字体，也可用 `PROWL_FONT` 和 `PROWL_FONT_BOLD` 指定字体文件。
 
-| 动图 | 输入与核验 |
-|---|---|
-| [实验室主柜](media/cabinet.gif) · 图 7 | `course_motion/prefixes.npz` 中的 6 幅场按信道 1 采集时序排列。用 `lab_sequence.csv`、`cabinet_progress.csv` 核对测点、时间、峰位与强度。末帧与图 8 给定 AP-2 的 RTI 场逐格核对。|
-| [仿真重访](media/revisit.gif) · 图 1 | `d101_revisit.csv` 提供 97 个位置与三组误差。用 `trials` 和 `guard_v11` 的坐标重算误差。左图显示功率 PF 估计和真值，背景为同一次探索的固定衰减场。|
+### 图 7 的 35 个实测阶段
 
-图 7 的每条线段连接参考源和一个测点，仅表示几何关系。每阶段仅用当时已有的前导检测重新确定频偏窗，给定 AP-2 位置不代表物理发射源身份已确认。图 1 的横轴是累计路程。Y 点暂停便于观察。两张动图都不在相邻观测间插值，没有用生成模型绘制实验结果。
+[逐点统计](results/cabinet35.csv) · [原始六阶段统计](results/cabinet_progress.csv) · [测点顺序](results/lab_sequence.csv)
+
+按信道 1 相对时间排序。第 n 帧只使用前 n 点的前导检测，重估频偏窗、各点功率、距离模型和 RTI。直线连接参考位置 AP-2 和测点，表示几何关系。给定位置不代表已确认发射源身份。主柜虚线框仅供对照。图 7 和图 3 的 RTI 采用不同的参考功率估计方式。
+
+前两步的距离回归残差自由度为零。CSV 保留浮点运算产生的极小数值，峰位留空。第 14 点全图峰值约 5.03 dB/m，颜色截于 4 dB/m，峰值标注和 CSV 保留截色前的数值。脚本逐格核对第 10、15、20、25、30、35 点与 `course_motion/prefixes.npz`，末帧另与图 8 给定 AP-2 的 RTI 场核对，绝对容差 1e-9 dB/m。
+
+### 图 1 和图 2 的逐步定位
+
+[图 1](media/revisit.gif) 使用 `d101_revisit.csv` 的 97 个位置，按 `trials` 和 `guard_v11` 的坐标重算误差。左图背景是探索结束后的固定衰减场。第 41 步暂停用于观察功率更新。
+
+[图 2](media/layouts.gif) 上排取各场景首个种子的 `loop_0_biased`，展示 3 m 边长方形航线，三角为 AP 真值，空心点为起点。下排将 9 张地图各 10 次 `fresh` 复核的欧氏距离误差按步取算术平均。表 1 先按整条轨迹计算 RMSE 再取均值，和下排逐步均值口径不同。定点与方形结束后保持末帧，未增加观测。
+
+### 图 3 的仿真回放
+
+[逐次成像](media/reconstruction.gif) · [七种方法的终态对照](media/methods.gif)
+
+三种场景沿用论文图 3 的双频探索路线、AP 坐标和噪声种子。程序校验路径、AP 和带噪功率的归档摘要。每一帧只取截至该位置的观测和已访区域。几何核矩阵可预计算，每次求解只索引当前前缀对应的行列。墙体真值只用于显示与评价。
+
+- RTI 在当前已有的不同接收位置上重新进行三折交叉验证。前两帧不显示估计。程序在第 3、17、61、121、181、241 次采样对照原版完整求解器，末帧再与归档逐格比对。
+- IkV 每次从当前已有样本重算，灰色 0.5 表示中性评分。显示占用评分，不与 RTI 的 dB/m 数值比较。末帧逐格核对。
+- 七方法对照按场景切换，均为第 241 次采样后的归档结果。程序重算未访格 AUC，并与归档指标及 [CSV](results/scene_comparison.csv) 核对。没有为其他五种方法构造中间结果。
+
+各帧的停留时间仅用于阅读，不代表采集或计算用时。动画没有在相邻观测间插入合成帧。字体、颜色量化和库版本可影响像素及文件摘要。
 
 ## 论文中的三个复核问题
 
