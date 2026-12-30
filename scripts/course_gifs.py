@@ -78,7 +78,12 @@ def run(group, name):
     return ROOT / INDEX[group]["directory"] / name
 
 
-def write_gif(name, frames, delay):
+# Constant per-frame delays, in milliseconds. The three methods panels
+# are a slide comparison across rooms, not samples from a time series.
+FRAME_MS = dict(cabinet=100, revisit=50, layouts=50, reconstruction=50, methods=5200)
+
+
+def write_gif(name, frames):
     # Use a shared palette sampled across checkpoints to keep the scale stable.
     sample = frames if len(frames) < 10 else [frames[i] for i in ([0, 30, 41, 75, 96] if len(frames)==97 else np.linspace(0,len(frames)-1,8,dtype=int))]
     sheet = Image.new("RGB", (W, sum(im.height for im in sample)))
@@ -86,18 +91,19 @@ def write_gif(name, frames, delay):
         sheet.paste(im, (0,i*im.height))
     lut = sheet.quantize(256, method=Image.Quantize.MEDIANCUT)
     seq = [im.quantize(palette=lut,dither=Image.Dither.NONE) for im in frames]
-    save_indexed(name,seq,delay)
+    save_indexed(name,seq)
 
 
-def save_indexed(name,seq,delay):
+def save_indexed(name,seq):
+    delay=FRAME_MS[name]
     path=OUT/(name+".gif")
-    seq[0].save(path, save_all=True, append_images=seq[1:], optimize=(name!="revisit"),
+    seq[0].save(path, save_all=True, append_images=seq[1:], optimize=True,
                 duration=delay, loop=0, disposal=1)
     with Image.open(path) as f:
-        assert f.n_frames == len(delay) and f.info["loop"] == 0
-        for i, t in enumerate(delay):
+        assert f.n_frames == len(seq) and f.info["loop"] == 0
+        for i in range(len(seq)):
             f.seek(i)
-            assert f.info["duration"] == t
+            assert f.info["duration"] == delay
             assert f.convert("RGB").tobytes() == seq[i].convert("RGB").tobytes()
         print(path.name, f.size, f.n_frames, path.stat().st_size)
 
@@ -176,8 +182,7 @@ def cabinet():
                 p.text(x,533,str(j+1),21,SLATE,anchor="mm")
         p.text(1404,510,f"距首测  {elapsed[n-1]:.1f} min",25,SLATE,False,"rm")
         frames.append(p.finish())
-    pause={1:1100,2:800,10:1000,11:1400,14:950,15:950,20:750,25:750,30:750,35:2400}
-    write_gif("cabinet",frames,[pause.get(n,380) for n in range(1,36)])
+    write_gif("cabinet",frames)
 
 
 def revisit():
@@ -202,7 +207,7 @@ def revisit():
     for track,values in zip((off,power,guard),curves,strict=True):
         np.testing.assert_allclose(np.linalg.norm(track-truth,axis=1),values,atol=1e-10,rtol=0)
     assert np.argmax(-np.diff(curves[1]))+1==41 and max(v.max() for v in curves)<2.5
-    frames, delays = [], []
+    frames = []
     for i in range(97):
         p=Panel(592)
         p.text(36,35,"重访轨迹",32,INK,True)
@@ -248,8 +253,7 @@ def revisit():
         p.text(955,35,f"路程   {i/4:.2f} m",25,SLATE)
 
         frames.append(p.finish())
-        delays.append({0:450,40:700,41:1750,96:2200}.get(i,100))
-    write_gif("revisit",frames,delays)
+    write_gif("revisit",frames)
 
 
 ROOMS = ("错位隔墙", "带柱通道", "多门分区")
@@ -357,7 +361,7 @@ def layouts():
                 coords=[(x+w*width/end,803-v*84) for w,v in enumerate(curves[k,role][:i+1])]
                 stroke(p,coords,role,6)
         frames.append(p.finish())
-    write_gif("layouts",frames,[{0:700,24:420,48:1500,64:2600}.get(i,140) for i in range(65)])
+    write_gif("layouts",frames)
 
 
 def paint(p, field, x, y, pitch, occupancy=False):
@@ -373,7 +377,7 @@ def paint(p, field, x, y, pitch, occupancy=False):
     p.base.paste(block,(x*S,y*S))
 
 
-def save_progress(draw, name, times):
+def save_progress(draw, name, count):
     """Build a fixed palette, then retain only indexed frames in memory."""
     sample=[draw(i) for i in (0,2,8,28,68,121,189,240)]
     h=sample[0].height
@@ -382,8 +386,8 @@ def save_progress(draw, name, times):
         sheet.paste(im,(0,i*h))
     palette=sheet.quantize(256,method=Image.Quantize.MEDIANCUT)
     del sheet,sample
-    seq=[draw(i).quantize(palette=palette,dither=Image.Dither.NONE) for i in range(len(times))]
-    save_indexed(name,seq,times)
+    seq=[draw(i).quantize(palette=palette,dither=Image.Dither.NONE) for i in range(count)]
+    save_indexed(name,seq)
 
 
 def reconstruction():
@@ -438,8 +442,7 @@ def reconstruction():
             paint(p,fields[j][1][i],x,736,7,True)
         return p.finish()
 
-    times=[{0:700,1:480,2:580,60:500,120:600,180:550,240:2600}.get(i,70) for i in range(241)]
-    save_progress(draw,"reconstruction",times)
+    save_progress(draw,"reconstruction",241)
 
 
 def final_maps():
@@ -489,7 +492,7 @@ def final_maps():
                 np.testing.assert_allclose([auc,ate],[float(row["auc"]),float(row["ate_m"])],atol=1e-9,rtol=0)
                 p.text(x,y+273,f"AUC {auc:.3f}    ATE {ate:.3f} m",21,SLATE,anchor="mm")
         frames.append(p.finish())
-    write_gif("methods",frames,[5200]*3)
+    write_gif("methods",frames)
 
 
 if __name__ == "__main__":
