@@ -1,0 +1,46 @@
+{
+  "sha256": {
+    "fields.npz": "9d37a091fe2a596096d27fef7fa98fffad5a1b5b41992eb9b28fb8c0a3fe18eb",
+    "lab_sequence.csv": "43b921dc5332c1f42f284aca10a36dba23964712f81667d941238d99f87011c4"
+  },
+  "density": {
+    "strict": 873,
+    "ties": 0,
+    "total": 897,
+    "auc": 0.9732441471571907
+  },
+  "farther": {
+    "strict": 896,
+    "ties": 0,
+    "total": 897,
+    "auc": 0.9988851727982163
+  },
+  "rti": {
+    "strict": 758,
+    "ties": 52,
+    "total": 897,
+    "auc": 0.8740245261984393
+  },
+  "all": {
+    "n": 318,
+    "density": {
+      "exact": false,
+      "error_m": 1.2298373876248823
+    },
+    "rti": {
+      "exact": true,
+      "error_m": 0.0
+    }
+  },
+  "exclude_visited": {
+    "n": 93,
+    "density": {
+      "exact": true,
+      "error_m": 0.0
+    },
+    "rti": {
+      "exact": true,
+      "error_m": 0.0
+    }
+  }
+}

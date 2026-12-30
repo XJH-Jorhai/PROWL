@@ -74,6 +74,51 @@ def stage(key, f="metrics.json"):
     return ROOT / load("audit/runs.json")[key]["directory"] / f
 
 
+def final_controls(full):
+    from course_sampling_check import evaluate
+
+    result = evaluate(stage("cabinet", "fields.npz"), ROOT / "results/lab_sequence.csv")
+    expected = load("results/sampling_check.json")
+    for method in ("density", "farther", "rti"):
+        assert result[method] == expected[method], method
+    assert result["sha256"] == expected["sha256"]
+    for pool in ("all", "exclude_visited"):
+        assert result[pool]["n"] == expected[pool]["n"]
+        for method in ("density", "rti"):
+            got, want = result[pool][method], expected[pool][method]
+            assert got["exact"] == want["exact"]
+            np.testing.assert_allclose(got["error_m"], want["error_m"], atol=1e-10, rtol=0)
+    print("5.5 post-hoc controls:", result)
+
+    survey = json.loads(stage("course_replay", "u200.json").read_bytes())
+    east = np.array(survey["tiles"])[:, 0] >= 20
+    assert east.sum() == 14
+    for view, printed in (("raw", "85.3"), ("clean", "66.5")):
+        trial = survey["replay"][view]["budgets"]["10"]
+        active, random, matched = (
+            np.mean(np.asarray(trial[key]["by_tile_db"])[east])
+            for key in ("Active-Legacy", "Random", "Random-MatchedQuota")
+        )
+        reduction = (matched - random) / (active - random)
+        assert f"{100 * reduction:.1f}" == printed
+        print(f"5.3 {view}: MAE gap {active-random:.4f} -> {active-matched:.4f} dB,"
+              f" reduced by {100*reduction:.1f}%")
+
+    if full:
+        # 15 dBm transmit power. The reference sums direct and transmission-only
+        # path powers and is not the power of the earliest arrival.
+        with np.load(stage("wide", "C/channels.npz"), allow_pickle=False) as z:
+            ref = z["ref"]
+        with np.load(stage("wide", "C/estimates.npz"), allow_pickle=False) as z:
+            assert z["variants"][0] == "ideal" and z["bw"][2] == 320
+            peak = z["fp"][0, 2]
+        mask = ref > 0
+        error = peak[mask] - (15 + 10 * np.log10(ref[mask]))
+        assert ref.shape == peak.shape == (1967, 6)
+        assert (mask.sum(), (error > 6).sum()) == (9806, 2396)
+        print("4.7 ideal 320 MHz: 2396/9806 links above the reference by >6 dB")
+
+
 def table(key, rows):
     s = (ROOT / "tables" / (key + ".tex")).read_text(encoding="utf8")
     printed = re.findall(r"\d+\.\d{3}", s)
@@ -277,6 +322,7 @@ if __name__ == "__main__":
     if args.archives:
         unpack(args.archives, args.all)
     check_files(args.all)
+    final_controls(args.all)
     assert simulations() + lab() == 62
     print(
         "PASS - 62 cells in three course tables. No raw IQ decoding, RF capture or training performed."
